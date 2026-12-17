@@ -147,7 +147,7 @@
   }
   .arch-wrap{position:relative;width:min(560px,82vw);margin:120px auto 0;z-index:1}
   .arch{
-    border-radius:999px 999px 26px 26px;overflow:hidden;
+    border-radius:999px 999px 0 0;overflow:hidden;
     background:linear-gradient(180deg,var(--accent),var(--accent-2));
     aspect-ratio:500/560;position:relative;transition:background .3s;
   }
@@ -161,7 +161,7 @@
     /* cut the image exactly at the bottom edge of the arch shape */
     clip-path:inset(0 0 12.1% 0);
   }
-  .arch::after{content:"";position:absolute;inset:auto 0 0 0;height:34%;z-index:2;pointer-events:none;background:linear-gradient(180deg,transparent,rgba(11,13,11,.92));border-radius:0 0 26px 26px}
+  .arch::after{content:"";position:absolute;inset:auto 0 0 0;height:34%;z-index:2;pointer-events:none;background:linear-gradient(180deg,transparent,rgba(11,13,11,1));border-radius:0}
   .pill{
     position:absolute;z-index:2;background:var(--card-2);color:var(--ink);border:1px solid var(--line);border-radius:999px;
     padding:9px 18px;font-size:clamp(14px,1vw,16.5px);font-weight:600;box-shadow:0 10px 26px rgba(0,0,0,.45);
