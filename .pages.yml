@@ -1,0 +1,281 @@
+# Pages CMS configuration — https://app.pagescms.org
+# Edits content.json in this repository; saving commits to GitHub,
+# which triggers a Vercel production deployment automatically.
+
+media:
+  - name: uploads
+    label: Uploads
+    input: assets/uploads
+    output: assets/uploads
+    extensions: [jpg, jpeg, png, webp, gif, svg]
+    categories: [image]
+    rename: safe
+
+settings:
+  content:
+    merge: true
+
+content:
+  - name: portfolio
+    label: Portfolio Content
+    type: file
+    path: content.json
+    format: json
+    operations: false
+    fields:
+      - name: theme
+        label: Theme
+        type: object
+        fields:
+          - name: default
+            label: Default theme colour
+            type: select
+            description: Colour visitors see first. They can still switch in the site Settings.
+            options:
+              values:
+                - { value: blue, label: Blue }
+                - { value: purple, label: Purple }
+                - { value: light-green, label: Light Green }
+                - { value: yellow, label: Yellow }
+                - { value: orange, label: Orange }
+
+      - name: profile
+        label: Profile
+        type: object
+        fields:
+          - { name: brandMark, label: Logo initials, type: string }
+          - { name: brandName, label: Brand name (top bar), type: string }
+          - { name: fullName, label: Full name, type: string }
+          - { name: role, label: Role / title, type: string }
+          - { name: location, label: Location, type: string }
+
+      - name: hero
+        label: Hero (top section)
+        type: object
+        fields:
+          - { name: ghostWord, label: Background word, type: string }
+          - name: pills
+            label: Floating pills (max 3 shown)
+            type: string
+            list: true
+          - name: image
+            label: Hero portrait
+            type: image
+            options: { media: uploads }
+          - { name: imageAlt, label: Hero image alt text, type: string }
+          - { name: hello, label: Greeting line, type: string }
+          - name: title
+            label: Main heading
+            type: text
+            description: Press Enter for a line break.
+          - { name: subtitle, label: Subtitle, type: text }
+          - { name: ctaLabel, label: Button label, type: string }
+          - name: stats
+            label: Hero stats
+            type: object
+            list: true
+            fields:
+              - { name: label, label: Label, type: text }
+              - { name: value, label: Value, type: string }
+          - name: meta
+            label: Bottom meta items
+            type: string
+            list: true
+          - name: ticker
+            label: Scrolling ticker items
+            type: string
+            list: true
+
+      - name: about
+        label: About
+        type: object
+        fields:
+          - { name: label, label: Section label, type: string }
+          - { name: title, label: Section title, type: text }
+          - name: image
+            label: About portrait
+            type: image
+            options: { media: uploads }
+          - { name: imageAlt, label: About image alt text, type: string }
+          - name: stats
+            label: About stats
+            type: object
+            list: true
+            fields:
+              - { name: label, label: Label, type: text }
+              - { name: value, label: Value, type: string }
+          - name: paragraphs
+            label: Bio paragraphs
+            type: text
+            list: true
+          - name: chips
+            label: Skill chips
+            type: string
+            list: true
+
+      - name: work
+        label: Selected Work
+        type: object
+        fields:
+          - { name: label, label: Section label, type: string }
+          - name: title
+            label: Section title
+            type: text
+            description: Press Enter for a line break.
+          - name: filters
+            label: Filter buttons
+            type: object
+            list: true
+            description: The first button should keep value "all". Other values must match project categories.
+            fields:
+              - { name: value, label: Value (no spaces), type: string }
+              - { name: label, label: Label, type: string }
+          - name: projects
+            label: Projects
+            type: object
+            list: true
+            fields:
+              - name: title
+                label: Title
+                type: text
+                description: Press Enter for a line break.
+              - name: category
+                label: Category
+                type: select
+                options:
+                  values:
+                    - { value: social, label: Social Media Creative }
+                    - { value: book, label: Book Cover }
+                    - { value: brand, label: Brand Design }
+                    - { value: presentation, label: Presentation }
+                    - { value: canva, label: Canva Design }
+              - { name: categoryLabel, label: Category label shown on card, type: string }
+              - { name: description, label: Description, type: text }
+              - name: image
+                label: Thumbnail image
+                type: image
+                options: { media: uploads }
+              - { name: imageAlt, label: Image alt text, type: string }
+              - name: imageWidth
+                label: Image width (px)
+                type: number
+                description: Real pixel width of the image, so the thumbnail keeps its true shape.
+              - name: imageHeight
+                label: Image height (px)
+                type: number
+                description: Real pixel height of the image, so the thumbnail keeps its true shape.
+              - { name: whatsappMessage, label: WhatsApp prefilled message, type: text }
+          - { name: moreTitle, label: More work heading, type: string }
+          - { name: moreNote, label: More work note, type: text }
+          - name: moreProjects
+            label: More projects list
+            type: object
+            list: true
+            fields:
+              - { name: title, label: Title, type: string }
+              - { name: category, label: Category, type: string }
+
+      - name: services
+        label: Services
+        type: object
+        fields:
+          - { name: label, label: Section label, type: string }
+          - name: title
+            label: Section title
+            type: text
+            description: Press Enter for a line break.
+          - name: items
+            label: Services
+            type: object
+            list: true
+            fields:
+              - name: title
+                label: Title
+                type: text
+                description: Press Enter for a line break.
+              - { name: description, label: Description, type: text }
+              - { name: price, label: Starting price, type: string }
+              - { name: whatsappMessage, label: WhatsApp prefilled message, type: text }
+
+      - name: skills
+        label: Skills
+        type: object
+        fields:
+          - { name: label, label: Section label, type: string }
+          - { name: title, label: Section title, type: string }
+          - { name: toolsTitle, label: Tools panel title, type: string }
+          - { name: expertiseTitle, label: Expertise panel title, type: string }
+          - name: tools
+            label: Design tools
+            type: object
+            list: true
+            fields:
+              - { name: name, label: Name, type: string }
+              - { name: percent, label: Percent (0-100), type: number }
+          - name: expertise
+            label: Design expertise
+            type: object
+            list: true
+            fields:
+              - { name: name, label: Name, type: string }
+              - { name: percent, label: Percent (0-100), type: number }
+
+      - name: certificates
+        label: Certificates
+        type: object
+        fields:
+          - { name: label, label: Section label, type: string }
+          - { name: title, label: Section title, type: string }
+          - name: items
+            label: Certificates
+            type: object
+            list: true
+            fields:
+              - { name: title, label: Title, type: string }
+              - { name: issuer, label: Issuer, type: string }
+              - { name: year, label: Year, type: string }
+
+      - name: faq
+        label: FAQ
+        type: object
+        fields:
+          - { name: label, label: Section label, type: string }
+          - name: title
+            label: Section title
+            type: text
+            description: Press Enter for a line break.
+          - name: items
+            label: Questions
+            type: object
+            list: true
+            fields:
+              - { name: question, label: Question, type: string }
+              - { name: answer, label: Answer, type: text }
+
+      - name: contact
+        label: Contact
+        type: object
+        fields:
+          - { name: label, label: Section label, type: string }
+          - { name: title, label: Section title, type: string }
+          - { name: heading, label: Heading, type: string }
+          - { name: lead, label: Intro text, type: text }
+          - { name: email, label: Email, type: string }
+          - { name: phoneDisplay, label: Phone (displayed), type: string }
+          - name: phoneHref
+            label: Phone (link format)
+            type: string
+            description: 'Example: +8801518924889'
+          - name: whatsappNumber
+            label: WhatsApp number
+            type: string
+            description: 'Country code + number, digits only. Example: 8801518924889'
+          - { name: location, label: Location, type: string }
+          - name: socials
+            label: Social links
+            type: object
+            list: true
+            fields:
+              - { name: label, label: Label, type: string }
+              - { name: url, label: URL, type: string }
+          - { name: footerNote, label: Footer note, type: string }

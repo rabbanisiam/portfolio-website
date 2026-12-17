@@ -1,0 +1,1070 @@
+<!doctype html>
+<html lang="en" data-accent="light-green">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<title>A K M Golam Rabbani — Graphic Designer &amp; Video Editor</title>
+<meta name="description" content="Portfolio of A K M Golam Rabbani, graphic designer and video editor in Dhaka, Bangladesh — social media design, book covers, brand guidelines, presentations, Canva templates and video editing." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#0b0d0b;
+    --bg-2:#101310;
+    --card:#151815;
+    --card-2:#1a1e1a;
+    --ink:#f2f5ee;
+    --muted:#a9b3a6;
+    --line:rgba(255,255,255,.1);
+    --radius:26px;
+    /* default accent: Light Green */
+    --accent:#8fe388;
+    --accent-2:#c8f7b2;
+    --accent-deep:#122e0e;
+    --accent-soft:rgba(143,227,136,.14);
+    --accent-ink:#0e2408;
+  }
+  html[data-accent="blue"]{
+    --accent:#7aa5ff;--accent-2:#aec6ff;--accent-deep:#0a1f4d;
+    --accent-soft:rgba(122,165,255,.15);--accent-ink:#071633;
+  }
+  html[data-accent="purple"]{
+    --accent:#b79cff;--accent-2:#d6c2ff;--accent-deep:#26104f;
+    --accent-soft:rgba(183,156,255,.15);--accent-ink:#1d0f3d;
+  }
+  html[data-accent="light-green"]{
+    --accent:#8fe388;--accent-2:#c8f7b2;--accent-deep:#122e0e;
+    --accent-soft:rgba(143,227,136,.14);--accent-ink:#0e2408;
+  }
+  html[data-accent="yellow"]{
+    --accent:#ffd93d;--accent-2:#ffec8f;--accent-deep:#38300a;
+    --accent-soft:rgba(255,217,61,.14);--accent-ink:#2e2503;
+  }
+  html[data-accent="orange"]{
+    --accent:#ffa25e;--accent-2:#ffc48f;--accent-deep:#3d1e05;
+    --accent-soft:rgba(255,162,94,.15);--accent-ink:#331603;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  html,body{overflow-x:clip}
+  .about-grid>*,.about-cards>*,.work-card>*,.service-grid>*,.skill-grid>*,.cert-grid>*,.contact-grid>*,.hero-bottom>*{min-width:0}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
+    -webkit-font-smoothing:antialiased;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+    transition:background .35s;
+  }
+  img{display:block;max-width:100%}
+  a{color:inherit}
+  .wrap{width:100%;max-width:1720px;margin:0 auto;padding:0 clamp(22px,3.5vw,64px)}
+  h1,h2,h3{letter-spacing:-.03em;margin:0;font-weight:700}
+  p{line-height:1.6}
+  ::selection{background:var(--accent);color:var(--accent-ink)}
+
+  /* ---------- buttons ---------- */
+  .btn{display:inline-flex;align-items:center;gap:0;text-decoration:none;font-weight:600;font-size:15px}
+  .btn .label{background:var(--ink);color:#0b0d0b;border-radius:999px;padding:0 26px;height:50px;display:inline-flex;align-items:center;transition:background .25s,color .25s}
+  .btn .arrow{background:var(--ink);color:#0b0d0b;border-radius:50%;width:50px;height:50px;display:inline-flex;align-items:center;justify-content:center;font-size:18px;transition:background .25s,color .25s,transform .25s}
+  .btn:hover .label,.btn:hover .arrow{background:var(--accent);color:var(--accent-ink)}
+  .btn:hover .arrow{transform:translateX(3px)}
+  .btn.light .label,.btn.light .arrow{background:var(--accent-ink);color:var(--accent)}
+  .btn.light:hover .label,.btn.light:hover .arrow{background:#0b0d0b;color:#fff}
+
+  /* ---------- nav ---------- */
+  .hero-zone{
+    background:
+      radial-gradient(90% 70% at 50% 0%,var(--accent-soft) 0%,transparent 60%),
+      linear-gradient(180deg,var(--bg-2) 0%,var(--bg) 78%);
+  }
+  nav{display:flex;align-items:center;gap:20px;padding:22px 0;position:relative;z-index:30}
+  .brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-weight:700;font-size:clamp(19px,1.35vw,24px);letter-spacing:-.02em;min-height:40px}
+  .brand .mark{width:38px;height:38px;border-radius:11px;background:var(--accent);color:var(--accent-ink);display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800;letter-spacing:0;transition:background .3s,color .3s}
+  .nav-links{display:flex;gap:clamp(24px,2.4vw,44px);margin:0 auto}
+  .nav-links a{text-decoration:none;font-weight:500;font-size:clamp(15.5px,1.05vw,18px);color:#d7ddd2;padding:10px 2px}
+  .nav-links a:hover{color:var(--accent)}
+  .menu-btn{display:none;background:var(--card-2);color:var(--ink);border:1px solid var(--line);border-radius:50%;width:46px;height:46px;font-size:19px;cursor:pointer}
+
+  /* ---------- settings / theme colour ---------- */
+  .settings{position:relative;flex:none}
+  .settings-btn{
+    width:46px;height:46px;border-radius:50%;cursor:pointer;flex:none;
+    background:var(--card-2);color:var(--ink);border:1px solid var(--line);
+    display:flex;align-items:center;justify-content:center;transition:border-color .2s,color .2s;
+  }
+  .settings-btn:hover,.settings-btn[aria-expanded="true"]{color:var(--accent);border-color:var(--accent)}
+  .settings-btn svg{width:21px;height:21px}
+  .settings-panel{
+    position:absolute;right:0;top:calc(100% + 12px);width:min(290px,calc(100vw - 44px));
+    background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px;
+    box-shadow:0 30px 60px rgba(0,0,0,.55);z-index:60;
+  }
+  .settings-panel[hidden]{display:none}
+  .settings-panel h2{font-size:18px;margin-bottom:4px}
+  .settings-panel .settings-sub{color:var(--muted);font-size:13.5px;margin:0 0 16px}
+  .theme-options{display:grid;gap:8px}
+  .theme-option{
+    font:inherit;display:flex;align-items:center;gap:13px;width:100%;text-align:left;cursor:pointer;
+    background:var(--bg-2);color:var(--ink);border:1px solid var(--line);border-radius:14px;
+    padding:11px 14px;min-height:50px;font-weight:600;font-size:15px;transition:border-color .2s,background .2s;
+  }
+  .theme-option:hover{border-color:var(--muted)}
+  .theme-option .swatch{width:26px;height:26px;border-radius:50%;flex:none;border:2px solid rgba(255,255,255,.25)}
+  .theme-option .check{margin-left:auto;color:var(--accent);font-weight:800;opacity:0}
+  .theme-option[aria-checked="true"]{border-color:var(--accent);background:var(--accent-soft)}
+  .theme-option[aria-checked="true"] .check{opacity:1}
+  .sw-blue{background:#7aa5ff}.sw-purple{background:#b79cff}.sw-light-green{background:#8fe388}
+  .sw-yellow{background:#ffd93d}.sw-orange{background:#ffa25e}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;padding:22px 0 52px;overflow:hidden}
+  .ghost{
+    position:absolute;top:34px;left:50%;transform:translateX(-50%);
+    font-size:clamp(90px,16.5vw,320px);font-weight:800;letter-spacing:-.01em;line-height:1;
+    color:var(--accent);opacity:.13;white-space:nowrap;pointer-events:none;user-select:none;
+    -webkit-mask-image:linear-gradient(180deg,#000 55%,transparent 98%);
+            mask-image:linear-gradient(180deg,#000 55%,transparent 98%);
+    transition:color .3s;
+  }
+  .arch-wrap{position:relative;width:min(560px,82vw);margin:48px auto 0;z-index:1}
+  .arch{
+    border-radius:999px 999px 26px 26px;overflow:hidden;
+    background:linear-gradient(180deg,var(--accent),var(--accent-2));
+    aspect-ratio:500/560;position:relative;transition:background .3s;
+  }
+  .arch img{width:100%;height:100%;object-fit:cover;object-position:50% 38%}
+  .arch::after{content:"";position:absolute;inset:auto 0 0 0;height:34%;background:linear-gradient(180deg,transparent,rgba(11,13,11,.92))}
+  .pill{
+    position:absolute;z-index:2;background:var(--card-2);color:var(--ink);border:1px solid var(--line);border-radius:999px;
+    padding:9px 18px;font-size:clamp(14px,1vw,16.5px);font-weight:600;box-shadow:0 10px 26px rgba(0,0,0,.45);
+    white-space:nowrap;
+  }
+  .pill::before{content:"✦";color:var(--accent);margin-right:8px;font-size:11px}
+  .pill.p1{left:-118px;top:34%;transform:rotate(-24deg)}
+  .pill.p2{right:-104px;top:20%;transform:rotate(14deg)}
+  .pill.p3{right:-128px;top:52%;transform:rotate(-10deg)}
+  .hero-bottom{position:relative;z-index:2;display:grid;grid-template-columns:1.25fr .75fr;gap:30px;align-items:end;margin-top:-168px}
+  .hero-hello{font-size:clamp(17px,1.15vw,20px);font-weight:600;color:var(--accent);margin:0 0 10px}
+  .hero h1{font-size:clamp(42px,5.6vw,102px);line-height:1.0}
+  .hero-sub{max-width:560px;color:var(--muted);font-size:clamp(16.5px,1.1vw,19px);margin:18px 0 26px}
+  .hero-stats{display:grid;gap:12px;justify-self:end;width:min(420px,100%)}
+  .stat-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;box-shadow:0 14px 34px rgba(0,0,0,.35)}
+  .stat-card small{font-size:14.5px;color:var(--muted);line-height:1.45;display:block}
+  .stat-card b{font-size:clamp(38px,2.6vw,50px);letter-spacing:-.03em;color:var(--accent)}
+  .hero-meta{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:34px;color:var(--muted);font-size:14.5px;font-weight:500}
+  .hero-meta span::before{content:"✦";color:var(--accent);margin-right:8px;font-size:12px}
+
+  /* ---------- ticker ---------- */
+  .ticker{background:var(--accent);color:var(--accent-ink);overflow:hidden;padding:15px 0;transition:background .3s,color .3s}
+  .ticker-track{display:flex;gap:0;width:max-content;animation:tick 30s linear infinite}
+  .ticker span{font-weight:700;font-size:15px;letter-spacing:.02em;padding:0 18px;white-space:nowrap}
+  .ticker i{color:var(--accent-ink);font-style:normal}
+  @keyframes tick{to{transform:translateX(-50%)}}
+  @media (prefers-reduced-motion:reduce){.ticker-track{animation:none}html{scroll-behavior:auto}}
+
+  /* ---------- sections ---------- */
+  section{padding:96px 0 20px}
+  .sec-label{display:flex;align-items:center;gap:8px;font-weight:600;font-size:15px;color:var(--muted)}
+  .sec-label::before{content:"✦";color:var(--accent)}
+  .sec-label.center{justify-content:center}
+  .sec-title{font-size:clamp(34px,4.4vw,72px);line-height:1.08;margin-top:14px}
+  .sec-title.center{text-align:center}
+
+  /* about */
+  .about-head{display:grid;grid-template-columns:.55fr 1.45fr;gap:30px;align-items:start}
+  .about-head .sec-title{margin-top:0}
+  .about-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:22px;margin-top:52px;align-items:stretch}
+  .about-photo{border-radius:var(--radius);overflow:hidden;background:var(--card);border:1px solid var(--line);min-height:clamp(420px,34vw,600px)}
+  .about-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 35%}
+  .about-cards{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .about-cards .stat-card{box-shadow:none}
+  .bio-card{grid-column:1/-1;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:30px}
+  .bio-card p{margin:0 0 14px;color:#ccd4c7;font-size:clamp(16.5px,1.1vw,19px)}
+  .bio-card p:last-child{margin-bottom:0}
+  .chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px}
+  .chips span{background:var(--accent-soft);border:1px solid var(--line);border-radius:999px;padding:8px 15px;font-size:13.5px;font-weight:600;color:var(--ink)}
+
+  /* work */
+  .filters{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:38px 0 34px}
+  .filters button{
+    font:inherit;font-weight:600;font-size:14.5px;cursor:pointer;min-height:42px;
+    border:1px solid var(--line);background:var(--card);color:var(--ink);
+    border-radius:999px;padding:10px 20px;transition:all .2s;
+  }
+  .filters button:hover{border-color:var(--accent);color:var(--accent)}
+  .filters button.active{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+  .work-list{display:grid;gap:20px}
+  .work-card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:clamp(26px,2.6vw,44px);display:grid;grid-template-columns:1fr 1.08fr;gap:26px clamp(36px,3.5vw,64px);
+  }
+  .work-card[hidden]{display:none}
+  .work-top{grid-column:1/-1;display:flex;justify-content:space-between;align-items:flex-start;gap:20px}
+  .work-top h3{font-size:clamp(24px,2.6vw,42px);line-height:1.12}
+  .work-num{font-size:clamp(34px,4.4vw,54px);font-weight:800;letter-spacing:-.04em;color:rgba(255,255,255,.16);line-height:1}
+  .work-card:first-child .work-num{color:var(--accent)}
+  .work-info{align-self:center}
+  .work-cat{color:var(--accent);font-weight:700;font-size:13.5px;letter-spacing:.04em;text-transform:uppercase;margin:0 0 10px}
+  .work-info p.desc{color:var(--muted);font-size:clamp(16px,1.05vw,18.5px);margin:0 0 26px;max-width:520px}
+  /* Thumbnail frame size = image size: each frame carries an inline
+     aspect-ratio identical to its image's real pixel dimensions, and the
+     image fills that frame edge to edge — same size, same shape, so there
+     is no letterbox bar, no crop and no stretch. Click opens full size. */
+  .work-img{
+    display:block;position:relative;width:100%;border-radius:18px;overflow:hidden;align-self:center;
+    border:1px solid var(--line);background:transparent;cursor:zoom-in;text-decoration:none;
+    line-height:0;
+  }
+  .work-img img{display:block;width:100%;height:100%;object-fit:cover}
+  .work-img::after{
+    content:"View full size ↗";position:absolute;right:12px;bottom:12px;
+    background:rgba(11,13,11,.82);color:#fff;border:1px solid rgba(255,255,255,.25);
+    border-radius:999px;padding:7px 14px;font-size:13px;font-weight:600;
+    opacity:0;transform:translateY(4px);transition:opacity .2s,transform .2s;pointer-events:none;
+  }
+  .work-img:hover::after,.work-img:focus-visible::after{opacity:1;transform:none}
+  .work-img:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  @media (prefers-reduced-motion:reduce){.work-img::after{transition:none}}
+  .more-work{margin-top:54px}
+  .more-work h3{font-size:24px;margin-bottom:8px}
+  .more-work .note{color:var(--muted);margin:0 0 18px;font-size:15px}
+  .index-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+  .index-list li{display:flex;justify-content:space-between;gap:18px;align-items:baseline;padding:17px 4px;border-bottom:1px solid var(--line)}
+  .index-list b{font-weight:600;font-size:16.5px}
+  .index-list span{color:var(--muted);font-size:14px;white-space:nowrap}
+
+  /* services */
+  .services-zone{
+    margin-top:96px;padding:96px 0 100px;color:var(--ink);
+    background:linear-gradient(180deg,var(--bg) 0,var(--accent-deep) 120px,var(--accent-deep) calc(100% - 120px),var(--bg) 100%);
+    transition:background .35s;
+  }
+  .services-zone .sec-label{color:var(--muted)}
+  .services-zone .sec-label::before{color:var(--accent)}
+  .service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:52px}
+  .service{
+    background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:var(--radius);padding:30px;
+    display:flex;flex-direction:column;min-height:300px;
+  }
+  .service.alt{background:linear-gradient(165deg,var(--accent-2),var(--accent) 70%);color:var(--accent-ink);border-color:transparent}
+  .service.alt p{color:var(--accent-ink);opacity:.85}
+  .service.alt .price small{color:var(--accent-ink);opacity:.75}
+  .service h3{font-size:clamp(24px,1.7vw,30px);line-height:1.15;margin-bottom:12px}
+  .service p{color:var(--muted);font-size:clamp(15.5px,1vw,17.5px);margin:0}
+  .service .foot{margin-top:auto;padding-top:26px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+  .price{font-size:30px;font-weight:800;letter-spacing:-.03em}
+  .price small{display:block;font-size:12.5px;font-weight:600;color:var(--muted);letter-spacing:.05em;text-transform:uppercase}
+  .service .go{
+    width:48px;height:48px;border-radius:50%;background:var(--ink);color:#0b0d0b;flex:none;
+    display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:18px;transition:background .25s,color .25s,transform .25s;
+  }
+  .service .go:hover{background:var(--accent);color:var(--accent-ink);transform:translateX(3px)}
+  .service.alt .go{background:var(--accent-ink);color:var(--accent)}
+  .service.alt .go:hover{background:#0b0d0b;color:#fff}
+
+  /* skills */
+  .skill-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:48px}
+  .skill-panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:32px}
+  .skill-panel h3{font-size:22px;margin-bottom:26px}
+  .skill{margin-bottom:22px}
+  .skill:last-child{margin-bottom:0}
+  .skill .row{display:flex;justify-content:space-between;font-size:15px;font-weight:600;margin-bottom:9px}
+  .skill .row output{color:var(--accent);font-weight:700}
+  .bar{height:8px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden}
+  .bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width 1.1s cubic-bezier(.22,.8,.3,1)}
+
+  /* certificates */
+  .cert-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:48px}
+  .cert{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:30px}
+  .cert .badge{width:46px;height:46px;border-radius:14px;background:var(--accent-soft);color:var(--accent);display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:20px}
+  .cert h3{font-size:20px;margin-bottom:6px}
+  .cert p{color:var(--muted);margin:0;font-size:15px}
+  .cert .year{display:inline-block;margin-top:16px;background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:6px 14px;font-weight:700;font-size:13.5px}
+
+  /* contact */
+  .contact-zone{
+    margin-top:96px;padding:96px 0 0;
+    background:
+      radial-gradient(80% 55% at 50% 0%,var(--accent-soft) 0%,transparent 60%),
+      linear-gradient(180deg,var(--bg),var(--bg-2) 140px);
+  }
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:44px;margin-top:50px;align-items:start}
+  .contact-grid h3{font-size:28px;margin-bottom:12px}
+  .contact-grid .lead{color:var(--muted);margin:0 0 30px;font-size:16.5px}
+  .contact-line{display:flex;align-items:center;gap:16px;padding:13px 0;text-decoration:none;font-weight:600;font-size:16.5px;min-height:52px}
+  .contact-line .ic{width:46px;height:46px;flex:none;border-radius:14px;background:var(--accent);color:var(--accent-ink);display:flex;align-items:center;justify-content:center;font-size:18px;transition:background .3s,color .3s}
+  .contact-line small{display:block;font-weight:500;color:var(--muted);font-size:13px}
+  a.contact-line:hover{color:var(--accent)}
+  .socials{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+  .socials a{
+    min-height:46px;padding:0 20px;border-radius:999px;background:var(--card);border:1px solid var(--line);
+    display:inline-flex;align-items:center;font-weight:600;font-size:14.5px;text-decoration:none;transition:all .2s;
+  }
+  .socials a:hover{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+  form{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:30px;display:grid;gap:14px}
+  form label{font-size:13.5px;font-weight:700;letter-spacing:.03em}
+  form input,form textarea{
+    font:inherit;font-size:15.5px;width:100%;margin-top:7px;min-height:50px;
+    border:1px solid var(--line);border-radius:14px;padding:13px 16px;background:var(--bg-2);color:var(--ink);
+  }
+  form input::placeholder,form textarea::placeholder{color:#7d877a}
+  form textarea{min-height:120px;resize:vertical}
+  form input:focus,form textarea:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:transparent}
+  form button{justify-self:start;background:none;border:0;padding:0;cursor:pointer;font:inherit}
+  footer{margin-top:80px;border-top:1px solid var(--line);padding:28px 0 34px}
+  .foot-row{display:flex;flex-wrap:wrap;gap:12px 30px;justify-content:space-between;color:var(--muted);font-size:14.5px}
+  .foot-row b{color:var(--ink)}
+
+  /* Content is always visible; motion is limited to hover/ticker/bar growth. */
+  .reveal{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+
+  /* FAQ */
+  .faq-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:18px;margin-top:48px;align-items:start}
+  .faq-intro{
+    border-radius:var(--radius);padding:44px 36px;text-align:center;color:var(--accent-ink);
+    background:radial-gradient(120% 130% at 50% 0%,var(--accent-2) 0%,var(--accent) 60%);
+    transition:background .3s;
+  }
+  .faq-intro .sec-label{justify-content:center;color:var(--accent-ink)}
+  .faq-intro .sec-label::before{color:var(--accent-ink)}
+  .faq-intro h2{font-size:clamp(30px,3.6vw,44px);line-height:1.12;margin:16px 0 28px}
+  .faq-list{display:grid;gap:14px}
+  .faq-list details{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:6px 26px}
+  .faq-list summary{
+    cursor:pointer;list-style:none;font-weight:700;font-size:17px;letter-spacing:-.01em;
+    padding:18px 34px 18px 0;position:relative;min-height:56px;display:flex;align-items:center;
+  }
+  .faq-list summary::-webkit-details-marker{display:none}
+  .faq-list summary::after{content:"+";position:absolute;right:2px;font-size:24px;font-weight:500;color:var(--accent)}
+  .faq-list details[open] summary::after{content:"–"}
+  .faq-list details p{color:var(--muted);margin:0 0 20px;font-size:15.5px;max-width:560px}
+  @media (max-width:760px){.faq-grid{grid-template-columns:1fr}}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:980px){
+    .service-grid{grid-template-columns:1fr 1fr}
+    .cert-grid{grid-template-columns:1fr}
+    .pill.p1{left:-8px}.pill.p2{right:-8px}.pill.p3{right:-8px}
+  }
+  /* Below desktop width the full nav bar no longer fits, so it collapses
+     to the menu button earlier than the rest of the layout stacks. */
+  @media (max-width:1080px){
+    nav{gap:12px}
+    .brand{margin-right:auto}
+    .nav-links{
+      display:none;position:absolute;top:78px;left:0;right:0;z-index:20;margin:0;
+      background:var(--card);border:1px solid var(--line);border-radius:20px;padding:12px;
+      flex-direction:column;gap:2px;box-shadow:0 24px 50px rgba(0,0,0,.5);
+    }
+    .nav-links.open{display:flex}
+    .nav-links a{padding:13px 14px;border-radius:12px}
+    .nav-links a:hover{background:var(--accent-soft)}
+    nav .btn{display:none}
+    .menu-btn{display:block}
+  }
+  @media (max-width:760px){
+    nav{gap:12px}
+    .brand{font-size:17px;margin-right:auto}
+    .nav-links{
+      display:none;position:absolute;top:78px;left:0;right:0;z-index:20;margin:0;
+      background:var(--card);border:1px solid var(--line);border-radius:20px;padding:12px;
+      flex-direction:column;gap:2px;box-shadow:0 24px 50px rgba(0,0,0,.5);
+    }
+    .nav-links.open{display:flex}
+    .nav-links a{padding:13px 14px;border-radius:12px}
+    .nav-links a:hover{background:var(--accent-soft)}
+    nav .btn{display:none}
+    .menu-btn{display:block}
+    .hero{padding-top:8px}
+    .arch-wrap{margin-top:64px}
+    .hero-bottom{grid-template-columns:1fr;margin-top:-70px;gap:24px}
+    .hero-stats{justify-self:stretch;width:100%}
+    .pill{font-size:12.5px;padding:7px 13px}
+    section{padding-top:72px}
+    .about-head{grid-template-columns:1fr}
+    .about-grid{grid-template-columns:1fr}
+    .about-photo{min-height:320px}
+    .work-card{grid-template-columns:1fr;padding:26px}
+    .work-info{order:2}
+    .work-img{order:1}
+    .service-grid{grid-template-columns:1fr}
+    .skill-grid{grid-template-columns:1fr}
+    .contact-grid{grid-template-columns:1fr}
+    .index-list li{flex-direction:column;gap:3px}
+    .services-zone,.contact-zone{margin-top:72px;padding-top:72px}
+  }
+</style>
+</head>
+<body>
+
+<div class="hero-zone">
+  <div class="wrap">
+    <nav aria-label="Main">
+      <a class="brand" href="#top"><span class="mark" id="brandMark">GR</span><span id="brandName">Golam Rabbani</span></a>
+      <div class="nav-links" id="navLinks">
+        <a href="#about">About</a>
+        <a href="#work">Work</a>
+        <a href="#services">Services</a>
+        <a href="#skills">Skills</a>
+        <a href="#certificates">Certificates</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <a class="btn" id="navCta" href="https://wa.me/8801518924889" target="_blank" rel="noopener"><span class="label">Get in Touch</span><span class="arrow" aria-hidden="true">→</span></a>
+      <div class="settings">
+        <button class="settings-btn" id="settingsBtn" aria-label="Settings" aria-expanded="false" aria-haspopup="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.55-1 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34h.01a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55h.01a1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87v.01a1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1z"/></svg>
+        </button>
+        <div class="settings-panel" id="settingsPanel" hidden role="dialog" aria-label="Settings">
+          <h2>Settings</h2>
+          <p class="settings-sub">Theme Colour</p>
+          <div class="theme-options" role="radiogroup" aria-label="Theme colour">
+            <button class="theme-option" role="radio" aria-checked="false" data-accent="blue"><span class="swatch sw-blue"></span>Blue<span class="check" aria-hidden="true">✓</span></button>
+            <button class="theme-option" role="radio" aria-checked="false" data-accent="purple"><span class="swatch sw-purple"></span>Purple<span class="check" aria-hidden="true">✓</span></button>
+            <button class="theme-option" role="radio" aria-checked="true" data-accent="light-green"><span class="swatch sw-light-green"></span>Light Green<span class="check" aria-hidden="true">✓</span></button>
+            <button class="theme-option" role="radio" aria-checked="false" data-accent="yellow"><span class="swatch sw-yellow"></span>Yellow<span class="check" aria-hidden="true">✓</span></button>
+            <button class="theme-option" role="radio" aria-checked="false" data-accent="orange"><span class="swatch sw-orange"></span>Orange<span class="check" aria-hidden="true">✓</span></button>
+          </div>
+        </div>
+      </div>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">☰</button>
+    </nav>
+
+    <header class="hero" id="top">
+      <div class="ghost" id="heroGhost" aria-hidden="true">DESIGNER</div>
+      <div class="arch-wrap" id="archWrap">
+        <span class="pill p1">Social Media Design</span>
+        <span class="pill p2">Book Covers</span>
+        <span class="pill p3">Video Editing</span>
+        <div class="arch">
+          <img id="heroImage" src="assets/portrait.jpg" alt="A K M Golam Rabbani standing in tall green grass" />
+        </div>
+      </div>
+      <div class="hero-bottom">
+        <div>
+          <p class="hero-hello" id="heroHello">Hey, I’m A K M Golam Rabbani</p>
+          <h1 id="heroTitle">Graphic Design<br />&amp; Video Editing</h1>
+          <p class="hero-sub" id="heroSub">I help brands, entrepreneurs, authors and businesses create clean, modern visuals that communicate clearly and attract the right audience.</p>
+          <a class="btn" href="#work"><span class="label" id="heroCta">See Selected Work</span><span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+        <div class="hero-stats" id="heroStats">
+          <div class="stat-card"><small>Years of<br />Experience</small><b>2.5+</b></div>
+          <div class="stat-card"><small>Projects<br />Completed</small><b>150+</b></div>
+          <div class="stat-card"><small>Happy<br />Clients</small><b>70+</b></div>
+        </div>
+      </div>
+      <div class="hero-meta" id="heroMeta">
+        <span>Dhaka, Bangladesh</span>
+        <span>Social Media Design</span>
+        <span>Brand Guidelines</span>
+        <span>Presentations</span>
+        <span>Canva Templates</span>
+      </div>
+    </header>
+  </div>
+</div>
+
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track" id="tickerTrack"></div>
+</div>
+
+<main>
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="wrap">
+      <div class="about-head reveal">
+        <p class="sec-label"><span id="aboutLabel">About Me</span></p>
+        <h2 class="sec-title"><span id="aboutTitle">Designs and videos that are purposeful, brand-focused and impactful.</span></h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-photo reveal">
+          <img id="aboutImage" src="assets/portrait.jpg" alt="Portrait of A K M Golam Rabbani" loading="lazy" />
+        </div>
+        <div class="about-cards" id="aboutCards">
+          <div class="stat-card reveal"><small>Projects<br />Completed</small><b>150+</b></div>
+          <div class="stat-card reveal"><small>Clients<br />Served</small><b>70+</b></div>
+          <div class="bio-card reveal">
+            <p>I am a passionate Graphic Designer and Video Editor specialising in Social Media Design, PowerPoint Presentation Design, Book Cover Design, Brand Guidelines, Canva Templates, and professional video editing.</p>
+            <p>My work combines creativity, strategy, and attention to detail. I also edit videos using Adobe Premiere Pro and CapCut for social media, branding, promotional, and marketing projects, helping clients stand out and grow their visual presence.</p>
+            <div class="chips">
+              <span>Social Media Design</span><span>Book Cover Design</span><span>Brand Guidelines</span>
+              <span>PowerPoint Presentations</span><span>Canva Templates</span><span>Video Editing</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORK -->
+  <section id="work">
+    <div class="wrap">
+      <p class="sec-label center reveal" id="workLabel">Selected Work</p>
+      <h2 class="sec-title center reveal" id="workTitle">Projects across design<br />&amp; visual storytelling</h2>
+
+      <div class="filters" id="filters" role="group" aria-label="Filter projects by category">
+        <button class="active" data-filter="all">All Work</button>
+        <button data-filter="social">Social Media Creative</button>
+        <button data-filter="book">Book Cover</button>
+        <button data-filter="brand">Brand Design</button>
+        <button data-filter="presentation">Presentation</button>
+        <button data-filter="canva">Canva Design</button>
+      </div>
+
+      <div class="work-list" id="workList">
+        <article class="work-card reveal" data-cat="social">
+          <div class="work-top"><h3>Amazon Jewelry Product<br />Marketing Creative</h3><span class="work-num">01</span></div>
+          <div class="work-info">
+            <p class="work-cat">Social Media Creative</p>
+            <p class="desc">A set of luxury jewellery product creatives — rings, bracelets and earrings presented in premium, scroll-stopping layouts for online marketing.</p>
+            <a class="btn" href="https://wa.me/8801518924889?text=Hi%2C%20I%20saw%20your%20jewellery%20creative%20work%20and%20want%20something%20similar." target="_blank" rel="noopener"><span class="label">Start a Project</span><span class="arrow" aria-hidden="true">→</span></a>
+          </div>
+          <a class="work-img" style="aspect-ratio:476/227" href="assets/work-amazon-jewelry.jpg" target="_blank" rel="noopener" aria-label="View full-size image: Jewellery product marketing creatives" title="View full size"><img src="assets/work-amazon-jewelry.jpg" alt="Jewellery product marketing creatives" width="476" height="227" loading="lazy" /></a>
+        </article>
+
+        <article class="work-card reveal" data-cat="book">
+          <div class="work-top"><h3>Father &amp; Son Relationship<br />Book Cover Design</h3><span class="work-num">02</span></div>
+          <div class="work-info">
+            <p class="work-cat">Book Cover</p>
+            <p class="desc">A warm, story-led hardcover design for “Adventures With Dad” — front, back and spine composed as one complete, print-ready cover.</p>
+            <a class="btn" href="https://wa.me/8801518924889?text=Hi%2C%20I%20need%20a%20book%20cover%20design." target="_blank" rel="noopener"><span class="label">Start a Project</span><span class="arrow" aria-hidden="true">→</span></a>
+          </div>
+          <a class="work-img" style="aspect-ratio:474/227" href="assets/work-father-son-book-cover.jpg" target="_blank" rel="noopener" aria-label="View full-size image: Adventures With Dad book cover design" title="View full size"><img src="assets/work-father-son-book-cover.jpg" alt="Adventures With Dad book cover design" width="474" height="227" loading="lazy" /></a>
+        </article>
+
+        <article class="work-card reveal" data-cat="presentation">
+          <div class="work-top"><h3>Modern Logistics Investor<br />Pitch Deck Design</h3><span class="work-num">03</span></div>
+          <div class="work-info">
+            <p class="work-cat">Presentation</p>
+            <p class="desc">A bold, data-clear investor presentation — market story, traction and execution plan laid out in confident, easy-to-follow slides.</p>
+            <a class="btn" href="https://wa.me/8801518924889?text=Hi%2C%20I%20need%20a%20pitch%20deck%20presentation%20design." target="_blank" rel="noopener"><span class="label">Start a Project</span><span class="arrow" aria-hidden="true">→</span></a>
+          </div>
+          <a class="work-img" style="aspect-ratio:476/215" href="assets/work-modern-logistics-pitch-deck.jpg" target="_blank" rel="noopener" aria-label="View full-size image: Modern logistics investor pitch deck slides" title="View full size"><img src="assets/work-modern-logistics-pitch-deck.jpg" alt="Modern logistics investor pitch deck slides" width="476" height="215" loading="lazy" /></a>
+        </article>
+
+        <article class="work-card reveal" data-cat="canva">
+          <div class="work-top"><h3>Luxury Real Estate Buyer Guide<br />&amp; Welcome Booklet</h3><span class="work-num">04</span></div>
+          <div class="work-info">
+            <p class="work-cat">Canva Design</p>
+            <p class="desc">An elegant, editable Canva booklet guiding buyers through the process — welcome pages, checklists and timelines in a refined layout.</p>
+            <a class="btn" href="https://wa.me/8801518924889?text=Hi%2C%20I%20need%20a%20Canva%20template%20design." target="_blank" rel="noopener"><span class="label">Start a Project</span><span class="arrow" aria-hidden="true">→</span></a>
+          </div>
+          <a class="work-img" style="aspect-ratio:474/240" href="assets/work-luxury-real-estate-booklet.jpg" target="_blank" rel="noopener" aria-label="View full-size image: Luxury real estate buyer guide booklet design" title="View full size"><img src="assets/work-luxury-real-estate-booklet.jpg" alt="Luxury real estate buyer guide booklet design" width="474" height="240" loading="lazy" /></a>
+        </article>
+
+        <article class="work-card reveal" data-cat="social">
+          <div class="work-top"><h3>HamaMed 9 Skincare<br />Campaign Design</h3><span class="work-num">05</span></div>
+          <div class="work-info">
+            <p class="work-cat">Social Media Creative</p>
+            <p class="desc">A fresh, botanical social campaign for a skincare range — consistent product posts built around ingredients and everyday care.</p>
+            <a class="btn" href="https://wa.me/8801518924889?text=Hi%2C%20I%20need%20social%20media%20campaign%20creatives." target="_blank" rel="noopener"><span class="label">Start a Project</span><span class="arrow" aria-hidden="true">→</span></a>
+          </div>
+          <a class="work-img" style="aspect-ratio:473/235" href="assets/work-hamamed-skincare.jpg" target="_blank" rel="noopener" aria-label="View full-size image: HamaMed 9 skincare campaign creatives" title="View full size"><img src="assets/work-hamamed-skincare.jpg" alt="HamaMed 9 skincare campaign creatives" width="473" height="235" loading="lazy" /></a>
+        </article>
+
+        <article class="work-card reveal" data-cat="social">
+          <div class="work-top"><h3>Premium YouTube<br />Thumbnail Design</h3><span class="work-num">06</span></div>
+          <div class="work-info">
+            <p class="work-cat">Social Media Creative</p>
+            <p class="desc">High-contrast, click-focused YouTube thumbnails with bold typography and expressive composition that reads instantly at any size.</p>
+            <a class="btn" href="https://wa.me/8801518924889?text=Hi%2C%20I%20need%20YouTube%20thumbnail%20designs." target="_blank" rel="noopener"><span class="label">Start a Project</span><span class="arrow" aria-hidden="true">→</span></a>
+          </div>
+          <a class="work-img" style="aspect-ratio:476/241" href="assets/work-youtube-thumbnails.jpg" target="_blank" rel="noopener" aria-label="View full-size image: Premium YouTube thumbnail designs" title="View full size"><img src="assets/work-youtube-thumbnails.jpg" alt="Premium YouTube thumbnail designs" width="476" height="241" loading="lazy" /></a>
+        </article>
+
+        <article class="work-card reveal" data-cat="brand">
+          <div class="work-top"><h3>Premium Custom<br />Lanyard Design</h3><span class="work-num">07</span></div>
+          <div class="work-info">
+            <p class="work-cat">Brand Design</p>
+            <p class="desc">Branded lanyard artwork with clean logo placement and a nature-inspired palette, presented in a polished product mockup.</p>
+            <a class="btn" href="https://wa.me/8801518924889?text=Hi%2C%20I%20need%20brand%20design%20work." target="_blank" rel="noopener"><span class="label">Start a Project</span><span class="arrow" aria-hidden="true">→</span></a>
+          </div>
+          <a class="work-img" style="aspect-ratio:473/248" href="assets/work-custom-lanyard.jpg" target="_blank" rel="noopener" aria-label="View full-size image: Premium custom lanyard design" title="View full size"><img src="assets/work-custom-lanyard.jpg" alt="Premium custom lanyard design" width="473" height="248" loading="lazy" /></a>
+        </article>
+
+        <article class="work-card reveal" data-cat="presentation">
+          <div class="work-top"><h3>Medical Conference<br />Presentation Design</h3><span class="work-num">08</span></div>
+          <div class="work-info">
+            <p class="work-cat">Presentation</p>
+            <p class="desc">A structured medical research deck — dense content organised into clear diagrams, timelines and readable slide layouts.</p>
+            <a class="btn" href="https://wa.me/8801518924889?text=Hi%2C%20I%20need%20a%20presentation%20design." target="_blank" rel="noopener"><span class="label">Start a Project</span><span class="arrow" aria-hidden="true">→</span></a>
+          </div>
+          <a class="work-img" style="aspect-ratio:473/214" href="assets/work-medical-conference.jpg" target="_blank" rel="noopener" aria-label="View full-size image: Medical conference presentation slides" title="View full size"><img src="assets/work-medical-conference.jpg" alt="Medical conference presentation slides" width="473" height="214" loading="lazy" /></a>
+        </article>
+
+        <article class="work-card reveal" data-cat="social">
+          <div class="work-top"><h3>HMO Property<br />Investment Guide</h3><span class="work-num">09</span></div>
+          <div class="work-info">
+            <p class="work-cat">Social Media Creative</p>
+            <p class="desc">A complete visual guide for property investors — types, demand and process explained through bold, structured creative pages.</p>
+            <a class="btn" href="https://wa.me/8801518924889?text=Hi%2C%20I%20need%20marketing%20creative%20design." target="_blank" rel="noopener"><span class="label">Start a Project</span><span class="arrow" aria-hidden="true">→</span></a>
+          </div>
+          <a class="work-img" style="aspect-ratio:474/214" href="assets/work-hmo-property-guide.jpg" target="_blank" rel="noopener" aria-label="View full-size image: HMO property investment guide design" title="View full size"><img src="assets/work-hmo-property-guide.jpg" alt="HMO property investment guide design" width="474" height="214" loading="lazy" /></a>
+        </article>
+      </div>
+
+      <div class="more-work reveal" id="moreWork">
+        <h3>More selected work</h3>
+        <p class="note">Further projects from the portfolio — ask on WhatsApp and I’ll share the full samples.</p>
+        <ul class="index-list">
+          <li><b>Website Marketing Creative Design</b><span>Social Media Creative</span></li>
+          <li><b>Car Wash Detailing Promotional Creative</b><span>Social Media Creative</span></li>
+          <li><b>GLOWIC Wonder Growth Oil Creative Design</b><span>Social Media Creative</span></li>
+          <li><b>Dark Fantasy Hardcover Book Cover Design</b><span>Book Cover</span></li>
+          <li><b>The Endless Mirror — Hardcover Book Cover Design</b><span>Book Cover</span></li>
+          <li><b>Elegant Women’s Day Appreciation Card Design</b><span>Card Design</span></li>
+          <li><b>Real Estate Technology Investor Presentation Design</b><span>Presentation</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <div class="services-zone" id="services">
+    <div class="wrap">
+      <p class="sec-label center reveal" id="servicesLabel">My Services</p>
+      <h2 class="sec-title center reveal" id="servicesTitle">Design services<br />for growing brands</h2>
+      <div class="service-grid" id="serviceGrid">
+        <article class="service alt reveal">
+          <h3>Social Media<br />Poster Design</h3>
+          <p>Engaging, conversion-focused social media creatives that strengthen brand presence and attract target audiences across digital platforms.</p>
+          <div class="foot">
+            <div class="price"><small>Starting at</small>$5</div>
+            <a class="go" href="https://wa.me/8801518924889?text=Hi%2C%20I%20want%20a%20social%20media%20poster%20design." target="_blank" rel="noopener" aria-label="Ask about social media poster design on WhatsApp">→</a>
+          </div>
+        </article>
+        <article class="service reveal">
+          <h3>Book Cover<br />Design</h3>
+          <p>Eye-catching, market-ready book covers that capture attention and reflect the essence of each story or message.</p>
+          <div class="foot">
+            <div class="price"><small>Starting at</small>$10</div>
+            <a class="go" href="https://wa.me/8801518924889?text=Hi%2C%20I%20want%20a%20book%20cover%20design." target="_blank" rel="noopener" aria-label="Ask about book cover design on WhatsApp">→</a>
+          </div>
+        </article>
+        <article class="service reveal">
+          <h3>Brand Guidelines<br />Design</h3>
+          <p>Complete visual identity design including logos, mockups, and brand guidelines that keep every touchpoint consistent.</p>
+          <div class="foot">
+            <div class="price"><small>Starting at</small>$25</div>
+            <a class="go" href="https://wa.me/8801518924889?text=Hi%2C%20I%20want%20brand%20guidelines%20design." target="_blank" rel="noopener" aria-label="Ask about brand guidelines design on WhatsApp">→</a>
+          </div>
+        </article>
+        <article class="service reveal">
+          <h3>PowerPoint<br />Presentation Design</h3>
+          <p>Clean, editable presentations that communicate ideas clearly and effectively — from pitch decks to conference slides.</p>
+          <div class="foot">
+            <div class="price"><small>Starting at</small>$15</div>
+            <a class="go" href="https://wa.me/8801518924889?text=Hi%2C%20I%20want%20a%20PowerPoint%20presentation%20design." target="_blank" rel="noopener" aria-label="Ask about presentation design on WhatsApp">→</a>
+          </div>
+        </article>
+        <article class="service alt reveal">
+          <h3>Canva Template<br />Design</h3>
+          <p>Reusable, easy-to-edit Canva templates for marketing, branding, and business communication.</p>
+          <div class="foot">
+            <div class="price"><small>Starting at</small>$10</div>
+            <a class="go" href="https://wa.me/8801518924889?text=Hi%2C%20I%20want%20a%20Canva%20template%20design." target="_blank" rel="noopener" aria-label="Ask about Canva template design on WhatsApp">→</a>
+          </div>
+        </article>
+        <article class="service reveal">
+          <h3>Video<br />Editing</h3>
+          <p>Professional edits for social media, branding, promotional, and marketing projects using Adobe Premiere Pro and CapCut.</p>
+          <div class="foot">
+            <div class="price"><small>Starting at</small>$20</div>
+            <a class="go" href="https://wa.me/8801518924889?text=Hi%2C%20I%20want%20video%20editing%20for%20my%20project." target="_blank" rel="noopener" aria-label="Ask about video editing on WhatsApp">→</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="wrap">
+      <p class="sec-label center reveal" id="skillsLabel">My Skills</p>
+      <h2 class="sec-title center reveal" id="skillsTitle">Tools &amp; expertise</h2>
+      <div class="skill-grid" id="skillGrid">
+        <div class="skill-panel reveal">
+          <h3>Design Tools</h3>
+          <div class="skill"><div class="row"><span>Adobe Photoshop</span><output>95%</output></div><div class="bar"><i data-w="95" style="width:95%"></i></div></div>
+          <div class="skill"><div class="row"><span>Adobe Illustrator</span><output>90%</output></div><div class="bar"><i data-w="90" style="width:90%"></i></div></div>
+          <div class="skill"><div class="row"><span>Adobe Premiere Pro</span><output>90%</output></div><div class="bar"><i data-w="90" style="width:90%"></i></div></div>
+          <div class="skill"><div class="row"><span>Adobe InDesign</span><output>80%</output></div><div class="bar"><i data-w="80" style="width:80%"></i></div></div>
+          <div class="skill"><div class="row"><span>Canva</span><output>95%</output></div><div class="bar"><i data-w="95" style="width:95%"></i></div></div>
+        </div>
+        <div class="skill-panel reveal">
+          <h3>Design Expertise</h3>
+          <div class="skill"><div class="row"><span>Social Media Design</span><output>95%</output></div><div class="bar"><i data-w="95" style="width:95%"></i></div></div>
+          <div class="skill"><div class="row"><span>PowerPoint Presentation Design</span><output>80%</output></div><div class="bar"><i data-w="80" style="width:80%"></i></div></div>
+          <div class="skill"><div class="row"><span>Book Cover Design</span><output>90%</output></div><div class="bar"><i data-w="90" style="width:90%"></i></div></div>
+          <div class="skill"><div class="row"><span>Brand Guidelines</span><output>85%</output></div><div class="bar"><i data-w="85" style="width:85%"></i></div></div>
+          <div class="skill"><div class="row"><span>Canva Templates</span><output>95%</output></div><div class="bar"><i data-w="95" style="width:95%"></i></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CERTIFICATES -->
+  <section id="certificates">
+    <div class="wrap">
+      <p class="sec-label center reveal" id="certLabel">Credentials</p>
+      <h2 class="sec-title center reveal" id="certTitle">My certificates</h2>
+      <div class="cert-grid" id="certGrid">
+        <article class="cert reveal">
+          <div class="badge" aria-hidden="true">✦</div>
+          <h3>Graphic Designer</h3>
+          <p>Creative IT</p>
+          <span class="year">2022</span>
+        </article>
+        <article class="cert reveal">
+          <div class="badge" aria-hidden="true">✦</div>
+          <h3>Adobe Certified Expert</h3>
+          <p>Adobe</p>
+          <span class="year">2023</span>
+        </article>
+        <article class="cert reveal">
+          <div class="badge" aria-hidden="true">✦</div>
+          <h3>Video Editing</h3>
+          <p>UY Lab</p>
+          <span class="year">2024</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="wrap">
+      <div class="faq-grid">
+        <div class="faq-intro">
+          <p class="sec-label" id="faqLabel">FAQ</p>
+          <h2 id="faqTitle">Questions about<br />working together?</h2>
+          <a class="btn light" id="faqCta" href="https://wa.me/8801518924889" target="_blank" rel="noopener"><span class="label">Ask on WhatsApp</span><span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+        <div class="faq-list" id="faqList">
+          <details open>
+            <summary>What services do you offer?</summary>
+            <p>Social media poster design, book cover design, brand guidelines, PowerPoint presentation design, Canva template design and video editing. Starting prices for each service are listed above.</p>
+          </details>
+          <details>
+            <summary>How do I start a project?</summary>
+            <p>Send a message on WhatsApp or email with a short description of what you need. I’ll reply with the next steps, and we can agree the scope before work begins.</p>
+          </details>
+          <details>
+            <summary>What should I share for a design project?</summary>
+            <p>Your brand name and logo if you have one, the text or content to include, any colours or styles you like, and examples of designs you admire. For a book cover, the title, author name and genre help most.</p>
+          </details>
+          <details>
+            <summary>What kind of videos do you edit?</summary>
+            <p>Social media, branding, promotional and marketing videos, edited in Adobe Premiere Pro and CapCut.</p>
+          </details>
+          <details>
+            <summary>Where are you based?</summary>
+            <p>I’m based in Dhaka, Bangladesh, and work with clients online — you can reach me on WhatsApp, Facebook, Instagram or email.</p>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <div class="contact-zone" id="contact">
+    <div class="wrap">
+      <p class="sec-label center reveal" id="contactLabel">Contact</p>
+      <h2 class="sec-title center reveal" id="contactTitle">Let’s work together</h2>
+      <div class="contact-grid">
+        <div class="reveal" id="contactInfo">
+          <h3>Have a project in mind?</h3>
+          <p class="lead">Tell me what you’re building — a campaign, a cover, a deck or a video — and I’ll reply with the next steps.</p>
+          <a class="contact-line" href="mailto:rabbanisiam52@gmail.com">
+            <span class="ic" aria-hidden="true">✉</span>
+            <span><small>Email</small>rabbanisiam52@gmail.com</span>
+          </a>
+          <a class="contact-line" href="tel:+8801518924889">
+            <span class="ic" aria-hidden="true">☎</span>
+            <span><small>Phone / WhatsApp</small>+880 1518 92-4889</span>
+          </a>
+          <div class="contact-line">
+            <span class="ic" aria-hidden="true">◎</span>
+            <span><small>Location</small>Dhaka, Bangladesh</span>
+          </div>
+          <div class="socials">
+            <a href="https://wa.me/8801518924889" target="_blank" rel="noopener">WhatsApp</a>
+            <a href="https://www.facebook.com/golam.rabbani.908811" target="_blank" rel="noopener">Facebook</a>
+            <a href="https://www.instagram.com/golam_rabbani1/" target="_blank" rel="noopener">Instagram</a>
+          </div>
+        </div>
+        <form id="contactForm" class="reveal">
+          <label>Your Name
+            <input name="name" type="text" autocomplete="name" placeholder="Your name" required />
+          </label>
+          <label>Your Email
+            <input name="email" type="email" autocomplete="email" placeholder="you@example.com" required />
+          </label>
+          <label>Subject
+            <input name="subject" type="text" placeholder="Project enquiry" />
+          </label>
+          <label>Your Message
+            <textarea name="message" placeholder="Tell me about your project…" required></textarea>
+          </label>
+          <button type="submit" class="btn"><span class="label">Send via Email</span><span class="arrow" aria-hidden="true">→</span></button>
+        </form>
+      </div>
+      <footer>
+        <div class="foot-row" id="footRow">
+          <span><b>A K M Golam Rabbani</b> — Graphic Designer &amp; Video Editor</span>
+          <span>Dhaka, Bangladesh</span>
+          <span>© 2026 A K M Golam Rabbani</span>
+        </div>
+      </footer>
+    </div>
+  </div>
+</main>
+
+<script>
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  function esc(v) {
+    return String(v == null ? "" : v)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+  function lines(v) { return esc(v).replace(/\n/g, "<br />"); }
+  function wa(number, msg) {
+    return "https://wa.me/" + String(number || "").replace(/\D/g, "") +
+      (msg ? "?text=" + encodeURIComponent(msg) : "");
+  }
+  function btn(href, label) {
+    return '<a class="btn" href="' + esc(href) + '" target="_blank" rel="noopener">' +
+      '<span class="label">' + esc(label) + '</span><span class="arrow" aria-hidden="true">→</span></a>';
+  }
+  var io = null;
+  function initReveal() {
+    if (io) io.disconnect();
+    io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("in");
+        entry.target.querySelectorAll(".bar i").forEach(function (bar) {
+          bar.style.width = bar.getAttribute("data-w") + "%";
+        });
+        io.unobserve(entry.target);
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll(".reveal").forEach(function (el) { io.observe(el); });
+  }
+  function initFilters() {
+    var btns = document.querySelectorAll("#filters button");
+    var cards = document.querySelectorAll("#workList .work-card");
+    btns.forEach(function (b) {
+      b.addEventListener("click", function () {
+        btns.forEach(function (x) { x.classList.remove("active"); });
+        b.classList.add("active");
+        var f = b.getAttribute("data-filter");
+        cards.forEach(function (card) {
+          var show = f === "all" || card.getAttribute("data-cat") === f;
+          card.hidden = !show;
+          if (show) card.classList.add("in");
+        });
+      });
+    });
+  }
+  function applyTheme(name) {
+    var valid = ["blue", "purple", "light-green", "yellow", "orange"];
+    if (valid.indexOf(name) === -1) name = "light-green";
+    document.documentElement.setAttribute("data-accent", name);
+    document.querySelectorAll(".theme-option").forEach(function (o) {
+      o.setAttribute("aria-checked", o.getAttribute("data-accent") === name ? "true" : "false");
+    });
+  }
+  function render(c) {
+    var p = c.profile || {}, hero = c.hero || {}, about = c.about || {},
+        work = c.work || {}, services = c.services || {}, skills = c.skills || {},
+        certs = c.certificates || {}, faq = c.faq || {}, contact = c.contact || {};
+    applyTheme((c.theme || {}).default);
+    document.title = (p.fullName || "") + " — " + (p.role || "");
+    if ($("brandMark")) $("brandMark").textContent = p.brandMark || "";
+    if ($("brandName")) $("brandName").textContent = p.brandName || "";
+    if ($("navCta")) $("navCta").href = wa(contact.whatsappNumber);
+    if ($("heroGhost")) $("heroGhost").textContent = hero.ghostWord || "";
+    var arch = $("archWrap");
+    if (arch) {
+      arch.querySelectorAll(".pill").forEach(function (el) { el.remove(); });
+      (hero.pills || []).slice(0, 3).forEach(function (pill, i) {
+        var s = document.createElement("span");
+        s.className = "pill p" + (i + 1); s.textContent = pill;
+        arch.insertBefore(s, arch.firstChild);
+      });
+    }
+    if ($("heroImage") && hero.image) { $("heroImage").src = hero.image; $("heroImage").alt = hero.imageAlt || ""; }
+    if ($("heroHello")) $("heroHello").textContent = hero.hello || "";
+    if ($("heroTitle")) $("heroTitle").innerHTML = lines(hero.title);
+    if ($("heroSub")) $("heroSub").textContent = hero.subtitle || "";
+    if ($("heroCta")) $("heroCta").textContent = hero.ctaLabel || "See Selected Work";
+    if ($("heroStats")) $("heroStats").innerHTML = (hero.stats || []).map(function (s) {
+      return '<div class="stat-card"><small>' + lines(s.label) + "</small><b>" + esc(s.value) + "</b></div>";
+    }).join("");
+    if ($("heroMeta")) $("heroMeta").innerHTML = (hero.meta || []).map(function (m) {
+      return "<span>" + esc(m) + "</span>";
+    }).join("");
+    var track = $("tickerTrack"), th = "";
+    for (var r = 0; r < 2; r++) (hero.ticker || []).forEach(function (t) {
+      th += "<span>" + esc(t) + "</span><span><i>✦</i></span>";
+    });
+    if (track) track.innerHTML = th;
+
+    if ($("aboutLabel")) $("aboutLabel").textContent = about.label || "";
+    if ($("aboutTitle")) $("aboutTitle").innerHTML = lines(about.title);
+    if ($("aboutImage") && about.image) { $("aboutImage").src = about.image; $("aboutImage").alt = about.imageAlt || ""; }
+    if ($("aboutCards")) $("aboutCards").innerHTML =
+      (about.stats || []).map(function (s) {
+        return '<div class="stat-card reveal"><small>' + lines(s.label) + "</small><b>" + esc(s.value) + "</b></div>";
+      }).join("") +
+      '<div class="bio-card reveal">' +
+      (about.paragraphs || []).map(function (t) { return "<p>" + esc(t) + "</p>"; }).join("") +
+      '<div class="chips">' + (about.chips || []).map(function (ch) {
+        return "<span>" + esc(ch) + "</span>";
+      }).join("") + "</div></div>";
+
+    if ($("workLabel")) $("workLabel").textContent = work.label || "";
+    if ($("workTitle")) $("workTitle").innerHTML = lines(work.title);
+    if ($("filters")) $("filters").innerHTML = (work.filters || []).map(function (f, i) {
+      return '<button class="' + (i === 0 ? "active" : "") + '" data-filter="' + esc(f.value) + '">' + esc(f.label) + "</button>";
+    }).join("");
+    if ($("workList")) $("workList").innerHTML = (work.projects || []).map(function (pr, i) {
+      var w = pr.imageWidth, h = pr.imageHeight;
+      var ratio = (w && h) ? ' style="aspect-ratio:' + w + "/" + h + '"' : "";
+      var dims = (w && h) ? ' width="' + w + '" height="' + h + '"' : "";
+      return '<article class="work-card reveal" data-cat="' + esc(pr.category) + '">' +
+        '<div class="work-top"><h3>' + lines(pr.title) + '</h3><span class="work-num">' +
+        String(i + 1).padStart(2, "0") + "</span></div>" +
+        '<div class="work-info"><p class="work-cat">' + esc(pr.categoryLabel) + "</p>" +
+        '<p class="desc">' + esc(pr.description) + "</p>" +
+        btn(wa(contact.whatsappNumber, pr.whatsappMessage), "Start a Project") + "</div>" +
+        '<a class="work-img"' + ratio + ' href="' + esc(pr.image) + '" target="_blank" rel="noopener" ' +
+        'aria-label="View full-size image: ' + esc(pr.imageAlt) + '" title="View full size">' +
+        '<img src="' + esc(pr.image) + '" alt="' + esc(pr.imageAlt) + '"' + dims + ' loading="lazy" /></a></article>';
+    }).join("");
+    if ($("moreWork")) $("moreWork").innerHTML =
+      "<h3>" + esc(work.moreTitle) + '</h3><p class="note">' + esc(work.moreNote) + '</p><ul class="index-list">' +
+      (work.moreProjects || []).map(function (m) {
+        return "<li><b>" + esc(m.title) + "</b><span>" + esc(m.category) + "</span></li>";
+      }).join("") + "</ul>";
+
+    if ($("servicesLabel")) $("servicesLabel").textContent = services.label || "";
+    if ($("servicesTitle")) $("servicesTitle").innerHTML = lines(services.title);
+    if ($("serviceGrid")) $("serviceGrid").innerHTML = (services.items || []).map(function (sv, i) {
+      return '<article class="service' + (i % 3 === 0 ? " alt" : "") + ' reveal"><h3>' + lines(sv.title) + "</h3><p>" +
+        esc(sv.description) + '</p><div class="foot"><div class="price"><small>Starting at</small>' + esc(sv.price) +
+        '</div><a class="go" href="' + esc(wa(contact.whatsappNumber, sv.whatsappMessage)) +
+        '" target="_blank" rel="noopener" aria-label="Ask about ' + esc(String(sv.title || "").replace(/\n/g, " ")) +
+        ' on WhatsApp">→</a></div></article>';
+    }).join("");
+
+    if ($("skillsLabel")) $("skillsLabel").textContent = skills.label || "";
+    if ($("skillsTitle")) $("skillsTitle").innerHTML = lines(skills.title);
+    function panel(title, items) {
+      return '<div class="skill-panel reveal"><h3>' + esc(title) + "</h3>" + (items || []).map(function (sk) {
+        var pct = Math.max(0, Math.min(100, Number(sk.percent) || 0));
+        return '<div class="skill"><div class="row"><span>' + esc(sk.name) + "</span><output>" + pct +
+          '%</output></div><div class="bar"><i data-w="' + pct + '" style="width:' + pct + '%"></i></div></div>';
+      }).join("") + "</div>";
+    }
+    if ($("skillGrid")) $("skillGrid").innerHTML =
+      panel(skills.toolsTitle, skills.tools) + panel(skills.expertiseTitle, skills.expertise);
+
+    if ($("certLabel")) $("certLabel").textContent = certs.label || "";
+    if ($("certTitle")) $("certTitle").innerHTML = lines(certs.title);
+    if ($("certGrid")) $("certGrid").innerHTML = (certs.items || []).map(function (ct) {
+      return '<article class="cert reveal"><div class="badge" aria-hidden="true">✦</div><h3>' + esc(ct.title) +
+        "</h3><p>" + esc(ct.issuer) + '</p><span class="year">' + esc(ct.year) + "</span></article>";
+    }).join("");
+
+    if ($("faqLabel")) $("faqLabel").textContent = faq.label || "";
+    if ($("faqTitle")) $("faqTitle").innerHTML = lines(faq.title);
+    if ($("faqCta")) $("faqCta").href = wa(contact.whatsappNumber);
+    if ($("faqList")) $("faqList").innerHTML = (faq.items || []).map(function (f, i) {
+      return "<details" + (i === 0 ? " open" : "") + "><summary>" + esc(f.question) + "</summary><p>" +
+        esc(f.answer) + "</p></details>";
+    }).join("");
+
+    if ($("contactLabel")) $("contactLabel").textContent = contact.label || "";
+    if ($("contactTitle")) $("contactTitle").innerHTML = lines(contact.title);
+    if ($("contactInfo")) $("contactInfo").innerHTML =
+      "<h3>" + esc(contact.heading) + '</h3><p class="lead">' + esc(contact.lead) + "</p>" +
+      '<a class="contact-line" href="mailto:' + esc(contact.email) + '"><span class="ic" aria-hidden="true">✉</span>' +
+      "<span><small>Email</small>" + esc(contact.email) + "</span></a>" +
+      '<a class="contact-line" href="tel:' + esc(contact.phoneHref) + '"><span class="ic" aria-hidden="true">☎</span>' +
+      "<span><small>Phone / WhatsApp</small>" + esc(contact.phoneDisplay) + "</span></a>" +
+      '<div class="contact-line"><span class="ic" aria-hidden="true">◎</span>' +
+      "<span><small>Location</small>" + esc(contact.location) + "</span></div>" +
+      '<div class="socials">' + (contact.socials || []).map(function (so) {
+        return '<a href="' + esc(so.url) + '" target="_blank" rel="noopener">' + esc(so.label) + "</a>";
+      }).join("") + "</div>";
+    if ($("footRow")) $("footRow").innerHTML =
+      "<span><b>" + esc(p.fullName) + "</b> — " + esc(p.role) + "</span><span>" +
+      esc(contact.location || p.location) + "</span><span>" + esc(contact.footerNote) + "</span>";
+    window.__contactEmail = contact.email;
+    initFilters();
+    initReveal();
+  }
+
+  // Mobile menu
+  var menuBtn = $("menuBtn"), navLinks = $("navLinks");
+  menuBtn.addEventListener("click", function () {
+    var open = navLinks.classList.toggle("open");
+    menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    menuBtn.textContent = open ? "✕" : "☰";
+  });
+  navLinks.addEventListener("click", function (e) {
+    if (e.target.tagName === "A") {
+      navLinks.classList.remove("open");
+      menuBtn.setAttribute("aria-expanded", "false");
+      menuBtn.textContent = "☰";
+    }
+  });
+
+  // Settings: theme colour switcher
+  var settingsBtn = $("settingsBtn"), settingsPanel = $("settingsPanel");
+  function closeSettings() {
+    settingsPanel.hidden = true;
+    settingsBtn.setAttribute("aria-expanded", "false");
+  }
+  settingsBtn.addEventListener("click", function (e) {
+    e.stopPropagation();
+    var willOpen = settingsPanel.hidden;
+    settingsPanel.hidden = !willOpen;
+    settingsBtn.setAttribute("aria-expanded", willOpen ? "true" : "false");
+  });
+  settingsPanel.addEventListener("click", function (e) { e.stopPropagation(); });
+  document.addEventListener("click", closeSettings);
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeSettings(); });
+  document.querySelectorAll(".theme-option").forEach(function (opt) {
+    opt.addEventListener("click", function () { applyTheme(opt.getAttribute("data-accent")); });
+  });
+
+  // Contact form -> visitor's email app
+  $("contactForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var fd = new FormData(e.target);
+    var subject = fd.get("subject") || "Project enquiry";
+    var body = "Name: " + fd.get("name") + "\nEmail: " + fd.get("email") + "\n\n" + fd.get("message");
+    window.location.href = "mailto:" + (window.__contactEmail || "rabbanisiam52@gmail.com") +
+      "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+  });
+
+  // Static HTML above is the fallback; content.json (edited via Pages CMS) overrides it.
+  initFilters();
+  initReveal();
+  if (typeof fetch === "function") fetch("content.json", { cache: "no-store" })
+    .then(function (r) { if (!r.ok) throw new Error("content " + r.status); return r.json(); })
+    .then(render)
+    .catch(function () { /* keep static fallback content */ });
+})();
+</script>
+
+</body>
+</html>

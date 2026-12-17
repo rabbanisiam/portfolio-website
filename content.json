@@ -1,0 +1,411 @@
+{
+  "theme": {
+    "default": "light-green"
+  },
+  "profile": {
+    "brandMark": "GR",
+    "brandName": "Golam Rabbani",
+    "fullName": "A K M Golam Rabbani",
+    "role": "Graphic Designer & Video Editor",
+    "location": "Dhaka, Bangladesh"
+  },
+  "hero": {
+    "ghostWord": "DESIGNER",
+    "pills": [
+      "Social Media Design",
+      "Book Covers",
+      "Video Editing"
+    ],
+    "image": "assets/portrait.jpg",
+    "imageAlt": "A K M Golam Rabbani standing in tall green grass",
+    "hello": "Hey, I’m A K M Golam Rabbani",
+    "title": "Graphic Design\n& Video Editing",
+    "subtitle": "I help brands, entrepreneurs, authors and businesses create clean, modern visuals that communicate clearly and attract the right audience.",
+    "ctaLabel": "See Selected Work",
+    "stats": [
+      {
+        "label": "Years of\nExperience",
+        "value": "2.5+"
+      },
+      {
+        "label": "Projects\nCompleted",
+        "value": "150+"
+      },
+      {
+        "label": "Happy\nClients",
+        "value": "70+"
+      }
+    ],
+    "meta": [
+      "Dhaka, Bangladesh",
+      "Social Media Design",
+      "Brand Guidelines",
+      "Presentations",
+      "Canva Templates"
+    ],
+    "ticker": [
+      "Social Media Design",
+      "Book Cover Design",
+      "Brand Guidelines",
+      "PowerPoint Presentations",
+      "Canva Templates",
+      "Video Editing"
+    ]
+  },
+  "about": {
+    "label": "About Me",
+    "title": "Designs and videos that are purposeful, brand-focused and impactful.",
+    "image": "assets/portrait.jpg",
+    "imageAlt": "Portrait of A K M Golam Rabbani",
+    "stats": [
+      {
+        "label": "Projects\nCompleted",
+        "value": "150+"
+      },
+      {
+        "label": "Clients\nServed",
+        "value": "70+"
+      }
+    ],
+    "paragraphs": [
+      "I am a passionate Graphic Designer and Video Editor specialising in Social Media Design, PowerPoint Presentation Design, Book Cover Design, Brand Guidelines, Canva Templates, and professional video editing.",
+      "My work combines creativity, strategy, and attention to detail. I also edit videos using Adobe Premiere Pro and CapCut for social media, branding, promotional, and marketing projects, helping clients stand out and grow their visual presence."
+    ],
+    "chips": [
+      "Social Media Design",
+      "Book Cover Design",
+      "Brand Guidelines",
+      "PowerPoint Presentations",
+      "Canva Templates",
+      "Video Editing"
+    ]
+  },
+  "work": {
+    "label": "Selected Work",
+    "title": "Projects across design\n& visual storytelling",
+    "filters": [
+      {
+        "value": "all",
+        "label": "All Work"
+      },
+      {
+        "value": "social",
+        "label": "Social Media Creative"
+      },
+      {
+        "value": "book",
+        "label": "Book Cover"
+      },
+      {
+        "value": "brand",
+        "label": "Brand Design"
+      },
+      {
+        "value": "presentation",
+        "label": "Presentation"
+      },
+      {
+        "value": "canva",
+        "label": "Canva Design"
+      }
+    ],
+    "projects": [
+      {
+        "title": "Amazon Jewelry Product\nMarketing Creative",
+        "category": "social",
+        "categoryLabel": "Social Media Creative",
+        "description": "A set of luxury jewellery product creatives — rings, bracelets and earrings presented in premium, scroll-stopping layouts for online marketing.",
+        "image": "assets/work-amazon-jewelry.jpg",
+        "imageAlt": "Jewellery product marketing creatives",
+        "imageWidth": 476,
+        "imageHeight": 227,
+        "whatsappMessage": "Hi, I saw your jewellery creative work and want something similar."
+      },
+      {
+        "title": "Father & Son Relationship\nBook Cover Design",
+        "category": "book",
+        "categoryLabel": "Book Cover",
+        "description": "A warm, story-led hardcover design for “Adventures With Dad” — front, back and spine composed as one complete, print-ready cover.",
+        "image": "assets/work-father-son-book-cover.jpg",
+        "imageAlt": "Adventures With Dad book cover design",
+        "imageWidth": 474,
+        "imageHeight": 227,
+        "whatsappMessage": "Hi, I need a book cover design."
+      },
+      {
+        "title": "Modern Logistics Investor\nPitch Deck Design",
+        "category": "presentation",
+        "categoryLabel": "Presentation",
+        "description": "A bold, data-clear investor presentation — market story, traction and execution plan laid out in confident, easy-to-follow slides.",
+        "image": "assets/work-modern-logistics-pitch-deck.jpg",
+        "imageAlt": "Modern logistics investor pitch deck slides",
+        "imageWidth": 476,
+        "imageHeight": 215,
+        "whatsappMessage": "Hi, I need a pitch deck presentation design."
+      },
+      {
+        "title": "Luxury Real Estate Buyer Guide\n& Welcome Booklet",
+        "category": "canva",
+        "categoryLabel": "Canva Design",
+        "description": "An elegant, editable Canva booklet guiding buyers through the process — welcome pages, checklists and timelines in a refined layout.",
+        "image": "assets/work-luxury-real-estate-booklet.jpg",
+        "imageAlt": "Luxury real estate buyer guide booklet design",
+        "imageWidth": 474,
+        "imageHeight": 240,
+        "whatsappMessage": "Hi, I need a Canva template design."
+      },
+      {
+        "title": "HamaMed 9 Skincare\nCampaign Design",
+        "category": "social",
+        "categoryLabel": "Social Media Creative",
+        "description": "A fresh, botanical social campaign for a skincare range — consistent product posts built around ingredients and everyday care.",
+        "image": "assets/work-hamamed-skincare.jpg",
+        "imageAlt": "HamaMed 9 skincare campaign creatives",
+        "imageWidth": 473,
+        "imageHeight": 235,
+        "whatsappMessage": "Hi, I need social media campaign creatives."
+      },
+      {
+        "title": "Premium YouTube\nThumbnail Design",
+        "category": "social",
+        "categoryLabel": "Social Media Creative",
+        "description": "High-contrast, click-focused YouTube thumbnails with bold typography and expressive composition that reads instantly at any size.",
+        "image": "assets/work-youtube-thumbnails.jpg",
+        "imageAlt": "Premium YouTube thumbnail designs",
+        "imageWidth": 476,
+        "imageHeight": 241,
+        "whatsappMessage": "Hi, I need YouTube thumbnail designs."
+      },
+      {
+        "title": "Premium Custom\nLanyard Design",
+        "category": "brand",
+        "categoryLabel": "Brand Design",
+        "description": "Branded lanyard artwork with clean logo placement and a nature-inspired palette, presented in a polished product mockup.",
+        "image": "assets/work-custom-lanyard.jpg",
+        "imageAlt": "Premium custom lanyard design",
+        "imageWidth": 473,
+        "imageHeight": 248,
+        "whatsappMessage": "Hi, I need brand design work."
+      },
+      {
+        "title": "Medical Conference\nPresentation Design",
+        "category": "presentation",
+        "categoryLabel": "Presentation",
+        "description": "A structured medical research deck — dense content organised into clear diagrams, timelines and readable slide layouts.",
+        "image": "assets/work-medical-conference.jpg",
+        "imageAlt": "Medical conference presentation slides",
+        "imageWidth": 473,
+        "imageHeight": 214,
+        "whatsappMessage": "Hi, I need a presentation design."
+      },
+      {
+        "title": "HMO Property\nInvestment Guide",
+        "category": "social",
+        "categoryLabel": "Social Media Creative",
+        "description": "A complete visual guide for property investors — types, demand and process explained through bold, structured creative pages.",
+        "image": "assets/work-hmo-property-guide.jpg",
+        "imageAlt": "HMO property investment guide design",
+        "imageWidth": 474,
+        "imageHeight": 214,
+        "whatsappMessage": "Hi, I need marketing creative design."
+      }
+    ],
+    "moreTitle": "More selected work",
+    "moreNote": "Further projects from the portfolio — ask on WhatsApp and I’ll share the full samples.",
+    "moreProjects": [
+      {
+        "title": "Website Marketing Creative Design",
+        "category": "Social Media Creative"
+      },
+      {
+        "title": "Car Wash Detailing Promotional Creative",
+        "category": "Social Media Creative"
+      },
+      {
+        "title": "GLOWIC Wonder Growth Oil Creative Design",
+        "category": "Social Media Creative"
+      },
+      {
+        "title": "Dark Fantasy Hardcover Book Cover Design",
+        "category": "Book Cover"
+      },
+      {
+        "title": "The Endless Mirror — Hardcover Book Cover Design",
+        "category": "Book Cover"
+      },
+      {
+        "title": "Elegant Women’s Day Appreciation Card Design",
+        "category": "Card Design"
+      },
+      {
+        "title": "Real Estate Technology Investor Presentation Design",
+        "category": "Presentation"
+      }
+    ]
+  },
+  "services": {
+    "label": "My Services",
+    "title": "Design services\nfor growing brands",
+    "items": [
+      {
+        "title": "Social Media\nPoster Design",
+        "description": "Engaging, conversion-focused social media creatives that strengthen brand presence and attract target audiences across digital platforms.",
+        "price": "$5",
+        "whatsappMessage": "Hi, I want a social media poster design."
+      },
+      {
+        "title": "Book Cover\nDesign",
+        "description": "Eye-catching, market-ready book covers that capture attention and reflect the essence of each story or message.",
+        "price": "$10",
+        "whatsappMessage": "Hi, I want a book cover design."
+      },
+      {
+        "title": "Brand Guidelines\nDesign",
+        "description": "Complete visual identity design including logos, mockups, and brand guidelines that keep every touchpoint consistent.",
+        "price": "$25",
+        "whatsappMessage": "Hi, I want brand guidelines design."
+      },
+      {
+        "title": "PowerPoint\nPresentation Design",
+        "description": "Clean, editable presentations that communicate ideas clearly and effectively — from pitch decks to conference slides.",
+        "price": "$15",
+        "whatsappMessage": "Hi, I want a PowerPoint presentation design."
+      },
+      {
+        "title": "Canva Template\nDesign",
+        "description": "Reusable, easy-to-edit Canva templates for marketing, branding, and business communication.",
+        "price": "$10",
+        "whatsappMessage": "Hi, I want a Canva template design."
+      },
+      {
+        "title": "Video\nEditing",
+        "description": "Professional edits for social media, branding, promotional, and marketing projects using Adobe Premiere Pro and CapCut.",
+        "price": "$20",
+        "whatsappMessage": "Hi, I want video editing for my project."
+      }
+    ]
+  },
+  "skills": {
+    "label": "My Skills",
+    "title": "Tools & expertise",
+    "toolsTitle": "Design Tools",
+    "expertiseTitle": "Design Expertise",
+    "tools": [
+      {
+        "name": "Adobe Photoshop",
+        "percent": 95
+      },
+      {
+        "name": "Adobe Illustrator",
+        "percent": 90
+      },
+      {
+        "name": "Adobe Premiere Pro",
+        "percent": 90
+      },
+      {
+        "name": "Adobe InDesign",
+        "percent": 80
+      },
+      {
+        "name": "Canva",
+        "percent": 95
+      }
+    ],
+    "expertise": [
+      {
+        "name": "Social Media Design",
+        "percent": 95
+      },
+      {
+        "name": "PowerPoint Presentation Design",
+        "percent": 80
+      },
+      {
+        "name": "Book Cover Design",
+        "percent": 90
+      },
+      {
+        "name": "Brand Guidelines",
+        "percent": 85
+      },
+      {
+        "name": "Canva Templates",
+        "percent": 95
+      }
+    ]
+  },
+  "certificates": {
+    "label": "Credentials",
+    "title": "My certificates",
+    "items": [
+      {
+        "title": "Graphic Designer",
+        "issuer": "Creative IT",
+        "year": "2022"
+      },
+      {
+        "title": "Adobe Certified Expert",
+        "issuer": "Adobe",
+        "year": "2023"
+      },
+      {
+        "title": "Video Editing",
+        "issuer": "UY Lab",
+        "year": "2024"
+      }
+    ]
+  },
+  "faq": {
+    "label": "FAQ",
+    "title": "Questions about\nworking together?",
+    "items": [
+      {
+        "question": "What services do you offer?",
+        "answer": "Social media poster design, book cover design, brand guidelines, PowerPoint presentation design, Canva template design and video editing. Starting prices for each service are listed above."
+      },
+      {
+        "question": "How do I start a project?",
+        "answer": "Send a message on WhatsApp or email with a short description of what you need. I’ll reply with the next steps, and we can agree the scope before work begins."
+      },
+      {
+        "question": "What should I share for a design project?",
+        "answer": "Your brand name and logo if you have one, the text or content to include, any colours or styles you like, and examples of designs you admire. For a book cover, the title, author name and genre help most."
+      },
+      {
+        "question": "What kind of videos do you edit?",
+        "answer": "Social media, branding, promotional and marketing videos, edited in Adobe Premiere Pro and CapCut."
+      },
+      {
+        "question": "Where are you based?",
+        "answer": "I’m based in Dhaka, Bangladesh, and work with clients online — you can reach me on WhatsApp, Facebook, Instagram or email."
+      }
+    ]
+  },
+  "contact": {
+    "label": "Contact",
+    "title": "Let’s work together",
+    "heading": "Have a project in mind?",
+    "lead": "Tell me what you’re building — a campaign, a cover, a deck or a video — and I’ll reply with the next steps.",
+    "email": "rabbanisiam52@gmail.com",
+    "phoneDisplay": "+880 1518 92-4889",
+    "phoneHref": "+8801518924889",
+    "whatsappNumber": "8801518924889",
+    "location": "Dhaka, Bangladesh",
+    "socials": [
+      {
+        "label": "WhatsApp",
+        "url": "https://wa.me/8801518924889"
+      },
+      {
+        "label": "Facebook",
+        "url": "https://www.facebook.com/golam.rabbani.908811"
+      },
+      {
+        "label": "Instagram",
+        "url": "https://www.instagram.com/golam_rabbani1/"
+      }
+    ],
+    "footerNote": "© 2026 A K M Golam Rabbani"
+  }
+}
