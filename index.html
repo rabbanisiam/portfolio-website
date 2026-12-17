@@ -241,7 +241,7 @@
     transform:translate(-50%,-50%);
   }
   .cursor-drop .drop-shape{
-    width:26px;height:26px;margin:-13px 0 0 -13px;
+    width:22px;height:22px;margin:-11px 0 0 -11px;opacity:.92;
     background:
       radial-gradient(circle at 32% 28%,rgba(255,255,255,.95) 0 8%,rgba(255,255,255,.25) 22%,transparent 42%),
       radial-gradient(circle at 50% 55%,var(--accent-soft) 0%,var(--accent) 78%);
@@ -251,8 +251,8 @@
     animation:dropWobble 2.6s ease-in-out infinite;
     transition:width .3s ease,height .3s ease,margin .3s ease;
   }
-  .cursor-drop.is-hover .drop-shape{width:42px;height:42px;margin:-21px 0 0 -21px}
-  .cursor-drop.is-down .drop-shape{width:20px;height:20px;margin:-10px 0 0 -10px}
+  .cursor-drop.is-hover .drop-shape{width:36px;height:36px;margin:-18px 0 0 -18px}
+  .cursor-drop.is-down .drop-shape{width:17px;height:17px;margin:-8.5px 0 0 -8.5px}
   @keyframes dropWobble{
     0%,100%{border-radius:58% 42% 55% 45%/52% 58% 42% 48%}
     25%{border-radius:45% 55% 48% 52%/60% 45% 55% 40%}
@@ -289,10 +289,7 @@
     100%{transform:translate(var(--dx),var(--dy)) scale(.25);opacity:0}
   }
   html.lenis-on{scroll-behavior:auto}
-  @media (pointer:fine){
-    body,a,button,.work-card,.theme-option{cursor:none}
-    input,textarea,select{cursor:text}
-  }
+  /* native cursor stays; the water drop is a trailing effect only */
   @media (pointer:coarse){.cursor-drop,.cursor-ring{display:none}}
   @media (prefers-reduced-motion:reduce){.ticker-track{animation:none}.cursor-drop,.cursor-ring,.ripple,.splash{display:none}html{scroll-behavior:auto}.intro{display:none}nav,.ghost,.arch-wrap,.pill,.hero-bottom>*,.hero-meta{animation:none}}
 
@@ -1261,7 +1258,7 @@
     if(!shown){rx=mx;ry=my;px=mx;py=my;shown=true;drop.style.opacity=1;ring.style.opacity=.55;}
   });
   (function loop(){
-    rx+=(mx-rx)*0.22; ry+=(my-ry)*0.22;
+    rx+=(mx-rx)*0.18; ry+=(my-ry)*0.18;
     var vx=rx-px, vy=ry-py; px=rx; py=ry;
     var speed=Math.min(Math.hypot(vx,vy),42);
     var angle=Math.atan2(vy,vx)*180/Math.PI;
