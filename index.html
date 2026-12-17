@@ -1,10 +1,26 @@
 <!doctype html>
-<html lang="en" data-accent="light-green">
+<html lang="en" data-accent="purple">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
-<link rel="icon" href="data:," />
+<link rel="icon" type="image/svg+xml" href="favicon.svg" />
+<link rel="apple-touch-icon" href="assets/og-image.jpg" />
+<meta name="theme-color" content="#0b0d0b" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Golam Rabbani" />
+<meta property="og:title" content="A K M Golam Rabbani — Graphic Designer &amp; Video Editor" />
+<meta property="og:description" content="Social media design, book covers, brand guidelines, presentations, Canva templates and video editing — Dhaka, Bangladesh." />
+<meta property="og:url" content="https://portfolio-website-beige-delta-58.vercel.app/" />
+<meta property="og:image" content="https://portfolio-website-beige-delta-58.vercel.app/assets/og-image.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="A K M Golam Rabbani — Graphic Designer and Video Editor" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="A K M Golam Rabbani — Graphic Designer &amp; Video Editor" />
+<meta name="twitter:description" content="Social media design, book covers, brand guidelines, presentations, Canva templates and video editing." />
+<meta name="twitter:image" content="https://portfolio-website-beige-delta-58.vercel.app/assets/og-image.jpg" />
+<link rel="preload" as="image" href="assets/hero-rabbani.webp" fetchpriority="high" />
 <title>A K M Golam Rabbani — Graphic Designer &amp; Video Editor</title>
 <meta name="description" content="Portfolio of A K M Golam Rabbani, graphic designer and video editor in Dhaka, Bangladesh — social media design, book covers, brand guidelines, presentations, Canva templates and video editing." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -20,12 +36,12 @@
     --muted:#a9b3a6;
     --line:rgba(255,255,255,.1);
     --radius:26px;
-    /* default accent: Light Green */
-    --accent:#8fe388;
-    --accent-2:#c8f7b2;
-    --accent-deep:#122e0e;
-    --accent-soft:rgba(143,227,136,.14);
-    --accent-ink:#0e2408;
+    /* default accent: Purple (matches content.json theme) */
+    --accent:#b79cff;
+    --accent-2:#d6c2ff;
+    --accent-deep:#26104f;
+    --accent-soft:rgba(183,156,255,.15);
+    --accent-ink:#1d0f3d;
   }
   html[data-accent="blue"]{
     --accent:#7aa5ff;--accent-2:#aec6ff;--accent-deep:#0a1f4d;
@@ -318,9 +334,15 @@
   .foot-row{display:flex;flex-wrap:wrap;gap:12px 30px;justify-content:space-between;color:var(--muted);font-size:14.5px}
   .foot-row b{color:var(--ink)}
 
-  /* Content is always visible; motion is limited to hover/ticker/bar growth. */
+  /* Subtle scroll reveal. Hidden state only applies once JS adds
+     .reveal-ready, so content is never stuck invisible without JS. */
   .reveal{opacity:1;transform:none}
-  @media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+  html.reveal-ready .reveal{opacity:0;transform:translateY(18px);transition:opacity .55s ease,transform .55s ease}
+  html.reveal-ready .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){
+    .bar i{transition:none}
+    html.reveal-ready .reveal{opacity:1;transform:none;transition:none}
+  }
 
   /* FAQ */
   .faq-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:18px;margin-top:48px;align-items:start}
@@ -423,8 +445,8 @@
           <p class="settings-sub">Theme Colour</p>
           <div class="theme-options" role="radiogroup" aria-label="Theme colour">
             <button class="theme-option" role="radio" aria-checked="false" data-accent="blue"><span class="swatch sw-blue"></span>Blue<span class="check" aria-hidden="true">✓</span></button>
-            <button class="theme-option" role="radio" aria-checked="false" data-accent="purple"><span class="swatch sw-purple"></span>Purple<span class="check" aria-hidden="true">✓</span></button>
-            <button class="theme-option" role="radio" aria-checked="true" data-accent="light-green"><span class="swatch sw-light-green"></span>Light Green<span class="check" aria-hidden="true">✓</span></button>
+            <button class="theme-option" role="radio" aria-checked="true" data-accent="purple"><span class="swatch sw-purple"></span>Purple<span class="check" aria-hidden="true">✓</span></button>
+            <button class="theme-option" role="radio" aria-checked="false" data-accent="light-green"><span class="swatch sw-light-green"></span>Light Green<span class="check" aria-hidden="true">✓</span></button>
             <button class="theme-option" role="radio" aria-checked="false" data-accent="yellow"><span class="swatch sw-yellow"></span>Yellow<span class="check" aria-hidden="true">✓</span></button>
             <button class="theme-option" role="radio" aria-checked="false" data-accent="orange"><span class="swatch sw-orange"></span>Orange<span class="check" aria-hidden="true">✓</span></button>
           </div>
@@ -440,7 +462,7 @@
         <span class="pill p2">Book Covers</span>
         <span class="pill p3">Video Editing</span>
         <div class="arch">
-          <img id="heroImage" src="assets/portrait.jpg" alt="A K M Golam Rabbani standing in tall green grass" />
+          <img id="heroImage" src="assets/hero-rabbani.webp" alt="A K M Golam Rabbani" width="1024" height="1024" fetchpriority="high" decoding="async" />
         </div>
       </div>
       <div class="hero-bottom">
@@ -809,7 +831,7 @@
           <label>Your Message
             <textarea name="message" placeholder="Tell me about your project…" required></textarea>
           </label>
-          <button type="submit" class="btn"><span class="label">Send via Email</span><span class="arrow" aria-hidden="true">→</span></button>
+          <button type="submit" class="btn"><span class="label">Send via WhatsApp</span><span class="arrow" aria-hidden="true">→</span></button>
         </form>
       </div>
       <footer>
@@ -843,6 +865,8 @@
   }
   var io = null;
   function initReveal() {
+    if (!("IntersectionObserver" in window)) return;
+    document.documentElement.classList.add("reveal-ready");
     if (io) io.disconnect();
     io = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
@@ -853,8 +877,25 @@
         });
         io.unobserve(entry.target);
       });
-    }, { threshold: 0.12 });
+    }, { threshold: 0.08, rootMargin: "0px 0px -40px 0px" });
     document.querySelectorAll(".reveal").forEach(function (el) { io.observe(el); });
+    setTimeout(function () {
+      document.querySelectorAll(".reveal").forEach(function (el) {
+        var r = el.getBoundingClientRect();
+        if (r.top < window.innerHeight) el.classList.add("in");
+      });
+    }, 1200);
+  }
+  function initThumbAspect() {
+    document.querySelectorAll(".work-img img").forEach(function (img) {
+      function fix() {
+        if (img.naturalWidth && img.naturalHeight) {
+          img.closest(".work-img").style.aspectRatio =
+            img.naturalWidth + " / " + img.naturalHeight;
+        }
+      }
+      if (img.complete) fix(); else img.addEventListener("load", fix, { once: true });
+    });
   }
   function initFilters() {
     var btns = document.querySelectorAll("#filters button");
@@ -874,7 +915,7 @@
   }
   function applyTheme(name) {
     var valid = ["blue", "purple", "light-green", "yellow", "orange"];
-    if (valid.indexOf(name) === -1) name = "light-green";
+    if (valid.indexOf(name) === -1) name = "purple";
     document.documentElement.setAttribute("data-accent", name);
     document.querySelectorAll(".theme-option").forEach(function (o) {
       o.setAttribute("aria-checked", o.getAttribute("data-accent") === name ? "true" : "false");
@@ -946,7 +987,7 @@
         btn(wa(contact.whatsappNumber, pr.whatsappMessage), "Start a Project") + "</div>" +
         '<a class="work-img"' + ratio + ' href="' + esc(pr.image) + '" target="_blank" rel="noopener" ' +
         'aria-label="View full-size image: ' + esc(pr.imageAlt) + '" title="View full size">' +
-        '<img src="' + esc(pr.image) + '" alt="' + esc(pr.imageAlt) + '"' + dims + ' loading="lazy" /></a></article>';
+        '<img src="' + esc(pr.image) + '" alt="' + esc(pr.imageAlt) + '"' + dims + ' loading="lazy" decoding="async" /></a></article>';
     }).join("");
     if ($("moreWork")) $("moreWork").innerHTML =
       "<h3>" + esc(work.moreTitle) + '</h3><p class="note">' + esc(work.moreNote) + '</p><ul class="index-list">' +
@@ -1008,7 +1049,9 @@
       "<span><b>" + esc(p.fullName) + "</b> — " + esc(p.role) + "</span><span>" +
       esc(contact.location || p.location) + "</span><span>" + esc(contact.footerNote) + "</span>";
     window.__contactEmail = contact.email;
+    window.__whatsappNumber = contact.whatsappNumber;
     initFilters();
+    initThumbAspect();
     initReveal();
   }
 
@@ -1046,18 +1089,20 @@
     opt.addEventListener("click", function () { applyTheme(opt.getAttribute("data-accent")); });
   });
 
-  // Contact form -> visitor's email app
+  // Contact form -> WhatsApp with the enquiry prefilled
   $("contactForm").addEventListener("submit", function (e) {
     e.preventDefault();
     var fd = new FormData(e.target);
     var subject = fd.get("subject") || "Project enquiry";
-    var body = "Name: " + fd.get("name") + "\nEmail: " + fd.get("email") + "\n\n" + fd.get("message");
-    window.location.href = "mailto:" + (window.__contactEmail || "rabbanisiam52@gmail.com") +
-      "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+    var msg = "Hello, I am " + fd.get("name") + ".\n" +
+      "Subject: " + subject + "\n" +
+      "Email: " + fd.get("email") + "\n\n" + fd.get("message");
+    window.open(wa(window.__whatsappNumber || "8801518924889", msg), "_blank", "noopener");
   });
 
   // Static HTML above is the fallback; content.json (edited via Pages CMS) overrides it.
   initFilters();
+  initThumbAspect();
   initReveal();
   if (typeof fetch === "function") fetch("content.json", { cache: "no-store" })
     .then(function (r) { if (!r.ok) throw new Error("content " + r.status); return r.json(); })

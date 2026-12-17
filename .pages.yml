@@ -61,6 +61,7 @@ content:
           - name: image
             label: Hero portrait
             type: image
+            description: Best size about 1000x1000px, WebP or JPG, under 200 KB. Avoid large PNG photos, they load slowly on mobile.
             options: { media: uploads }
           - { name: imageAlt, label: Hero image alt text, type: string }
           - { name: hello, label: Greeting line, type: string }
@@ -95,6 +96,7 @@ content:
           - name: image
             label: About portrait
             type: image
+            description: Best size about 1000px wide, WebP or JPG, under 250 KB.
             options: { media: uploads }
           - { name: imageAlt, label: About image alt text, type: string }
           - name: stats
@@ -154,16 +156,17 @@ content:
               - name: image
                 label: Thumbnail image
                 type: image
+                description: Best size about 1000px wide (for example 1000x500px), WebP or JPG, under 250 KB. The site auto-detects the real shape, so it will not crop.
                 options: { media: uploads }
               - { name: imageAlt, label: Image alt text, type: string }
               - name: imageWidth
                 label: Image width (px)
                 type: number
-                description: Real pixel width of the image, so the thumbnail keeps its true shape.
+                description: Optional placeholder only. The site auto-detects the real image shape, so a wrong value here cannot crop the thumbnail.
               - name: imageHeight
                 label: Image height (px)
                 type: number
-                description: Real pixel height of the image, so the thumbnail keeps its true shape.
+                description: Optional placeholder only. The site auto-detects the real image shape, so a wrong value here cannot crop the thumbnail.
               - { name: whatsappMessage, label: WhatsApp prefilled message, type: text }
           - { name: moreTitle, label: More work heading, type: string }
           - { name: moreNote, label: More work note, type: text }
