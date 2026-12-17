@@ -6,6 +6,14 @@
 <meta name="color-scheme" content="dark" />
 <link rel="icon" type="image/svg+xml" href="favicon.svg" />
 <meta name="theme-color" content="#0b0d0b" />
+<link rel="canonical" href="https://portfolio-website-beige-delta-58.vercel.app/project.html" />
+<meta name="robots" content="index,follow,max-image-preview:large" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Golam Rabbani" />
+<meta property="og:title" content="Selected Work — A K M Golam Rabbani" />
+<meta property="og:description" content="Selected design work by A K M Golam Rabbani, graphic designer and video editor in Dhaka, Bangladesh." />
+<meta property="og:image" content="https://portfolio-website-beige-delta-58.vercel.app/assets/og-image.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
 <title>Project — A K M Golam Rabbani</title>
 <meta name="description" content="Selected design work by A K M Golam Rabbani, graphic designer and video editor in Dhaka, Bangladesh." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -113,6 +121,10 @@
       var pr = projects[idx];
       var large = pr.imageLarge || pr.image;
       document.title = plain(pr.title) + " — " + (profile.fullName || "Golam Rabbani");
+      var canon = document.querySelector('link[rel="canonical"]');
+      if (canon) canon.href = location.origin + location.pathname + "?p=" + idx;
+      var md = document.querySelector('meta[name="description"]');
+      if (md && pr.description) md.content = pr.description;
       $("cat").textContent = pr.categoryLabel || "Selected Work";
       $("title").innerHTML = lines(pr.title);
       $("desc").textContent = pr.description || "";
