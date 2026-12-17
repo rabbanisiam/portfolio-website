@@ -4,9 +4,9 @@
 
 media:
   - name: uploads
-    label: Uploads
-    input: assets/uploads
-    output: assets/uploads
+    label: Images
+    input: assets
+    output: assets
     extensions: [jpg, jpeg, png, webp, gif, svg]
     categories: [image]
     rename: safe
