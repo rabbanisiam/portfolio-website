@@ -20,7 +20,7 @@
 <meta name="twitter:title" content="A K M Golam Rabbani — Graphic Designer &amp; Video Editor" />
 <meta name="twitter:description" content="Social media design, book covers, brand guidelines, presentations, Canva templates and video editing." />
 <meta name="twitter:image" content="https://portfolio-website-beige-delta-58.vercel.app/assets/og-image.jpg" />
-<link rel="preload" as="image" href="assets/hero-rabbani.webp" fetchpriority="high" />
+<link rel="preload" as="image" href="assets/hero-rabbani-cutout.webp" fetchpriority="high" />
 <title>A K M Golam Rabbani — Graphic Designer &amp; Video Editor</title>
 <meta name="description" content="Portfolio of A K M Golam Rabbani, graphic designer and video editor in Dhaka, Bangladesh — social media design, book covers, brand guidelines, presentations, Canva templates and video editing." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -152,7 +152,14 @@
     aspect-ratio:500/560;position:relative;transition:background .3s;
   }
   .arch img{width:100%;height:100%;object-fit:cover;object-position:50% 38%}
-  .arch::after{content:"";position:absolute;inset:auto 0 0 0;height:34%;background:linear-gradient(180deg,transparent,rgba(11,13,11,.92))}
+  /* Transparent cutout hero: zoomed in, head a little above the arch shape,
+     bottom cropped by the hero layout. No extra background behind him. */
+  .arch:has(img.cutout){overflow:visible}
+  .arch img.cutout{
+    position:absolute;left:50%;bottom:0;width:76%;height:auto;max-width:none;
+    transform:translateX(-50%);object-fit:contain;z-index:1;
+  }
+  .arch::after{content:"";position:absolute;inset:auto 0 0 0;height:34%;z-index:2;pointer-events:none;background:linear-gradient(180deg,transparent,rgba(11,13,11,.92));border-radius:0 0 26px 26px}
   .pill{
     position:absolute;z-index:2;background:var(--card-2);color:var(--ink);border:1px solid var(--line);border-radius:999px;
     padding:9px 18px;font-size:clamp(14px,1vw,16.5px);font-weight:600;box-shadow:0 10px 26px rgba(0,0,0,.45);
@@ -462,7 +469,7 @@
         <span class="pill p2">Book Covers</span>
         <span class="pill p3">Video Editing</span>
         <div class="arch">
-          <img id="heroImage" src="assets/hero-rabbani.webp" alt="A K M Golam Rabbani" width="1024" height="1024" fetchpriority="high" decoding="async" />
+          <img id="heroImage" class="cutout" src="assets/hero-rabbani-cutout.webp" alt="A K M Golam Rabbani" width="800" height="1258" fetchpriority="high" decoding="async" />
         </div>
       </div>
       <div class="hero-bottom">
@@ -940,7 +947,7 @@
         arch.insertBefore(s, arch.firstChild);
       });
     }
-    if ($("heroImage") && hero.image) { $("heroImage").src = hero.image; $("heroImage").alt = hero.imageAlt || ""; }
+    if ($("heroImage") && hero.image) { $("heroImage").src = hero.image; $("heroImage").alt = hero.imageAlt || ""; $("heroImage").classList.toggle("cutout", /cutout/.test(hero.image)); }
     if ($("heroHello")) $("heroHello").textContent = hero.hello || "";
     if ($("heroTitle")) $("heroTitle").innerHTML = lines(hero.title);
     if ($("heroSub")) $("heroSub").textContent = hero.subtitle || "";
