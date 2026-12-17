@@ -115,10 +115,11 @@
         "category": "social",
         "categoryLabel": "Social Media Creative",
         "description": "A set of luxury jewellery product creatives — rings, bracelets and earrings presented in premium, scroll-stopping layouts for online marketing.",
-        "image": "assets/work-amazon-jewelry.jpg",
+        "image": "assets/work-jewelry.webp",
+        "imageLarge": "assets/work-jewelry-large.webp",
         "imageAlt": "Jewellery product marketing creatives",
-        "imageWidth": 476,
-        "imageHeight": 227,
+        "imageWidth": 1100,
+        "imageHeight": 619,
         "whatsappMessage": "Hi, I saw your jewellery creative work and want something similar."
       },
       {
@@ -126,10 +127,11 @@
         "category": "book",
         "categoryLabel": "Book Cover",
         "description": "A warm, story-led hardcover design for “Adventures With Dad” — front, back and spine composed as one complete, print-ready cover.",
-        "image": "assets/work-father-son-book-cover.jpg",
+        "image": "assets/work-adventures-with-dad.webp",
+        "imageLarge": "assets/work-adventures-with-dad-large.webp",
         "imageAlt": "Adventures With Dad book cover design",
-        "imageWidth": 474,
-        "imageHeight": 227,
+        "imageWidth": 1100,
+        "imageHeight": 619,
         "whatsappMessage": "Hi, I need a book cover design."
       },
       {
@@ -137,10 +139,11 @@
         "category": "presentation",
         "categoryLabel": "Presentation",
         "description": "A bold, data-clear investor presentation — market story, traction and execution plan laid out in confident, easy-to-follow slides.",
-        "image": "assets/work-modern-logistics-pitch-deck.jpg",
+        "image": "assets/work-logistics-presentation.webp",
+        "imageLarge": "assets/work-logistics-presentation-large.webp",
         "imageAlt": "Modern logistics investor pitch deck slides",
-        "imageWidth": 476,
-        "imageHeight": 215,
+        "imageWidth": 1100,
+        "imageHeight": 619,
         "whatsappMessage": "Hi, I need a pitch deck presentation design."
       },
       {
@@ -148,10 +151,11 @@
         "category": "canva",
         "categoryLabel": "Canva Design",
         "description": "An elegant, editable Canva booklet guiding buyers through the process — welcome pages, checklists and timelines in a refined layout.",
-        "image": "assets/work-luxury-real-estate-booklet.jpg",
+        "image": "assets/work-canva-real-estate.webp",
+        "imageLarge": "assets/work-canva-real-estate-large.webp",
         "imageAlt": "Luxury real estate buyer guide booklet design",
-        "imageWidth": 474,
-        "imageHeight": 240,
+        "imageWidth": 1100,
+        "imageHeight": 619,
         "whatsappMessage": "Hi, I need a Canva template design."
       },
       {
@@ -159,10 +163,11 @@
         "category": "social",
         "categoryLabel": "Social Media Creative",
         "description": "A fresh, botanical social campaign for a skincare range — consistent product posts built around ingredients and everyday care.",
-        "image": "assets/work-hamamed-skincare.jpg",
+        "image": "assets/work-hamamed-skincare.webp",
+        "imageLarge": "assets/work-hamamed-skincare-large.webp",
         "imageAlt": "HamaMed 9 skincare campaign creatives",
-        "imageWidth": 473,
-        "imageHeight": 235,
+        "imageWidth": 1100,
+        "imageHeight": 619,
         "whatsappMessage": "Hi, I need social media campaign creatives."
       },
       {
@@ -170,10 +175,11 @@
         "category": "social",
         "categoryLabel": "Social Media Creative",
         "description": "High-contrast, click-focused YouTube thumbnails with bold typography and expressive composition that reads instantly at any size.",
-        "image": "assets/work-youtube-thumbnails.jpg",
+        "image": "assets/work-youtube-thumbnails.webp",
+        "imageLarge": "assets/work-youtube-thumbnails-large.webp",
         "imageAlt": "Premium YouTube thumbnail designs",
-        "imageWidth": 476,
-        "imageHeight": 241,
+        "imageWidth": 1100,
+        "imageHeight": 619,
         "whatsappMessage": "Hi, I need YouTube thumbnail designs."
       },
       {
@@ -181,10 +187,11 @@
         "category": "brand",
         "categoryLabel": "Brand Design",
         "description": "Branded lanyard artwork with clean logo placement and a nature-inspired palette, presented in a polished product mockup.",
-        "image": "assets/work-custom-lanyard.jpg",
+        "image": "assets/work-lanyard.webp",
+        "imageLarge": "assets/work-lanyard-large.webp",
         "imageAlt": "Premium custom lanyard design",
-        "imageWidth": 473,
-        "imageHeight": 248,
+        "imageWidth": 1100,
+        "imageHeight": 619,
         "whatsappMessage": "Hi, I need brand design work."
       },
       {
@@ -192,10 +199,11 @@
         "category": "presentation",
         "categoryLabel": "Presentation",
         "description": "A structured medical research deck — dense content organised into clear diagrams, timelines and readable slide layouts.",
-        "image": "assets/work-medical-conference.jpg",
+        "image": "assets/work-medical-presentation.webp",
+        "imageLarge": "assets/work-medical-presentation-large.webp",
         "imageAlt": "Medical conference presentation slides",
-        "imageWidth": 473,
-        "imageHeight": 214,
+        "imageWidth": 1100,
+        "imageHeight": 619,
         "whatsappMessage": "Hi, I need a presentation design."
       },
       {
@@ -203,45 +211,101 @@
         "category": "social",
         "categoryLabel": "Social Media Creative",
         "description": "A complete visual guide for property investors — types, demand and process explained through bold, structured creative pages.",
-        "image": "assets/work-hmo-property-guide.jpg",
+        "image": "assets/work-hmo-guide.webp",
+        "imageLarge": "assets/work-hmo-guide-large.webp",
         "imageAlt": "HMO property investment guide design",
-        "imageWidth": 474,
-        "imageHeight": 214,
+        "imageWidth": 1100,
+        "imageHeight": 619,
         "whatsappMessage": "Hi, I need marketing creative design."
+      },
+      {
+        "title": "Xcel Hotkeys Social Media\nCampaign Design",
+        "category": "social",
+        "categoryLabel": "Social Media Creative",
+        "description": "A bold green social media campaign for Xcel Hotkeys — scroll-stopping creatives that sell Excel speed, shortcuts and confidence.",
+        "image": "assets/work-xcel-hotkeys.webp",
+        "imageLarge": "assets/work-xcel-hotkeys-large.webp",
+        "imageAlt": "Xcel Hotkeys social media campaign creatives",
+        "imageWidth": 1100,
+        "imageHeight": 619,
+        "whatsappMessage": "Hi, I need social media campaign creatives like your Xcel Hotkeys work."
+      },
+      {
+        "title": "Car Wash Detailing\nPromotional Creative",
+        "category": "social",
+        "categoryLabel": "Social Media Creative",
+        "description": "High-impact promotional creatives for a car wash and detailing service — glossy cars, clear offers and strong call-now messaging.",
+        "image": "assets/work-car-wash.webp",
+        "imageLarge": "assets/work-car-wash-large.webp",
+        "imageAlt": "Car wash detailing promotional creatives",
+        "imageWidth": 1100,
+        "imageHeight": 619,
+        "whatsappMessage": "Hi, I need promotional creatives for my business."
+      },
+      {
+        "title": "The Endless Mirror\nHardcover Book Cover Design",
+        "category": "book",
+        "categoryLabel": "Book Cover",
+        "description": "An elegant vintage hardcover design for “The Endless Mirror” — ornate mirror artwork with front, back and spine composed as one complete cover.",
+        "image": "assets/work-endless-mirror.webp",
+        "imageLarge": "assets/work-endless-mirror-large.webp",
+        "imageAlt": "The Endless Mirror hardcover book cover design",
+        "imageWidth": 1100,
+        "imageHeight": 619,
+        "whatsappMessage": "Hi, I need a book cover design like The Endless Mirror."
+      },
+      {
+        "title": "Escaping the Dead Mountains\nBook Cover Design",
+        "category": "book",
+        "categoryLabel": "Book Cover",
+        "description": "A dark fantasy hardcover cover for “Escaping the Dead Mountains” — moody mountain artwork, dramatic typography and a complete front, back and spine layout.",
+        "image": "assets/work-dead-mountains.webp",
+        "imageLarge": "assets/work-dead-mountains-large.webp",
+        "imageAlt": "Escaping the Dead Mountains book cover design",
+        "imageWidth": 1100,
+        "imageHeight": 619,
+        "whatsappMessage": "Hi, I need a fantasy book cover design."
+      },
+      {
+        "title": "Elegant Women’s Day\nAppreciation Card Design",
+        "category": "brand",
+        "categoryLabel": "Card Design",
+        "description": "A premium purple appreciation card design for Women’s Day — floral details, elegant typography and a heartfelt message layout.",
+        "image": "assets/work-appreciation-card.webp",
+        "imageLarge": "assets/work-appreciation-card-large.webp",
+        "imageAlt": "Women’s Day appreciation card design",
+        "imageWidth": 1100,
+        "imageHeight": 619,
+        "whatsappMessage": "Hi, I need a card design."
+      },
+      {
+        "title": "Real Estate Technology\nInvestor Presentation Design",
+        "category": "presentation",
+        "categoryLabel": "Presentation",
+        "description": "A data-rich investor presentation for a real estate technology platform — clear charts, property intelligence and a confident green visual system.",
+        "image": "assets/work-real-estate-presentation.webp",
+        "imageLarge": "assets/work-real-estate-presentation-large.webp",
+        "imageAlt": "Real estate technology investor presentation slides",
+        "imageWidth": 1100,
+        "imageHeight": 619,
+        "whatsappMessage": "Hi, I need an investor presentation design."
+      },
+      {
+        "title": "GLOWIC Wonder Growth Oil\nCreative Design",
+        "category": "social",
+        "categoryLabel": "Social Media Creative",
+        "description": "Fresh, product-led social creatives for GLOWIC Wonder Growth Oil — benefit-focused layouts with strong offers and clean typography.",
+        "image": "assets/work-glowic-hair-oil.webp",
+        "imageLarge": "assets/work-glowic-hair-oil-large.webp",
+        "imageAlt": "GLOWIC Wonder Growth Oil social media creatives",
+        "imageWidth": 1100,
+        "imageHeight": 619,
+        "whatsappMessage": "Hi, I saw your GLOWIC creative work and want something similar."
       }
     ],
     "moreTitle": "More selected work",
     "moreNote": "Further projects from the portfolio — ask on WhatsApp and I’ll share the full samples.",
-    "moreProjects": [
-      {
-        "title": "Website Marketing Creative Design",
-        "category": "Social Media Creative"
-      },
-      {
-        "title": "Car Wash Detailing Promotional Creative",
-        "category": "Social Media Creative"
-      },
-      {
-        "title": "GLOWIC Wonder Growth Oil Creative Design",
-        "category": "Social Media Creative"
-      },
-      {
-        "title": "Dark Fantasy Hardcover Book Cover Design",
-        "category": "Book Cover"
-      },
-      {
-        "title": "The Endless Mirror — Hardcover Book Cover Design",
-        "category": "Book Cover"
-      },
-      {
-        "title": "Elegant Women’s Day Appreciation Card Design",
-        "category": "Card Design"
-      },
-      {
-        "title": "Real Estate Technology Investor Presentation Design",
-        "category": "Presentation"
-      }
-    ]
+    "moreProjects": []
   },
   "services": {
     "label": "My Services",

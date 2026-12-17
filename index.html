@@ -228,15 +228,15 @@
   /* Thumbnail frame size = image size: each frame carries an inline
      aspect-ratio identical to its image's real pixel dimensions, and the
      image fills that frame edge to edge — same size, same shape, so there
-     is no letterbox bar, no crop and no stretch. Click opens full size. */
+     is no letterbox bar, no crop and no stretch. Click opens the project page. */
   .work-img{
     display:block;position:relative;width:100%;border-radius:18px;overflow:hidden;align-self:center;
-    border:1px solid var(--line);background:transparent;cursor:zoom-in;text-decoration:none;
+    border:1px solid var(--line);background:transparent;cursor:pointer;text-decoration:none;
     line-height:0;
   }
   .work-img img{display:block;width:100%;height:100%;object-fit:cover}
   .work-img::after{
-    content:"View full size ↗";position:absolute;right:12px;bottom:12px;
+    content:"View project ↗";position:absolute;right:12px;bottom:12px;
     background:rgba(11,13,11,.82);color:#fff;border:1px solid rgba(255,255,255,.25);
     border-radius:999px;padding:7px 14px;font-size:13px;font-weight:600;
     opacity:0;transform:translateY(4px);transition:opacity .2s,transform .2s;pointer-events:none;
@@ -544,7 +544,7 @@
             <p class="desc">A set of luxury jewellery product creatives — rings, bracelets and earrings presented in premium, scroll-stopping layouts for online marketing.</p>
             <a class="btn" href="https://wa.me/8801518924889?text=Hi%2C%20I%20saw%20your%20jewellery%20creative%20work%20and%20want%20something%20similar." target="_blank" rel="noopener"><span class="label">Start a Project</span><span class="arrow" aria-hidden="true">→</span></a>
           </div>
-          <a class="work-img" style="aspect-ratio:476/227" href="assets/work-amazon-jewelry.jpg" target="_blank" rel="noopener" aria-label="View full-size image: Jewellery product marketing creatives" title="View full size"><img src="assets/work-amazon-jewelry.jpg" alt="Jewellery product marketing creatives" width="476" height="227" loading="lazy" /></a>
+          <a class="work-img" style="aspect-ratio:1100/619" href="project.html?p=0" aria-label="View project: Jewellery product marketing creatives" title="View project"><img src="assets/work-jewelry.webp" alt="Jewellery product marketing creatives" width="1100" height="619" loading="lazy" decoding="async" /></a>
         </article>
 
         <article class="work-card reveal" data-cat="book">
@@ -554,7 +554,7 @@
             <p class="desc">A warm, story-led hardcover design for “Adventures With Dad” — front, back and spine composed as one complete, print-ready cover.</p>
             <a class="btn" href="https://wa.me/8801518924889?text=Hi%2C%20I%20need%20a%20book%20cover%20design." target="_blank" rel="noopener"><span class="label">Start a Project</span><span class="arrow" aria-hidden="true">→</span></a>
           </div>
-          <a class="work-img" style="aspect-ratio:474/227" href="assets/work-father-son-book-cover.jpg" target="_blank" rel="noopener" aria-label="View full-size image: Adventures With Dad book cover design" title="View full size"><img src="assets/work-father-son-book-cover.jpg" alt="Adventures With Dad book cover design" width="474" height="227" loading="lazy" /></a>
+          <a class="work-img" style="aspect-ratio:1100/619" href="project.html?p=1" aria-label="View project: Adventures With Dad book cover design" title="View project"><img src="assets/work-adventures-with-dad.webp" alt="Adventures With Dad book cover design" width="1100" height="619" loading="lazy" decoding="async" /></a>
         </article>
 
         <article class="work-card reveal" data-cat="presentation">
@@ -564,7 +564,7 @@
             <p class="desc">A bold, data-clear investor presentation — market story, traction and execution plan laid out in confident, easy-to-follow slides.</p>
             <a class="btn" href="https://wa.me/8801518924889?text=Hi%2C%20I%20need%20a%20pitch%20deck%20presentation%20design." target="_blank" rel="noopener"><span class="label">Start a Project</span><span class="arrow" aria-hidden="true">→</span></a>
           </div>
-          <a class="work-img" style="aspect-ratio:476/215" href="assets/work-modern-logistics-pitch-deck.jpg" target="_blank" rel="noopener" aria-label="View full-size image: Modern logistics investor pitch deck slides" title="View full size"><img src="assets/work-modern-logistics-pitch-deck.jpg" alt="Modern logistics investor pitch deck slides" width="476" height="215" loading="lazy" /></a>
+          <a class="work-img" style="aspect-ratio:1100/619" href="project.html?p=2" aria-label="View project: Modern logistics investor pitch deck slides" title="View project"><img src="assets/work-logistics-presentation.webp" alt="Modern logistics investor pitch deck slides" width="1100" height="619" loading="lazy" decoding="async" /></a>
         </article>
 
         <article class="work-card reveal" data-cat="canva">
@@ -574,7 +574,7 @@
             <p class="desc">An elegant, editable Canva booklet guiding buyers through the process — welcome pages, checklists and timelines in a refined layout.</p>
             <a class="btn" href="https://wa.me/8801518924889?text=Hi%2C%20I%20need%20a%20Canva%20template%20design." target="_blank" rel="noopener"><span class="label">Start a Project</span><span class="arrow" aria-hidden="true">→</span></a>
           </div>
-          <a class="work-img" style="aspect-ratio:474/240" href="assets/work-luxury-real-estate-booklet.jpg" target="_blank" rel="noopener" aria-label="View full-size image: Luxury real estate buyer guide booklet design" title="View full size"><img src="assets/work-luxury-real-estate-booklet.jpg" alt="Luxury real estate buyer guide booklet design" width="474" height="240" loading="lazy" /></a>
+          <a class="work-img" style="aspect-ratio:1100/619" href="project.html?p=3" aria-label="View project: Luxury real estate buyer guide booklet design" title="View project"><img src="assets/work-canva-real-estate.webp" alt="Luxury real estate buyer guide booklet design" width="1100" height="619" loading="lazy" decoding="async" /></a>
         </article>
 
         <article class="work-card reveal" data-cat="social">
@@ -584,7 +584,7 @@
             <p class="desc">A fresh, botanical social campaign for a skincare range — consistent product posts built around ingredients and everyday care.</p>
             <a class="btn" href="https://wa.me/8801518924889?text=Hi%2C%20I%20need%20social%20media%20campaign%20creatives." target="_blank" rel="noopener"><span class="label">Start a Project</span><span class="arrow" aria-hidden="true">→</span></a>
           </div>
-          <a class="work-img" style="aspect-ratio:473/235" href="assets/work-hamamed-skincare.jpg" target="_blank" rel="noopener" aria-label="View full-size image: HamaMed 9 skincare campaign creatives" title="View full size"><img src="assets/work-hamamed-skincare.jpg" alt="HamaMed 9 skincare campaign creatives" width="473" height="235" loading="lazy" /></a>
+          <a class="work-img" style="aspect-ratio:1100/619" href="project.html?p=4" aria-label="View project: HamaMed 9 skincare campaign creatives" title="View project"><img src="assets/work-hamamed-skincare.webp" alt="HamaMed 9 skincare campaign creatives" width="1100" height="619" loading="lazy" decoding="async" /></a>
         </article>
 
         <article class="work-card reveal" data-cat="social">
@@ -594,7 +594,7 @@
             <p class="desc">High-contrast, click-focused YouTube thumbnails with bold typography and expressive composition that reads instantly at any size.</p>
             <a class="btn" href="https://wa.me/8801518924889?text=Hi%2C%20I%20need%20YouTube%20thumbnail%20designs." target="_blank" rel="noopener"><span class="label">Start a Project</span><span class="arrow" aria-hidden="true">→</span></a>
           </div>
-          <a class="work-img" style="aspect-ratio:476/241" href="assets/work-youtube-thumbnails.jpg" target="_blank" rel="noopener" aria-label="View full-size image: Premium YouTube thumbnail designs" title="View full size"><img src="assets/work-youtube-thumbnails.jpg" alt="Premium YouTube thumbnail designs" width="476" height="241" loading="lazy" /></a>
+          <a class="work-img" style="aspect-ratio:1100/619" href="project.html?p=5" aria-label="View project: Premium YouTube thumbnail designs" title="View project"><img src="assets/work-youtube-thumbnails.webp" alt="Premium YouTube thumbnail designs" width="1100" height="619" loading="lazy" decoding="async" /></a>
         </article>
 
         <article class="work-card reveal" data-cat="brand">
@@ -604,7 +604,7 @@
             <p class="desc">Branded lanyard artwork with clean logo placement and a nature-inspired palette, presented in a polished product mockup.</p>
             <a class="btn" href="https://wa.me/8801518924889?text=Hi%2C%20I%20need%20brand%20design%20work." target="_blank" rel="noopener"><span class="label">Start a Project</span><span class="arrow" aria-hidden="true">→</span></a>
           </div>
-          <a class="work-img" style="aspect-ratio:473/248" href="assets/work-custom-lanyard.jpg" target="_blank" rel="noopener" aria-label="View full-size image: Premium custom lanyard design" title="View full size"><img src="assets/work-custom-lanyard.jpg" alt="Premium custom lanyard design" width="473" height="248" loading="lazy" /></a>
+          <a class="work-img" style="aspect-ratio:1100/619" href="project.html?p=6" aria-label="View project: Premium custom lanyard design" title="View project"><img src="assets/work-lanyard.webp" alt="Premium custom lanyard design" width="1100" height="619" loading="lazy" decoding="async" /></a>
         </article>
 
         <article class="work-card reveal" data-cat="presentation">
@@ -614,7 +614,7 @@
             <p class="desc">A structured medical research deck — dense content organised into clear diagrams, timelines and readable slide layouts.</p>
             <a class="btn" href="https://wa.me/8801518924889?text=Hi%2C%20I%20need%20a%20presentation%20design." target="_blank" rel="noopener"><span class="label">Start a Project</span><span class="arrow" aria-hidden="true">→</span></a>
           </div>
-          <a class="work-img" style="aspect-ratio:473/214" href="assets/work-medical-conference.jpg" target="_blank" rel="noopener" aria-label="View full-size image: Medical conference presentation slides" title="View full size"><img src="assets/work-medical-conference.jpg" alt="Medical conference presentation slides" width="473" height="214" loading="lazy" /></a>
+          <a class="work-img" style="aspect-ratio:1100/619" href="project.html?p=7" aria-label="View project: Medical conference presentation slides" title="View project"><img src="assets/work-medical-presentation.webp" alt="Medical conference presentation slides" width="1100" height="619" loading="lazy" decoding="async" /></a>
         </article>
 
         <article class="work-card reveal" data-cat="social">
@@ -624,7 +624,7 @@
             <p class="desc">A complete visual guide for property investors — types, demand and process explained through bold, structured creative pages.</p>
             <a class="btn" href="https://wa.me/8801518924889?text=Hi%2C%20I%20need%20marketing%20creative%20design." target="_blank" rel="noopener"><span class="label">Start a Project</span><span class="arrow" aria-hidden="true">→</span></a>
           </div>
-          <a class="work-img" style="aspect-ratio:474/214" href="assets/work-hmo-property-guide.jpg" target="_blank" rel="noopener" aria-label="View full-size image: HMO property investment guide design" title="View full size"><img src="assets/work-hmo-property-guide.jpg" alt="HMO property investment guide design" width="474" height="214" loading="lazy" /></a>
+          <a class="work-img" style="aspect-ratio:1100/619" href="project.html?p=8" aria-label="View project: HMO property investment guide design" title="View project"><img src="assets/work-hmo-guide.webp" alt="HMO property investment guide design" width="1100" height="619" loading="lazy" decoding="async" /></a>
         </article>
       </div>
 
@@ -985,11 +985,12 @@
         '<div class="work-info"><p class="work-cat">' + esc(pr.categoryLabel) + "</p>" +
         '<p class="desc">' + esc(pr.description) + "</p>" +
         btn(wa(contact.whatsappNumber, pr.whatsappMessage), "Start a Project") + "</div>" +
-        '<a class="work-img"' + ratio + ' href="' + esc(pr.image) + '" target="_blank" rel="noopener" ' +
-        'aria-label="View full-size image: ' + esc(pr.imageAlt) + '" title="View full size">' +
+        '<a class="work-img"' + ratio + ' href="project.html?p=' + i + '" ' +
+        'aria-label="View project: ' + esc(pr.imageAlt) + '" title="View project">' +
         '<img src="' + esc(pr.image) + '" alt="' + esc(pr.imageAlt) + '"' + dims + ' loading="lazy" decoding="async" /></a></article>';
     }).join("");
-    if ($("moreWork")) $("moreWork").innerHTML =
+    if ($("moreWork") && !(work.moreProjects || []).length) $("moreWork").style.display = "none";
+    else if ($("moreWork")) $("moreWork").innerHTML =
       "<h3>" + esc(work.moreTitle) + '</h3><p class="note">' + esc(work.moreNote) + '</p><ul class="index-list">' +
       (work.moreProjects || []).map(function (m) {
         return "<li><b>" + esc(m.title) + "</b><span>" + esc(m.category) + "</span></li>";

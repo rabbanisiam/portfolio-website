@@ -156,7 +156,12 @@ content:
               - name: image
                 label: Thumbnail image
                 type: image
-                description: Best size about 1000px wide (for example 1000x500px), WebP or JPG, under 250 KB. The site auto-detects the real shape, so it will not crop.
+                description: Grid thumbnail. Best size about 1100px wide, WebP or JPG, under 200 KB. The site auto-detects the real shape, so it will not crop.
+                options: { media: uploads }
+              - name: imageLarge
+                label: Large image (project page)
+                type: image
+                description: Shown big when a visitor clicks the thumbnail. Best size about 1920px wide, WebP or JPG, under 400 KB. Leave empty to reuse the thumbnail.
                 options: { media: uploads }
               - { name: imageAlt, label: Image alt text, type: string }
               - name: imageWidth
