@@ -202,10 +202,10 @@
 
   /* ---------- ticker ---------- */
   .ticker{background:var(--accent);color:var(--accent-ink);overflow:hidden;padding:15px 0;transition:background .3s,color .3s}
-  .ticker-track{display:flex;gap:0;width:max-content;animation:tick 30s linear infinite}
+  .ticker-track{display:flex;gap:0;width:max-content;will-change:transform;animation:tick 26s linear infinite}
   .ticker span{font-weight:700;font-size:15px;letter-spacing:.02em;padding:0 18px;white-space:nowrap}
   .ticker i{color:var(--accent-ink);font-style:normal}
-  @keyframes tick{to{transform:translateX(-50%)}}
+  @keyframes tick{from{transform:translateX(0)}to{transform:translateX(-25%)}}
 
   /* ===== Premium entrance ===== */
   ::selection{background:var(--accent);color:var(--accent-ink)}
@@ -775,7 +775,7 @@
 </div>
 
 <div class="ticker" aria-hidden="true">
-  <div class="ticker-track" id="tickerTrack"></div>
+  <div class="ticker-track" id="tickerTrack"><span>Social Media Design</span><span><i>✦</i></span><span>Book Cover Design</span><span><i>✦</i></span><span>Brand Guidelines</span><span><i>✦</i></span><span>PowerPoint Presentations</span><span><i>✦</i></span><span>Canva Templates</span><span><i>✦</i></span><span>Video Editing</span><span><i>✦</i></span><span>Social Media Design</span><span><i>✦</i></span><span>Book Cover Design</span><span><i>✦</i></span><span>Brand Guidelines</span><span><i>✦</i></span><span>PowerPoint Presentations</span><span><i>✦</i></span><span>Canva Templates</span><span><i>✦</i></span><span>Video Editing</span><span><i>✦</i></span></div>
 </div>
 
 <main>
@@ -1240,7 +1240,7 @@
       return "<span>" + esc(m) + "</span>";
     }).join("");
     var track = $("tickerTrack"), th = "";
-    for (var r = 0; r < 2; r++) (hero.ticker || []).forEach(function (t) {
+    for (var r = 0; r < 4; r++) (hero.ticker || []).forEach(function (t) {
       th += "<span>" + esc(t) + "</span><span><i>✦</i></span>";
     });
     if (track) track.innerHTML = th;
