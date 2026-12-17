@@ -235,36 +235,66 @@
   .hero-bottom>*:nth-child(2){animation-delay:1.5s}
   .hero-meta{animation:fadeIn 1s ease 1.75s both}
 
-  /* ===== Premium cursor + water ripple click ===== */
-  .cursor-dot,.cursor-ring{
-    position:fixed;top:0;left:0;z-index:4000;pointer-events:none;border-radius:50%;
-    transform:translate(-50%,-50%);opacity:0;
+  /* ===== Water-drop cursor + splash ripple ===== */
+  .cursor-drop,.cursor-ring{
+    position:fixed;top:0;left:0;z-index:4000;pointer-events:none;opacity:0;
+    transform:translate(-50%,-50%);
   }
-  .cursor-dot{width:7px;height:7px;background:var(--accent)}
+  .cursor-drop .drop-shape{
+    width:26px;height:26px;margin:-13px 0 0 -13px;
+    background:
+      radial-gradient(circle at 32% 28%,rgba(255,255,255,.95) 0 8%,rgba(255,255,255,.25) 22%,transparent 42%),
+      radial-gradient(circle at 50% 55%,var(--accent-soft) 0%,var(--accent) 78%);
+    border:1px solid rgba(255,255,255,.55);
+    box-shadow:inset -4px -6px 10px rgba(0,0,0,.28),inset 3px 4px 8px rgba(255,255,255,.35),0 6px 18px rgba(0,0,0,.35);
+    border-radius:58% 42% 55% 45%/52% 58% 42% 48%;
+    animation:dropWobble 2.6s ease-in-out infinite;
+    transition:width .3s ease,height .3s ease,margin .3s ease;
+  }
+  .cursor-drop.is-hover .drop-shape{width:42px;height:42px;margin:-21px 0 0 -21px}
+  .cursor-drop.is-down .drop-shape{width:20px;height:20px;margin:-10px 0 0 -10px}
+  @keyframes dropWobble{
+    0%,100%{border-radius:58% 42% 55% 45%/52% 58% 42% 48%}
+    25%{border-radius:45% 55% 48% 52%/60% 45% 55% 40%}
+    50%{border-radius:52% 48% 60% 40%/45% 52% 48% 55%}
+    75%{border-radius:42% 58% 45% 55%/55% 42% 58% 45%}
+  }
   .cursor-ring{
-    width:38px;height:38px;border:1.5px solid var(--accent);
-    transition:width .3s ease,height .3s ease,background .3s ease,border-color .3s ease;
+    width:46px;height:46px;border-radius:50%;margin:-23px 0 0 -23px;
+    border:1px solid var(--accent);opacity:0;
   }
-  .cursor-ring.is-hover{width:64px;height:64px;background:var(--accent-soft)}
-  .cursor-ring.is-down{width:28px;height:28px}
   .ripple{
     position:fixed;z-index:3999;pointer-events:none;border-radius:50%;
-    border:2px solid var(--accent);transform:translate(-50%,-50%);
-    animation:waterRipple 1s cubic-bezier(.22,1,.36,1) forwards;
+    width:220px;height:220px;margin:-110px 0 0 -110px;
+    border:2px solid var(--accent);
+    background:radial-gradient(circle,transparent 52%,var(--accent-soft) 70%,transparent 80%);
+    transform:scale(.04);opacity:.95;
+    animation:waterRipple 1.15s cubic-bezier(.22,1,.36,1) forwards;
   }
-  .ripple.r2{animation-delay:.14s;border-width:1.5px}
-  .ripple.r3{animation-delay:.28s;border-width:1px}
+  .ripple.r2{animation-delay:.16s;border-width:1.5px;opacity:0}
+  .ripple.r3{animation-delay:.32s;border-width:1px;opacity:0}
   @keyframes waterRipple{
-    0%{width:10px;height:10px;opacity:.85}
-    60%{opacity:.35}
-    100%{width:190px;height:190px;opacity:0}
+    0%{transform:scale(.04);opacity:.95}
+    55%{opacity:.45}
+    100%{transform:scale(1);opacity:0}
   }
+  .splash{
+    position:fixed;z-index:3999;pointer-events:none;border-radius:50%;
+    width:8px;height:8px;margin:-4px 0 0 -4px;background:var(--accent);
+    box-shadow:inset -1px -2px 3px rgba(0,0,0,.3),inset 1px 1px 2px rgba(255,255,255,.6);
+    animation:splashFly .75s cubic-bezier(.22,1,.36,1) forwards;
+  }
+  @keyframes splashFly{
+    0%{transform:translate(0,0) scale(1);opacity:1}
+    100%{transform:translate(var(--dx),var(--dy)) scale(.25);opacity:0}
+  }
+  html.lenis-on{scroll-behavior:auto}
   @media (pointer:fine){
     body,a,button,.work-card,.theme-option{cursor:none}
     input,textarea,select{cursor:text}
   }
-  @media (pointer:coarse){.cursor-dot,.cursor-ring{display:none}}
-  @media (prefers-reduced-motion:reduce){.ticker-track{animation:none}.cursor-dot,.cursor-ring,.ripple{display:none}html{scroll-behavior:auto}.intro{display:none}nav,.ghost,.arch-wrap,.pill,.hero-bottom>*,.hero-meta{animation:none}}
+  @media (pointer:coarse){.cursor-drop,.cursor-ring{display:none}}
+  @media (prefers-reduced-motion:reduce){.ticker-track{animation:none}.cursor-drop,.cursor-ring,.ripple,.splash{display:none}html{scroll-behavior:auto}.intro{display:none}nav,.ghost,.arch-wrap,.pill,.hero-bottom>*,.hero-meta{animation:none}}
 
   /* ---------- sections ---------- */
   section{padding:96px 0 20px}
@@ -1198,42 +1228,77 @@
 })();
 </script>
 
+<script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
 <script>
 (function(){
-  if (!window.matchMedia("(pointer: fine)").matches) return;
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  var dot = document.createElement("div"); dot.className = "cursor-dot";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  /* Smooth scroll (fixed): gentle lerp, native touch, no CSS conflict */
+  if (window.Lenis && !reduced && window.matchMedia("(pointer: fine)").matches) {
+    document.documentElement.classList.add("lenis-on");
+    var lenis = new Lenis({ lerp: 0.085, wheelMultiplier: 1.05, smoothWheel: true });
+    function raf(time){ lenis.raf(time); requestAnimationFrame(raf); }
+    requestAnimationFrame(raf);
+    document.querySelectorAll('a[href^="#"]').forEach(function(a){
+      a.addEventListener("click", function(e){
+        var id = a.getAttribute("href");
+        if (id.length > 1 && document.querySelector(id)) {
+          e.preventDefault();
+          lenis.scrollTo(id, { offset: -84, duration: 1.4 });
+          history.pushState(null, "", id);
+        }
+      });
+    });
+  }
+  /* Water-drop pointer */
+  if (!window.matchMedia("(pointer: fine)").matches || reduced) return;
+  var drop = document.createElement("div"); drop.className = "cursor-drop";
+  drop.innerHTML = '<div class="drop-shape"></div>';
   var ring = document.createElement("div"); ring.className = "cursor-ring";
-  document.body.appendChild(dot); document.body.appendChild(ring);
-  var mx = -100, my = -100, rx = -100, ry = -100, shown = false;
-  document.addEventListener("mousemove", function(e){
-    mx = e.clientX; my = e.clientY;
-    if (!shown) { rx = mx; ry = my; shown = true; dot.style.opacity = 1; ring.style.opacity = 1; }
-    dot.style.left = mx + "px"; dot.style.top = my + "px";
+  document.body.appendChild(ring); document.body.appendChild(drop);
+  var mx=-100,my=-100,rx=-100,ry=-100,px=-100,py=-100,shown=false;
+  document.addEventListener("mousemove",function(e){
+    mx=e.clientX; my=e.clientY;
+    if(!shown){rx=mx;ry=my;px=mx;py=my;shown=true;drop.style.opacity=1;ring.style.opacity=.55;}
   });
   (function loop(){
-    rx += (mx - rx) * 0.16; ry += (my - ry) * 0.16;
-    ring.style.left = rx + "px"; ring.style.top = ry + "px";
+    rx+=(mx-rx)*0.22; ry+=(my-ry)*0.22;
+    var vx=rx-px, vy=ry-py; px=rx; py=ry;
+    var speed=Math.min(Math.hypot(vx,vy),42);
+    var angle=Math.atan2(vy,vx)*180/Math.PI;
+    var stretch=1+speed/90, squash=1-speed/220;
+    drop.style.left=rx+"px"; drop.style.top=ry+"px";
+    drop.style.transform="translate(-50%,-50%) rotate("+angle+"deg) scale("+stretch+","+squash+")";
+    ring.style.left=rx+"px"; ring.style.top=ry+"px";
     requestAnimationFrame(loop);
   })();
-  document.addEventListener("mouseover", function(e){
-    var t = e.target.closest("a,button,.work-card,.theme-option,input,textarea,select,label");
-    ring.classList.toggle("is-hover", !!t);
-    var field = e.target.closest("input,textarea,select");
-    dot.style.opacity = field ? 0 : 1; ring.style.opacity = field ? 0 : 1;
+  document.addEventListener("mouseover",function(e){
+    var t=e.target.closest("a,button,.work-card,.theme-option,label");
+    drop.classList.toggle("is-hover",!!t);
+    var field=e.target.closest("input,textarea,select");
+    drop.style.opacity=field?0:1; ring.style.opacity=field?0:.55;
   });
-  document.addEventListener("mousedown", function(e){
-    ring.classList.add("is-down");
-    ["", " r2", " r3"].forEach(function(cls){
-      var r = document.createElement("div");
-      r.className = "ripple" + cls;
-      r.style.left = e.clientX + "px"; r.style.top = e.clientY + "px";
+  document.addEventListener("mousedown",function(e){
+    drop.classList.add("is-down");
+    [""," r2"," r3"].forEach(function(cls){
+      var r=document.createElement("div");
+      r.className="ripple"+cls;
+      r.style.left=e.clientX+"px"; r.style.top=e.clientY+"px";
       document.body.appendChild(r);
-      setTimeout(function(){ r.remove(); }, 1500);
+      setTimeout(function(){r.remove();},1700);
     });
+    for(var i=0;i<10;i++){
+      var p=document.createElement("div"); p.className="splash";
+      var a=(Math.PI*2*i)/10 + Math.random()*.5;
+      var d=44+Math.random()*52;
+      p.style.left=e.clientX+"px"; p.style.top=e.clientY+"px";
+      p.style.setProperty("--dx",Math.cos(a)*d+"px");
+      p.style.setProperty("--dy",(Math.sin(a)*d-14)+"px");
+      document.body.appendChild(p);
+      setTimeout(function(el){return function(){el.remove();};}(p),850);
+    }
   });
-  document.addEventListener("mouseup", function(){ ring.classList.remove("is-down"); });
-  document.addEventListener("mouseleave", function(){ dot.style.opacity = 0; ring.style.opacity = 0; shown = false; });
+  document.addEventListener("mouseup",function(){drop.classList.remove("is-down");});
+  document.addEventListener("mouseleave",function(){drop.style.opacity=0;ring.style.opacity=0;shown=false;});
 })();
 </script>
 </body>
