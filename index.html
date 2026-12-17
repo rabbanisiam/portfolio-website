@@ -145,7 +145,7 @@
             mask-image:linear-gradient(180deg,#000 55%,transparent 98%);
     transition:color .3s;
   }
-  .arch-wrap{position:relative;width:min(560px,82vw);margin:48px auto 0;z-index:1}
+  .arch-wrap{position:relative;width:min(560px,82vw);margin:120px auto 0;z-index:1}
   .arch{
     border-radius:999px 999px 26px 26px;overflow:hidden;
     background:linear-gradient(180deg,var(--accent),var(--accent-2));
@@ -156,7 +156,7 @@
      bottom cropped by the hero layout. No extra background behind him. */
   .arch:has(img.cutout){overflow:visible}
   .arch img.cutout{
-    position:absolute;left:50%;bottom:0;width:76%;height:auto;max-width:none;
+    position:absolute;left:50%;bottom:-17%;width:100%;height:auto;max-width:none;
     transform:translateX(-50%);object-fit:contain;z-index:1;
   }
   .arch::after{content:"";position:absolute;inset:auto 0 0 0;height:34%;z-index:2;pointer-events:none;background:linear-gradient(180deg,transparent,rgba(11,13,11,.92));border-radius:0 0 26px 26px}
@@ -409,7 +409,7 @@
     nav .btn{display:none}
     .menu-btn{display:block}
     .hero{padding-top:8px}
-    .arch-wrap{margin-top:64px}
+    .arch-wrap{margin-top:88px}
     .hero-bottom{grid-template-columns:1fr;margin-top:-70px;gap:24px}
     .hero-stats{justify-self:stretch;width:100%}
     .pill{font-size:12.5px;padding:7px 13px}
