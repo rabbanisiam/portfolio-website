@@ -64,7 +64,7 @@
     --accent-soft:rgba(255,162,94,.15);--accent-ink:#331603;
   }
   *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
+  html{scroll-behavior:smooth;scroll-padding-top:84px}
   html,body{overflow-x:clip}
   .about-grid>*,.about-cards>*,.work-card>*,.service-grid>*,.skill-grid>*,.cert-grid>*,.contact-grid>*,.hero-bottom>*{min-width:0}
   body{
@@ -160,8 +160,10 @@
     transform:translateX(-50%);object-fit:contain;z-index:1;
     /* cut the image exactly at the bottom edge of the arch shape */
     clip-path:inset(0 0 12.1% 0);
+    -webkit-mask-image:linear-gradient(180deg,#000 76%,transparent 97%);
+            mask-image:linear-gradient(180deg,#000 76%,transparent 97%);
   }
-  .arch::after{content:"";position:absolute;inset:auto 0 0 0;height:34%;z-index:2;pointer-events:none;background:linear-gradient(180deg,transparent,rgba(11,13,11,1));border-radius:0}
+  .arch::after{content:"";position:absolute;inset:auto 0 0 0;height:52%;z-index:2;pointer-events:none;background:linear-gradient(180deg,transparent 0%,rgba(11,13,11,.55) 58%,rgba(11,13,11,.92) 84%,#0b0d0b 100%);border-radius:0}
   .pill{
     position:absolute;z-index:2;background:var(--card-2);color:var(--ink);border:1px solid var(--line);border-radius:999px;
     padding:9px 18px;font-size:clamp(14px,1vw,16.5px);font-weight:600;box-shadow:0 10px 26px rgba(0,0,0,.45);
@@ -1121,5 +1123,26 @@
 })();
 </script>
 
+<script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+<script>
+(function(){
+  if (!window.Lenis) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (window.matchMedia("(pointer: coarse)").matches) return;
+  var lenis = new Lenis({ duration: 1.15, smoothWheel: true });
+  function raf(time){ lenis.raf(time); requestAnimationFrame(raf); }
+  requestAnimationFrame(raf);
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){
+    a.addEventListener("click", function(e){
+      var id = a.getAttribute("href");
+      if (id.length > 1 && document.querySelector(id)) {
+        e.preventDefault();
+        lenis.scrollTo(id, { offset: -84 });
+        history.pushState(null, "", id);
+      }
+    });
+  });
+})();
+</script>
 </body>
 </html>
