@@ -64,7 +64,7 @@
     --accent-soft:rgba(255,162,94,.15);--accent-ink:#331603;
   }
   *{box-sizing:border-box}
-  html{scroll-behavior:smooth;scroll-padding-top:84px}
+  html{scroll-padding-top:84px}
   html,body{overflow-x:clip}
   .about-grid>*,.about-cards>*,.work-card>*,.service-grid>*,.skill-grid>*,.cert-grid>*,.contact-grid>*,.hero-bottom>*{min-width:0}
   body{
@@ -236,33 +236,6 @@
   .hero-meta{animation:fadeIn 1s ease 1.75s both}
 
   /* ===== Water-drop cursor + splash ripple ===== */
-  .cursor-drop,.cursor-ring{
-    position:fixed;top:0;left:0;z-index:4000;pointer-events:none;opacity:0;
-    transform:translate(-50%,-50%);
-  }
-  .cursor-drop .drop-shape{
-    width:22px;height:22px;margin:-11px 0 0 -11px;opacity:.92;
-    background:
-      radial-gradient(circle at 32% 28%,rgba(255,255,255,.95) 0 8%,rgba(255,255,255,.25) 22%,transparent 42%),
-      radial-gradient(circle at 50% 55%,var(--accent-soft) 0%,var(--accent) 78%);
-    border:1px solid rgba(255,255,255,.55);
-    box-shadow:inset -4px -6px 10px rgba(0,0,0,.28),inset 3px 4px 8px rgba(255,255,255,.35),0 6px 18px rgba(0,0,0,.35);
-    border-radius:58% 42% 55% 45%/52% 58% 42% 48%;
-    animation:dropWobble 2.6s ease-in-out infinite;
-    transition:width .3s ease,height .3s ease,margin .3s ease;
-  }
-  .cursor-drop.is-hover .drop-shape{width:36px;height:36px;margin:-18px 0 0 -18px}
-  .cursor-drop.is-down .drop-shape{width:17px;height:17px;margin:-8.5px 0 0 -8.5px}
-  @keyframes dropWobble{
-    0%,100%{border-radius:58% 42% 55% 45%/52% 58% 42% 48%}
-    25%{border-radius:45% 55% 48% 52%/60% 45% 55% 40%}
-    50%{border-radius:52% 48% 60% 40%/45% 52% 48% 55%}
-    75%{border-radius:42% 58% 45% 55%/55% 42% 58% 45%}
-  }
-  .cursor-ring{
-    width:46px;height:46px;border-radius:50%;margin:-23px 0 0 -23px;
-    border:1px solid var(--accent);opacity:0;
-  }
   .ripple{
     position:fixed;z-index:3999;pointer-events:none;border-radius:50%;
     width:220px;height:220px;margin:-110px 0 0 -110px;
@@ -288,10 +261,14 @@
     0%{transform:translate(0,0) scale(1);opacity:1}
     100%{transform:translate(var(--dx),var(--dy)) scale(.25);opacity:0}
   }
-  html.lenis-on{scroll-behavior:auto}
-  /* native cursor stays; the water drop is a trailing effect only */
-  @media (pointer:coarse){.cursor-drop,.cursor-ring{display:none}}
-  @media (prefers-reduced-motion:reduce){.ticker-track{animation:none}.cursor-drop,.cursor-ring,.ripple,.splash{display:none}html{scroll-behavior:auto}.intro{display:none}nav,.ghost,.arch-wrap,.pill,.hero-bottom>*,.hero-meta{animation:none}}
+    /* original arrow cursor in the portfolio theme colour */
+  html[data-accent="purple"] body,html[data-accent="purple"] a,html[data-accent="purple"] button{cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2728%27%20height%3D%2728%27%20viewBox%3D%270%200%2028%2028%27%3E%3Cpath%20d%3D%27M5%202%20L22%2013%20L14.2%2014.6%20L17%2023%20L13.6%2024.4%20L10.8%2016.2%20L5.8%2020.6%20Z%27%20fill%3D%27%23b79cff%27%20stroke%3D%27%25230b0d0b%27%20stroke-width%3D%271.6%27%20stroke-linejoin%3D%27round%27%2F%3E%3C%2Fsvg%3E") 5 2,auto}
+  html[data-accent="blue"] body,html[data-accent="blue"] a,html[data-accent="blue"] button{cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2728%27%20height%3D%2728%27%20viewBox%3D%270%200%2028%2028%27%3E%3Cpath%20d%3D%27M5%202%20L22%2013%20L14.2%2014.6%20L17%2023%20L13.6%2024.4%20L10.8%2016.2%20L5.8%2020.6%20Z%27%20fill%3D%27%237aa5ff%27%20stroke%3D%27%25230b0d0b%27%20stroke-width%3D%271.6%27%20stroke-linejoin%3D%27round%27%2F%3E%3C%2Fsvg%3E") 5 2,auto}
+  html[data-accent="light-green"] body,html[data-accent="light-green"] a,html[data-accent="light-green"] button{cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2728%27%20height%3D%2728%27%20viewBox%3D%270%200%2028%2028%27%3E%3Cpath%20d%3D%27M5%202%20L22%2013%20L14.2%2014.6%20L17%2023%20L13.6%2024.4%20L10.8%2016.2%20L5.8%2020.6%20Z%27%20fill%3D%27%238fe388%27%20stroke%3D%27%25230b0d0b%27%20stroke-width%3D%271.6%27%20stroke-linejoin%3D%27round%27%2F%3E%3C%2Fsvg%3E") 5 2,auto}
+  html[data-accent="yellow"] body,html[data-accent="yellow"] a,html[data-accent="yellow"] button{cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2728%27%20height%3D%2728%27%20viewBox%3D%270%200%2028%2028%27%3E%3Cpath%20d%3D%27M5%202%20L22%2013%20L14.2%2014.6%20L17%2023%20L13.6%2024.4%20L10.8%2016.2%20L5.8%2020.6%20Z%27%20fill%3D%27%23ffd93d%27%20stroke%3D%27%25230b0d0b%27%20stroke-width%3D%271.6%27%20stroke-linejoin%3D%27round%27%2F%3E%3C%2Fsvg%3E") 5 2,auto}
+  html[data-accent="orange"] body,html[data-accent="orange"] a,html[data-accent="orange"] button{cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2728%27%20height%3D%2728%27%20viewBox%3D%270%200%2028%2028%27%3E%3Cpath%20d%3D%27M5%202%20L22%2013%20L14.2%2014.6%20L17%2023%20L13.6%2024.4%20L10.8%2016.2%20L5.8%2020.6%20Z%27%20fill%3D%27%23ffa25e%27%20stroke%3D%27%25230b0d0b%27%20stroke-width%3D%271.6%27%20stroke-linejoin%3D%27round%27%2F%3E%3C%2Fsvg%3E") 5 2,auto}
+  input,textarea,select{cursor:text}
+  @media (prefers-reduced-motion:reduce){.ticker-track{animation:none}.ripple,.splash{display:none}html{scroll-behavior:auto}.intro{display:none}nav,.ghost,.arch-wrap,.pill,.hero-bottom>*,.hero-meta{animation:none}}
 
   /* ---------- sections ---------- */
   section{padding:96px 0 20px}
@@ -1225,57 +1202,11 @@
 })();
 </script>
 
-<script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
 <script>
 (function(){
-  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  /* Smooth scroll (fixed): gentle lerp, native touch, no CSS conflict */
-  if (window.Lenis && !reduced && window.matchMedia("(pointer: fine)").matches) {
-    document.documentElement.classList.add("lenis-on");
-    var lenis = new Lenis({ lerp: 0.115, wheelMultiplier: 1, smoothWheel: true, syncTouch: false });
-    function raf(time){ lenis.raf(time); requestAnimationFrame(raf); }
-    requestAnimationFrame(raf);
-    document.querySelectorAll('a[href^="#"]').forEach(function(a){
-      a.addEventListener("click", function(e){
-        var id = a.getAttribute("href");
-        if (id.length > 1 && document.querySelector(id)) {
-          e.preventDefault();
-          lenis.scrollTo(id, { offset: -84, duration: 1.4 });
-          history.pushState(null, "", id);
-        }
-      });
-    });
-  }
-  /* Water-drop pointer */
-  if (!window.matchMedia("(pointer: fine)").matches || reduced) return;
-  var drop = document.createElement("div"); drop.className = "cursor-drop";
-  drop.innerHTML = '<div class="drop-shape"></div>';
-  var ring = document.createElement("div"); ring.className = "cursor-ring";
-  document.body.appendChild(ring); document.body.appendChild(drop);
-  var mx=-100,my=-100,rx=-100,ry=-100,px=-100,py=-100,shown=false;
-  document.addEventListener("mousemove",function(e){
-    mx=e.clientX; my=e.clientY;
-    if(!shown){rx=mx;ry=my;px=mx;py=my;shown=true;drop.style.opacity=1;ring.style.opacity=.55;}
-  });
-  (function loop(){
-    rx+=(mx-rx)*0.18; ry+=(my-ry)*0.18;
-    var vx=rx-px, vy=ry-py; px=rx; py=ry;
-    var speed=Math.min(Math.hypot(vx,vy),42);
-    var angle=Math.atan2(vy,vx)*180/Math.PI;
-    var stretch=1+speed/90, squash=1-speed/220;
-    drop.style.left=rx+"px"; drop.style.top=ry+"px";
-    drop.style.transform="translate(-50%,-50%) rotate("+angle+"deg) scale("+stretch+","+squash+")";
-    ring.style.left=rx+"px"; ring.style.top=ry+"px";
-    requestAnimationFrame(loop);
-  })();
-  document.addEventListener("mouseover",function(e){
-    var t=e.target.closest("a,button,.work-card,.theme-option,label");
-    drop.classList.toggle("is-hover",!!t);
-    var field=e.target.closest("input,textarea,select");
-    drop.style.opacity=field?0:1; ring.style.opacity=field?0:.55;
-  });
+  if (!window.matchMedia("(pointer: fine)").matches) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   document.addEventListener("mousedown",function(e){
-    drop.classList.add("is-down");
     [""," r2"," r3"].forEach(function(cls){
       var r=document.createElement("div");
       r.className="ripple"+cls;
@@ -1294,8 +1225,6 @@
       setTimeout(function(el){return function(){el.remove();};}(p),850);
     }
   });
-  document.addEventListener("mouseup",function(){drop.classList.remove("is-down");});
-  document.addEventListener("mouseleave",function(){drop.style.opacity=0;ring.style.opacity=0;shown=false;});
 })();
 </script>
 </body>
