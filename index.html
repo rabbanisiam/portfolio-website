@@ -405,8 +405,10 @@
   .service.alt .includes li{color:var(--accent-ink);opacity:.9}
   .includes li::before{content:"✓";color:var(--accent);font-weight:800}
   .service.alt .includes li::before{color:var(--accent-ink)}
-  .service .cta{display:inline-flex;align-items:center;gap:8px;background:#25d366;color:#06351a;font-weight:800;font-size:14px;padding:12px 18px;border-radius:999px;text-decoration:none;transition:transform .2s,box-shadow .2s}
-  .service .cta:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(37,211,102,.35)}
+  .service .cta{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:#0b0d0b;font-weight:800;font-size:14px;padding:13px 20px;border-radius:999px;text-decoration:none;transition:transform .2s,background .25s,color .25s}
+  .service .cta:hover{transform:translateY(-2px);background:var(--accent);color:var(--accent-ink)}
+  .service.alt .cta{background:var(--accent-ink);color:var(--accent)}
+  .service.alt .cta:hover{background:#0b0d0b;color:#fff}
   /* process */
   .process-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:52px}
   .step{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:30px 26px;position:relative;overflow:hidden}
@@ -1366,7 +1368,7 @@
         '</ul><div class="foot"><div class="price"><small>Starting at</small>' + esc(sv.price) +
         '</div><a class="cta" href="' + esc(wa(contact.whatsappNumber, sv.whatsappMessage)) +
         '" target="_blank" rel="noopener" aria-label="Start ' + esc(String(sv.title || "").replace(/\n/g, " ")) +
-        ' on WhatsApp">Start on WhatsApp →</a></div></article>';
+        ' on WhatsApp">Start Project →</a></div></article>';
     }).join("");
 
     if ($("skillsLabel")) $("skillsLabel").textContent = skills.label || "";
