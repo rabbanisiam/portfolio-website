@@ -198,7 +198,7 @@
   ::-webkit-scrollbar-thumb{background:#2c2f2c;border-radius:99px;border:2px solid #0b0d0b}
   ::-webkit-scrollbar-thumb:hover{background:var(--accent)}
   body::after{
-    content:"";position:fixed;inset:0;z-index:2000;pointer-events:none;opacity:.04;
+    content:"";position:fixed;inset:0;z-index:2000;pointer-events:none;opacity:.03;transform:translateZ(0);will-change:transform;
     background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
   }
   .intro{
@@ -1232,7 +1232,7 @@
   /* Smooth scroll (fixed): gentle lerp, native touch, no CSS conflict */
   if (window.Lenis && !reduced && window.matchMedia("(pointer: fine)").matches) {
     document.documentElement.classList.add("lenis-on");
-    var lenis = new Lenis({ lerp: 0.085, wheelMultiplier: 1.05, smoothWheel: true });
+    var lenis = new Lenis({ lerp: 0.115, wheelMultiplier: 1, smoothWheel: true, syncTouch: false });
     function raf(time){ lenis.raf(time); requestAnimationFrame(raf); }
     requestAnimationFrame(raf);
     document.querySelectorAll('a[href^="#"]').forEach(function(a){
