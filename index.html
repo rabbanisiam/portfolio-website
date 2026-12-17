@@ -190,7 +190,51 @@
   .ticker span{font-weight:700;font-size:15px;letter-spacing:.02em;padding:0 18px;white-space:nowrap}
   .ticker i{color:var(--accent-ink);font-style:normal}
   @keyframes tick{to{transform:translateX(-50%)}}
-  @media (prefers-reduced-motion:reduce){.ticker-track{animation:none}html{scroll-behavior:auto}}
+
+  /* ===== Premium entrance ===== */
+  ::selection{background:var(--accent);color:var(--accent-ink)}
+  ::-webkit-scrollbar{width:10px}
+  ::-webkit-scrollbar-track{background:#0b0d0b}
+  ::-webkit-scrollbar-thumb{background:#2c2f2c;border-radius:99px;border:2px solid #0b0d0b}
+  ::-webkit-scrollbar-thumb:hover{background:var(--accent)}
+  body::after{
+    content:"";position:fixed;inset:0;z-index:2000;pointer-events:none;opacity:.04;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  }
+  .intro{
+    position:fixed;inset:0;z-index:3000;background:#0b0d0b;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;
+    animation:introOut .7s cubic-bezier(.76,0,.24,1) 1.05s forwards;
+  }
+  .intro .intro-mark{
+    width:74px;height:74px;border-radius:20px;background:var(--accent);color:var(--accent-ink);
+    display:flex;align-items:center;justify-content:center;font-weight:900;font-size:30px;letter-spacing:-.02em;
+    animation:introMark .7s cubic-bezier(.22,1,.36,1) both;
+  }
+  .intro .intro-name{font-weight:800;letter-spacing:.34em;text-transform:uppercase;font-size:13px;color:var(--ink);animation:introFade .7s ease .25s both}
+  .intro .intro-line{width:120px;height:2px;background:var(--accent);transform-origin:left;animation:introLine .8s cubic-bezier(.76,0,.24,1) .2s both}
+  @keyframes introMark{from{opacity:0;transform:translateY(18px) scale(.92)}to{opacity:1;transform:none}}
+  @keyframes introFade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  @keyframes introLine{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+  @keyframes introOut{to{transform:translateY(-100%);visibility:hidden}}
+  @keyframes riseIn{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+  @keyframes pillIn{from{opacity:0;transform:translateY(14px) scale(.9)}to{opacity:1;transform:none}}
+  nav{animation:riseIn .8s cubic-bezier(.22,1,.36,1) .95s both}
+  .ghost{animation:fadeIn 1.4s ease 1.15s both}
+  .arch-wrap{animation:riseIn 1s cubic-bezier(.22,1,.36,1) 1.05s both}
+  .arch-wrap::before{
+    content:"";position:absolute;inset:8% -12% -4%;z-index:-1;border-radius:50%;
+    background:radial-gradient(closest-side,var(--accent-soft),transparent 72%);
+    filter:blur(28px);
+  }
+  .pill{animation:pillIn .7s cubic-bezier(.34,1.56,.64,1) both}
+  .pill.p1{animation-delay:1.55s}.pill.p2{animation-delay:1.68s}.pill.p3{animation-delay:1.81s}
+  .hero-bottom>*{animation:riseIn .9s cubic-bezier(.22,1,.36,1) both}
+  .hero-bottom>*:nth-child(1){animation-delay:1.35s}
+  .hero-bottom>*:nth-child(2){animation-delay:1.5s}
+  .hero-meta{animation:fadeIn 1s ease 1.75s both}
+  @media (prefers-reduced-motion:reduce){.ticker-track{animation:none}html{scroll-behavior:auto}.intro{display:none}nav,.ghost,.arch-wrap,.pill,.hero-bottom>*,.hero-meta{animation:none}}
 
   /* ---------- sections ---------- */
   section{padding:96px 0 20px}
@@ -433,6 +477,7 @@
 </style>
 </head>
 <body>
+<div class="intro" aria-hidden="true"><div class="intro-mark">GR</div><div class="intro-name">Golam Rabbani</div><div class="intro-line"></div></div>
 
 <div class="hero-zone">
   <div class="wrap">
