@@ -393,6 +393,44 @@
   .service.alt .go{background:var(--accent-ink);color:var(--accent)}
   .service.alt .go:hover{background:#0b0d0b;color:#fff}
 
+
+  /* services upgrade */
+  .service{position:relative}
+  .service.popular{outline:2px solid var(--accent);outline-offset:-2px}
+  .pop-badge{position:absolute;top:18px;right:18px;background:var(--accent-ink);color:var(--accent);font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:7px 13px;border-radius:999px}
+  .service:not(.alt) .pop-badge{background:var(--accent);color:var(--accent-ink)}
+  .includes{list-style:none;margin:20px 0 0;padding:18px 0 0;border-top:1px solid var(--line);display:grid;gap:9px;font-size:14.5px}
+  .service.alt .includes{border-top-color:rgba(0,0,0,.18)}
+  .includes li{display:flex;gap:9px;align-items:baseline;color:var(--muted)}
+  .service.alt .includes li{color:var(--accent-ink);opacity:.9}
+  .includes li::before{content:"✓";color:var(--accent);font-weight:800}
+  .service.alt .includes li::before{color:var(--accent-ink)}
+  .service .cta{display:inline-flex;align-items:center;gap:8px;background:#25d366;color:#06351a;font-weight:800;font-size:14px;padding:12px 18px;border-radius:999px;text-decoration:none;transition:transform .2s,box-shadow .2s}
+  .service .cta:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(37,211,102,.35)}
+  /* process */
+  .process-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:52px}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:30px 26px;position:relative;overflow:hidden}
+  .step .num{font-family:'BigShoulders',Archivo,sans-serif;font-size:74px;font-weight:800;line-height:.9;color:transparent;-webkit-text-stroke:1.5px var(--accent);opacity:.85}
+  .step h3{font-size:21px;margin:16px 0 9px}
+  .step p{color:var(--muted);font-size:15px;margin:0}
+  .step::after{content:"→";position:absolute;top:34px;right:22px;color:var(--accent);font-size:20px}
+  .step:last-child::after{content:"✓"}
+  /* skills chips */
+  .chip-list{display:flex;flex-wrap:wrap;gap:12px}
+  .chip{display:inline-flex;align-items:center;gap:11px;background:var(--bg-2);border:1px solid var(--line);border-radius:999px;padding:9px 18px 9px 10px;font-weight:650;font-size:15px;transition:border-color .2s,transform .2s}
+  .chip:hover{border-color:var(--accent);transform:translateY(-2px)}
+  .chip .ava{width:36px;height:36px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;flex:none}
+  .chip small{color:var(--accent);font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+  /* footer upgrade */
+  .foot-cta{text-align:center;padding:26px 0 44px}
+  .foot-cta .big{font-family:'BigShoulders',Archivo,sans-serif;font-size:clamp(56px,9vw,132px);font-weight:800;line-height:.95;letter-spacing:.01em;text-transform:uppercase}
+  .foot-cta .big span{color:var(--accent)}
+  .foot-cta p{color:var(--muted);margin:16px auto 26px;max-width:520px}
+  .to-top{width:50px;height:50px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:19px;cursor:pointer;transition:background .2s,color .2s}
+  .to-top:hover{background:var(--accent);color:var(--accent-ink)}
+  @media (max-width:980px){.process-grid{grid-template-columns:1fr 1fr}}
+  @media (max-width:560px){.process-grid{grid-template-columns:1fr}.step::after{display:none}}
+
   /* skills */
   .skill-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:48px}
   .skill-panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:32px}
@@ -988,6 +1026,21 @@
     </div>
   </div>
 
+
+  <!-- PROCESS -->
+  <section id="process">
+    <div class="wrap">
+      <p class="sec-label center reveal">How I Work</p>
+      <h2 class="sec-title center reveal">Simple process,<br />premium result</h2>
+      <div class="process-grid">
+        <article class="step reveal"><div class="num">01</div><h3>Brief</h3><p>Tell me your goal, audience and style references on WhatsApp or Fiverr. I confirm scope, price and timeline before starting.</p></article>
+        <article class="step reveal"><div class="num">02</div><h3>Design</h3><p>I research your market and create the first premium concepts, keeping your brand identity consistent in every detail.</p></article>
+        <article class="step reveal"><div class="num">03</div><h3>Revision</h3><p>You review and share feedback. I refine colours, layout and typography until it feels exactly right for your brand.</p></article>
+        <article class="step reveal"><div class="num">04</div><h3>Delivery</h3><p>Final files in every format you need, plus editable source files. Support continues even after delivery.</p></article>
+      </div>
+    </div>
+  </section>
+
   <!-- SKILLS -->
   <section id="skills">
     <div class="wrap">
@@ -1121,10 +1174,19 @@
         </form>
       </div>
       <footer>
+        <div class="foot-cta reveal">
+          <div class="big">Let&rsquo;s Work <span>Together</span></div>
+          <p>Have a project in mind? Message me on WhatsApp — I usually reply within a few hours.</p>
+          <a class="btn" href="https://wa.me/8801518924889?text=Hi%20Rabbani%2C%20I%20saw%20your%20portfolio%20and%20want%20to%20discuss%20a%20project." target="_blank" rel="noopener"><span class="label">Start a Project</span><span class="arrow" aria-hidden="true">→</span></a>
+        </div>
         <div class="foot-row" id="footRow">
           <span><b>A K M Golam Rabbani</b> — Graphic Designer &amp; Video Editor</span>
           <span>Dhaka, Bangladesh</span>
           <span>© 2026 A K M Golam Rabbani</span>
+        </div>
+        <div class="foot-row" style="margin-top:16px;align-items:center">
+          <span>Dhaka, Bangladesh — <b id="dhakaTime">--:--</b> local time</span>
+          <button class="to-top" id="toTop" aria-label="Back to top">↑</button>
         </div>
       </footer>
     </div>
@@ -1287,22 +1349,40 @@
 
     if ($("servicesLabel")) $("servicesLabel").textContent = services.label || "";
     if ($("servicesTitle")) $("servicesTitle").innerHTML = lines(services.title);
+    var includesMap = [
+      ["3 scroll-stopping concepts", "All platform sizes (post, story, ad)", "Editable source file"],
+      ["Front, spine & back cover", "Print-ready + ebook versions", "3D mockup for marketing"],
+      ["Logo usage & colour palette", "Typography & spacing rules", "Social media brand kit"],
+      ["Custom slide master design", "Charts, icons & infographics", "Fully editable PPTX file"],
+      ["Reusable branded templates", "Easy drag-and-drop editing", "Free Canva account friendly"],
+      ["Captions, music & sound design", "Vertical + horizontal versions", "Fast, premium pacing"]
+    ];
     if ($("serviceGrid")) $("serviceGrid").innerHTML = (services.items || []).map(function (sv, i) {
-      return '<article class="service' + (i % 3 === 0 ? " alt" : "") + ' reveal"><h3>' + lines(sv.title) + "</h3><p>" +
-        esc(sv.description) + '</p><div class="foot"><div class="price"><small>Starting at</small>' + esc(sv.price) +
-        '</div><a class="go" href="' + esc(wa(contact.whatsappNumber, sv.whatsappMessage)) +
-        '" target="_blank" rel="noopener" aria-label="Ask about ' + esc(String(sv.title || "").replace(/\n/g, " ")) +
-        ' on WhatsApp">→</a></div></article>';
+      var popular = i === 0;
+      var inc = (includesMap[i] || []).map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("");
+      return '<article class="service' + (i % 3 === 0 ? " alt" : "") + (popular ? " popular" : "") + ' reveal">' +
+        (popular ? '<span class="pop-badge">★ Most Popular</span>' : "") +
+        "<h3>" + lines(sv.title) + "</h3><p>" + esc(sv.description) + '</p><ul class="includes">' + inc +
+        '</ul><div class="foot"><div class="price"><small>Starting at</small>' + esc(sv.price) +
+        '</div><a class="cta" href="' + esc(wa(contact.whatsappNumber, sv.whatsappMessage)) +
+        '" target="_blank" rel="noopener" aria-label="Start ' + esc(String(sv.title || "").replace(/\n/g, " ")) +
+        ' on WhatsApp">Start on WhatsApp →</a></div></article>';
     }).join("");
 
     if ($("skillsLabel")) $("skillsLabel").textContent = skills.label || "";
     if ($("skillsTitle")) $("skillsTitle").innerHTML = lines(skills.title);
+    function initials(name) {
+      var map = { "Adobe Photoshop": "Ps", "Adobe Illustrator": "Ai", "Adobe Premiere Pro": "Pr", "Adobe InDesign": "Id", "Canva": "Ca" };
+      if (map[name]) return map[name];
+      return String(name || "").split(/\s+/).slice(0, 2).map(function (w) { return w.charAt(0); }).join("").toUpperCase();
+    }
     function panel(title, items) {
-      return '<div class="skill-panel reveal"><h3>' + esc(title) + "</h3>" + (items || []).map(function (sk) {
+      return '<div class="skill-panel reveal"><h3>' + esc(title) + '</h3><div class="chip-list">' + (items || []).map(function (sk) {
         var pct = Math.max(0, Math.min(100, Number(sk.percent) || 0));
-        return '<div class="skill"><div class="row"><span>' + esc(sk.name) + "</span><output>" + pct +
-          '%</output></div><div class="bar"><i data-w="' + pct + '" style="width:' + pct + '%"></i></div></div>';
-      }).join("") + "</div>";
+        var level = pct >= 92 ? "Expert" : pct >= 85 ? "Advanced" : "Proficient";
+        return '<span class="chip"><span class="ava">' + esc(initials(sk.name)) + "</span>" + esc(sk.name) +
+          " <small>" + level + "</small></span>";
+      }).join("") + "</div></div>";
     }
     if ($("skillGrid")) $("skillGrid").innerHTML =
       panel(skills.toolsTitle, skills.tools) + panel(skills.expertiseTitle, skills.expertise);
@@ -1344,6 +1424,15 @@
     initThumbAspect();
     initReveal();
   }
+
+  // Dhaka local time + back to top
+  function tickClock() {
+    var el = $("dhakaTime");
+    if (el) el.textContent = new Date().toLocaleTimeString("en-US", { timeZone: "Asia/Dhaka", hour: "numeric", minute: "2-digit" });
+  }
+  tickClock(); setInterval(tickClock, 30000);
+  var toTop = $("toTop");
+  if (toTop) toTop.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: "smooth" }); });
 
   // Mobile menu
   var menuBtn = $("menuBtn"), navLinks = $("navLinks");
