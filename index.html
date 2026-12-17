@@ -1168,26 +1168,5 @@
 })();
 </script>
 
-<script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
-<script>
-(function(){
-  if (!window.Lenis) return;
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  if (window.matchMedia("(pointer: coarse)").matches) return;
-  var lenis = new Lenis({ duration: 1.15, smoothWheel: true });
-  function raf(time){ lenis.raf(time); requestAnimationFrame(raf); }
-  requestAnimationFrame(raf);
-  document.querySelectorAll('a[href^="#"]').forEach(function(a){
-    a.addEventListener("click", function(e){
-      var id = a.getAttribute("href");
-      if (id.length > 1 && document.querySelector(id)) {
-        e.preventDefault();
-        lenis.scrollTo(id, { offset: -84 });
-        history.pushState(null, "", id);
-      }
-    });
-  });
-})();
-</script>
 </body>
 </html>
