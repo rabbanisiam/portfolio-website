@@ -234,7 +234,37 @@
   .hero-bottom>*:nth-child(1){animation-delay:1.35s}
   .hero-bottom>*:nth-child(2){animation-delay:1.5s}
   .hero-meta{animation:fadeIn 1s ease 1.75s both}
-  @media (prefers-reduced-motion:reduce){.ticker-track{animation:none}html{scroll-behavior:auto}.intro{display:none}nav,.ghost,.arch-wrap,.pill,.hero-bottom>*,.hero-meta{animation:none}}
+
+  /* ===== Premium cursor + water ripple click ===== */
+  .cursor-dot,.cursor-ring{
+    position:fixed;top:0;left:0;z-index:4000;pointer-events:none;border-radius:50%;
+    transform:translate(-50%,-50%);opacity:0;
+  }
+  .cursor-dot{width:7px;height:7px;background:var(--accent)}
+  .cursor-ring{
+    width:38px;height:38px;border:1.5px solid var(--accent);
+    transition:width .3s ease,height .3s ease,background .3s ease,border-color .3s ease;
+  }
+  .cursor-ring.is-hover{width:64px;height:64px;background:var(--accent-soft)}
+  .cursor-ring.is-down{width:28px;height:28px}
+  .ripple{
+    position:fixed;z-index:3999;pointer-events:none;border-radius:50%;
+    border:2px solid var(--accent);transform:translate(-50%,-50%);
+    animation:waterRipple 1s cubic-bezier(.22,1,.36,1) forwards;
+  }
+  .ripple.r2{animation-delay:.14s;border-width:1.5px}
+  .ripple.r3{animation-delay:.28s;border-width:1px}
+  @keyframes waterRipple{
+    0%{width:10px;height:10px;opacity:.85}
+    60%{opacity:.35}
+    100%{width:190px;height:190px;opacity:0}
+  }
+  @media (pointer:fine){
+    body,a,button,.work-card,.theme-option{cursor:none}
+    input,textarea,select{cursor:text}
+  }
+  @media (pointer:coarse){.cursor-dot,.cursor-ring{display:none}}
+  @media (prefers-reduced-motion:reduce){.ticker-track{animation:none}.cursor-dot,.cursor-ring,.ripple{display:none}html{scroll-behavior:auto}.intro{display:none}nav,.ghost,.arch-wrap,.pill,.hero-bottom>*,.hero-meta{animation:none}}
 
   /* ---------- sections ---------- */
   section{padding:96px 0 20px}
@@ -1168,5 +1198,43 @@
 })();
 </script>
 
+<script>
+(function(){
+  if (!window.matchMedia("(pointer: fine)").matches) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var dot = document.createElement("div"); dot.className = "cursor-dot";
+  var ring = document.createElement("div"); ring.className = "cursor-ring";
+  document.body.appendChild(dot); document.body.appendChild(ring);
+  var mx = -100, my = -100, rx = -100, ry = -100, shown = false;
+  document.addEventListener("mousemove", function(e){
+    mx = e.clientX; my = e.clientY;
+    if (!shown) { rx = mx; ry = my; shown = true; dot.style.opacity = 1; ring.style.opacity = 1; }
+    dot.style.left = mx + "px"; dot.style.top = my + "px";
+  });
+  (function loop(){
+    rx += (mx - rx) * 0.16; ry += (my - ry) * 0.16;
+    ring.style.left = rx + "px"; ring.style.top = ry + "px";
+    requestAnimationFrame(loop);
+  })();
+  document.addEventListener("mouseover", function(e){
+    var t = e.target.closest("a,button,.work-card,.theme-option,input,textarea,select,label");
+    ring.classList.toggle("is-hover", !!t);
+    var field = e.target.closest("input,textarea,select");
+    dot.style.opacity = field ? 0 : 1; ring.style.opacity = field ? 0 : 1;
+  });
+  document.addEventListener("mousedown", function(e){
+    ring.classList.add("is-down");
+    ["", " r2", " r3"].forEach(function(cls){
+      var r = document.createElement("div");
+      r.className = "ripple" + cls;
+      r.style.left = e.clientX + "px"; r.style.top = e.clientY + "px";
+      document.body.appendChild(r);
+      setTimeout(function(){ r.remove(); }, 1500);
+    });
+  });
+  document.addEventListener("mouseup", function(){ ring.classList.remove("is-down"); });
+  document.addEventListener("mouseleave", function(){ dot.style.opacity = 0; ring.style.opacity = 0; shown = false; });
+})();
+</script>
 </body>
 </html>
