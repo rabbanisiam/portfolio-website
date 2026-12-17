@@ -486,6 +486,16 @@
   .foot-row{display:flex;flex-wrap:wrap;gap:12px 30px;justify-content:space-between;color:var(--muted);font-size:14.5px}
   .foot-row b{color:var(--ink)}
 
+  /* Cursor light glow following the pointer, theme coloured */
+  .cursor-glow{
+    position:fixed;left:0;top:0;width:340px;height:340px;border-radius:50%;
+    pointer-events:none;z-index:9998;opacity:0;transition:opacity .4s;
+    background:radial-gradient(circle,var(--accent-soft) 0%,transparent 65%);
+    mix-blend-mode:screen;will-change:transform;
+  }
+  @media (hover:none),(pointer:coarse){.cursor-glow{display:none}}
+  @media (prefers-reduced-motion:reduce){.cursor-glow{display:none}}
+
   /* Subtle scroll reveal. Hidden state only applies once JS adds
      .reveal-ready, so content is never stuck invisible without JS. */
   .reveal{opacity:1;transform:none}
@@ -1425,6 +1435,24 @@
     initFilters();
     initThumbAspect();
     initReveal();
+  }
+
+  // Cursor light glow: follows pointer exactly, theme colour
+  if (window.matchMedia("(hover:hover) and (pointer:fine)").matches) {
+    var glow = document.createElement("div");
+    glow.className = "cursor-glow"; glow.setAttribute("aria-hidden", "true");
+    document.body.appendChild(glow);
+    var gx = -400, gy = -400, glowRaf = null;
+    function paintGlow() {
+      glowRaf = null;
+      glow.style.transform = "translate(" + (gx - 170) + "px," + (gy - 170) + "px)";
+    }
+    document.addEventListener("pointermove", function (e) {
+      gx = e.clientX; gy = e.clientY;
+      glow.style.opacity = "1";
+      if (!glowRaf) glowRaf = requestAnimationFrame(paintGlow);
+    }, { passive: true });
+    document.addEventListener("pointerleave", function () { glow.style.opacity = "0"; });
   }
 
   // Dhaka local time + back to top
