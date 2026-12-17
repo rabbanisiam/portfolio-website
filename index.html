@@ -238,11 +238,11 @@
   /* ===== Water-drop cursor + splash ripple ===== */
   .ripple{
     position:fixed;z-index:3999;pointer-events:none;border-radius:50%;
-    width:220px;height:220px;margin:-110px 0 0 -110px;
+    width:260px;height:260px;margin:-130px 0 0 -130px;
     border:2px solid var(--accent);
-    background:radial-gradient(circle,transparent 52%,var(--accent-soft) 70%,transparent 80%);
+    background:radial-gradient(circle,var(--accent-soft) 0%,transparent 58%,var(--accent-soft) 72%,transparent 82%);
     transform:scale(.04);opacity:.95;
-    animation:waterRipple 1.15s cubic-bezier(.22,1,.36,1) forwards;
+    animation:waterRipple 1.6s cubic-bezier(.22,1,.36,1) forwards;
   }
   .ripple.r2{animation-delay:.16s;border-width:1.5px;opacity:0}
   .ripple.r3{animation-delay:.32s;border-width:1px;opacity:0}
@@ -1206,13 +1206,13 @@
 (function(){
   if (!window.matchMedia("(pointer: fine)").matches) return;
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  document.addEventListener("mousedown",function(e){
+  document.addEventListener("pointerdown",function(e){
     [""," r2"," r3"].forEach(function(cls){
       var r=document.createElement("div");
       r.className="ripple"+cls;
       r.style.left=e.clientX+"px"; r.style.top=e.clientY+"px";
       document.body.appendChild(r);
-      setTimeout(function(){r.remove();},1700);
+      setTimeout(function(){r.remove();},2200);
     });
     for(var i=0;i<10;i++){
       var p=document.createElement("div"); p.className="splash";
