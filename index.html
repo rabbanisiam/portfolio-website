@@ -1326,7 +1326,9 @@
     if ($("brandMark")) $("brandMark").textContent = p.brandMark || "";
     if ($("brandName")) $("brandName").textContent = p.brandName || "";
     if ($("navCta")) $("navCta").href = wa(contact.whatsappNumber);
-    if ($("heroGhost")) $("heroGhost").textContent = hero.ghostWord || "";
+    if ($("heroGhost")) $("heroGhost").innerHTML = String(hero.ghostWord || "").split("").map(function (ch, i) {
+      return i % 2 ? '<span class="ol">' + esc(ch) + "</span>" : esc(ch);
+    }).join("");
     var arch = $("archWrap");
     if (arch) {
       arch.querySelectorAll(".pill").forEach(function (el) { el.remove(); });
