@@ -487,6 +487,11 @@
   .work-card:hover::after{background:var(--accent);color:var(--accent-ink);transform:rotate(45deg)}
   .work-card:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 30px 70px rgba(0,0,0,.55),0 0 44px var(--accent-soft)}
 
+
+  /* neon hover glow theme colour */
+  .work-card{transition:transform .35s cubic-bezier(.22,.8,.3,1),box-shadow .45s,border-color .35s}
+  .work-card:hover{border-color:var(--accent);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 0 0 1px var(--accent),0 0 22px var(--accent),0 0 55px var(--accent-soft),0 0 110px var(--accent-soft),0 30px 70px rgba(0,0,0,.55)}
+
   /* social icons */
   .social-icons{display:flex;gap:14px;justify-content:center;margin-top:30px}
   .social-icons a{width:54px;height:54px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);display:flex;align-items:center;justify-content:center;transition:background .25s,color .25s,transform .2s,border-color .25s}
