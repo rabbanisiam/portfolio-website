@@ -492,6 +492,16 @@
   .work-card{transition:transform .35s cubic-bezier(.22,.8,.3,1),box-shadow .45s,border-color .35s}
   .work-card:hover{border-color:var(--accent);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 0 0 1px var(--accent),0 0 22px var(--accent),0 0 55px var(--accent-soft),0 0 110px var(--accent-soft),0 30px 70px rgba(0,0,0,.55)}
 
+
+  /* premium glass v2 */
+  .work-card{background:linear-gradient(155deg,rgba(255,255,255,.16),rgba(255,255,255,.05) 38%,rgba(255,255,255,.02) 62%,var(--accent-soft) 130%);border:1px solid rgba(255,255,255,.24);padding:18px 18px 26px;overflow:hidden}
+  .work-card::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.10) 45%,transparent 60%);transform:translateX(-120%);transition:transform .9s ease;pointer-events:none;z-index:2}
+  .work-card:hover::before{transform:translateX(120%)}
+  .work-card .work-img{box-shadow:inset 0 0 0 1px rgba(255,255,255,.2),0 18px 40px rgba(0,0,0,.45)}
+  .work-card .work-info{text-align:left}
+  .work-card .work-cat{margin-top:22px}
+  .work-card .work-top h3{font-size:clamp(21px,1.6vw,26px);letter-spacing:-.01em}
+
   /* social icons */
   .social-icons{display:flex;gap:14px;justify-content:center;margin-top:30px}
   .social-icons a{width:54px;height:54px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);display:flex;align-items:center;justify-content:center;transition:background .25s,color .25s,transform .2s,border-color .25s}
