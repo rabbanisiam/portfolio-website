@@ -520,6 +520,23 @@
     radial-gradient(760px 500px at 84% 88%,color-mix(in srgb,var(--accent) 32%,transparent),transparent 65%)}
   .work-card{box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 24px 60px rgba(0,0,0,.45),0 18px 70px color-mix(in srgb,var(--accent) 22%,transparent)}
 
+
+  /* designed page background: scrolls with page */
+  body{position:relative;background:
+    radial-gradient(900px 600px at 8% 4%,color-mix(in srgb,var(--accent) 20%,transparent),transparent 60%),
+    radial-gradient(1000px 650px at 95% 16%,color-mix(in srgb,var(--accent) 16%,transparent),transparent 60%),
+    radial-gradient(850px 560px at 12% 34%,color-mix(in srgb,var(--accent) 15%,transparent),transparent 60%),
+    radial-gradient(950px 620px at 92% 52%,color-mix(in srgb,var(--accent) 18%,transparent),transparent 60%),
+    radial-gradient(850px 560px at 10% 72%,color-mix(in srgb,var(--accent) 15%,transparent),transparent 60%),
+    radial-gradient(1000px 650px at 90% 92%,color-mix(in srgb,var(--accent) 20%,transparent),transparent 60%),
+    linear-gradient(180deg,#0d0f0d,var(--bg) 30%,#0a0c0a);
+    background-attachment:scroll}
+  body::before{position:absolute;inset:0;z-index:0;background:
+    linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
+    background-size:72px 72px;mask-image:linear-gradient(180deg,black,transparent 92%);opacity:.7}
+  body>*{position:relative;z-index:1}
+
   /* social icons */
   .social-icons{display:flex;gap:14px;justify-content:center;margin-top:30px}
   .social-icons a{width:54px;height:54px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);display:flex;align-items:center;justify-content:center;transition:background .25s,color .25s,transform .2s,border-color .25s}
