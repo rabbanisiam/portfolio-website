@@ -131,64 +131,6 @@
         ]
       },
       {
-        "title": "Father & Son Relationship\nBook Cover Design",
-        "category": "book",
-        "categoryLabel": "Book Cover",
-        "description": "A warm, story-led hardcover design for “Adventures With Dad” — front, back and spine composed as one complete, print-ready cover.",
-        "image": "assets/work-adventures-with-dad.webp",
-        "imageLarge": "assets/work-adventures-with-dad-large.webp",
-        "imageAlt": "Adventures With Dad book cover design",
-        "imageWidth": 1100,
-        "imageHeight": 619,
-        "whatsappMessage": "Hi, I need a book cover design.",
-        "gallery": [
-          "assets/gallery/p01-01.webp",
-          "assets/gallery/p01-02.webp",
-          "assets/gallery/p01-03.webp"
-        ]
-      },
-      {
-        "title": "Modern Logistics Investor\nPitch Deck Design",
-        "category": "presentation",
-        "categoryLabel": "Presentation",
-        "description": "A bold, data-clear investor presentation — market story, traction and execution plan laid out in confident, easy-to-follow slides.",
-        "image": "assets/work-logistics-presentation.webp",
-        "imageLarge": "assets/work-logistics-presentation-large.webp",
-        "imageAlt": "Modern logistics investor pitch deck slides",
-        "imageWidth": 1100,
-        "imageHeight": 619,
-        "whatsappMessage": "Hi, I need a pitch deck presentation design.",
-        "gallery": [
-          "assets/gallery/p02-01.webp",
-          "assets/gallery/p02-02.webp",
-          "assets/gallery/p02-03.webp",
-          "assets/gallery/p02-04.webp",
-          "assets/gallery/p02-05.webp",
-          "assets/gallery/p02-06.webp",
-          "assets/gallery/p02-07.webp",
-          "assets/gallery/p02-08.webp"
-        ]
-      },
-      {
-        "title": "Luxury Real Estate Buyer Guide\n& Welcome Booklet",
-        "category": "canva",
-        "categoryLabel": "Canva Design",
-        "description": "An elegant, editable Canva booklet guiding buyers through the process — welcome pages, checklists and timelines in a refined layout.",
-        "image": "assets/work-canva-real-estate.webp",
-        "imageLarge": "assets/work-canva-real-estate-large.webp",
-        "imageAlt": "Luxury real estate buyer guide booklet design",
-        "imageWidth": 1100,
-        "imageHeight": 619,
-        "whatsappMessage": "Hi, I need a Canva template design.",
-        "gallery": [
-          "assets/gallery/p03-01.webp",
-          "assets/gallery/p03-02.webp",
-          "assets/gallery/p03-03.webp",
-          "assets/gallery/p03-04.webp",
-          "assets/gallery/p03-05.webp"
-        ]
-      },
-      {
         "title": "HamaMed 9 Skincare\nCampaign Design",
         "category": "social",
         "categoryLabel": "Social Media Creative",
@@ -243,44 +185,6 @@
           "assets/gallery/p05-18.webp",
           "assets/gallery/p05-19.webp",
           "assets/gallery/p05-20.webp"
-        ]
-      },
-      {
-        "title": "Premium Custom\nLanyard Design",
-        "category": "brand",
-        "categoryLabel": "Brand Design",
-        "description": "Branded lanyard artwork with clean logo placement and a nature-inspired palette, presented in a polished product mockup.",
-        "image": "assets/work-lanyard.webp",
-        "imageLarge": "assets/work-lanyard-large.webp",
-        "imageAlt": "Premium custom lanyard design",
-        "imageWidth": 1100,
-        "imageHeight": 619,
-        "whatsappMessage": "Hi, I need brand design work.",
-        "gallery": [
-          "assets/gallery/p06-01.webp",
-          "assets/gallery/p06-02.webp"
-        ]
-      },
-      {
-        "title": "Medical Conference\nPresentation Design",
-        "category": "presentation",
-        "categoryLabel": "Presentation",
-        "description": "A structured medical research deck — dense content organised into clear diagrams, timelines and readable slide layouts.",
-        "image": "assets/work-medical-presentation.webp",
-        "imageLarge": "assets/work-medical-presentation-large.webp",
-        "imageAlt": "Medical conference presentation slides",
-        "imageWidth": 1100,
-        "imageHeight": 619,
-        "whatsappMessage": "Hi, I need a presentation design.",
-        "gallery": [
-          "assets/gallery/p07-01.webp",
-          "assets/gallery/p07-02.webp",
-          "assets/gallery/p07-03.webp",
-          "assets/gallery/p07-04.webp",
-          "assets/gallery/p07-05.webp",
-          "assets/gallery/p07-06.webp",
-          "assets/gallery/p07-07.webp",
-          "assets/gallery/p07-08.webp"
         ]
       },
       {
@@ -353,6 +257,44 @@
         ]
       },
       {
+        "title": "GLOWIC Wonder Growth Oil\nCreative Design",
+        "category": "social",
+        "categoryLabel": "Social Media Creative",
+        "description": "Fresh, product-led social creatives for GLOWIC Wonder Growth Oil — benefit-focused layouts with strong offers and clean typography.",
+        "image": "assets/work-glowic-hair-oil.webp",
+        "imageLarge": "assets/work-glowic-hair-oil-large.webp",
+        "imageAlt": "GLOWIC Wonder Growth Oil social media creatives",
+        "imageWidth": 1100,
+        "imageHeight": 619,
+        "whatsappMessage": "Hi, I saw your GLOWIC creative work and want something similar.",
+        "gallery": [
+          "assets/gallery/p15-01.webp",
+          "assets/gallery/p15-02.webp",
+          "assets/gallery/p15-03.webp",
+          "assets/gallery/p15-04.webp",
+          "assets/gallery/p15-05.webp",
+          "assets/gallery/p15-06.webp",
+          "assets/gallery/p15-07.webp"
+        ]
+      },
+      {
+        "title": "Father & Son Relationship\nBook Cover Design",
+        "category": "book",
+        "categoryLabel": "Book Cover",
+        "description": "A warm, story-led hardcover design for “Adventures With Dad” — front, back and spine composed as one complete, print-ready cover.",
+        "image": "assets/work-adventures-with-dad.webp",
+        "imageLarge": "assets/work-adventures-with-dad-large.webp",
+        "imageAlt": "Adventures With Dad book cover design",
+        "imageWidth": 1100,
+        "imageHeight": 619,
+        "whatsappMessage": "Hi, I need a book cover design.",
+        "gallery": [
+          "assets/gallery/p01-01.webp",
+          "assets/gallery/p01-02.webp",
+          "assets/gallery/p01-03.webp"
+        ]
+      },
+      {
         "title": "The Endless Mirror\nHardcover Book Cover Design",
         "category": "book",
         "categoryLabel": "Book Cover",
@@ -387,6 +329,22 @@
         ]
       },
       {
+        "title": "Premium Custom\nLanyard Design",
+        "category": "brand",
+        "categoryLabel": "Brand Design",
+        "description": "Branded lanyard artwork with clean logo placement and a nature-inspired palette, presented in a polished product mockup.",
+        "image": "assets/work-lanyard.webp",
+        "imageLarge": "assets/work-lanyard-large.webp",
+        "imageAlt": "Premium custom lanyard design",
+        "imageWidth": 1100,
+        "imageHeight": 619,
+        "whatsappMessage": "Hi, I need brand design work.",
+        "gallery": [
+          "assets/gallery/p06-01.webp",
+          "assets/gallery/p06-02.webp"
+        ]
+      },
+      {
         "title": "Elegant Women’s Day\nAppreciation Card Design",
         "category": "brand",
         "categoryLabel": "Card Design",
@@ -400,6 +358,50 @@
         "gallery": [
           "assets/gallery/p13-01.webp",
           "assets/gallery/p13-02.webp"
+        ]
+      },
+      {
+        "title": "Modern Logistics Investor\nPitch Deck Design",
+        "category": "presentation",
+        "categoryLabel": "Presentation",
+        "description": "A bold, data-clear investor presentation — market story, traction and execution plan laid out in confident, easy-to-follow slides.",
+        "image": "assets/work-logistics-presentation.webp",
+        "imageLarge": "assets/work-logistics-presentation-large.webp",
+        "imageAlt": "Modern logistics investor pitch deck slides",
+        "imageWidth": 1100,
+        "imageHeight": 619,
+        "whatsappMessage": "Hi, I need a pitch deck presentation design.",
+        "gallery": [
+          "assets/gallery/p02-01.webp",
+          "assets/gallery/p02-02.webp",
+          "assets/gallery/p02-03.webp",
+          "assets/gallery/p02-04.webp",
+          "assets/gallery/p02-05.webp",
+          "assets/gallery/p02-06.webp",
+          "assets/gallery/p02-07.webp",
+          "assets/gallery/p02-08.webp"
+        ]
+      },
+      {
+        "title": "Medical Conference\nPresentation Design",
+        "category": "presentation",
+        "categoryLabel": "Presentation",
+        "description": "A structured medical research deck — dense content organised into clear diagrams, timelines and readable slide layouts.",
+        "image": "assets/work-medical-presentation.webp",
+        "imageLarge": "assets/work-medical-presentation-large.webp",
+        "imageAlt": "Medical conference presentation slides",
+        "imageWidth": 1100,
+        "imageHeight": 619,
+        "whatsappMessage": "Hi, I need a presentation design.",
+        "gallery": [
+          "assets/gallery/p07-01.webp",
+          "assets/gallery/p07-02.webp",
+          "assets/gallery/p07-03.webp",
+          "assets/gallery/p07-04.webp",
+          "assets/gallery/p07-05.webp",
+          "assets/gallery/p07-06.webp",
+          "assets/gallery/p07-07.webp",
+          "assets/gallery/p07-08.webp"
         ]
       },
       {
@@ -425,24 +427,22 @@
         ]
       },
       {
-        "title": "GLOWIC Wonder Growth Oil\nCreative Design",
-        "category": "social",
-        "categoryLabel": "Social Media Creative",
-        "description": "Fresh, product-led social creatives for GLOWIC Wonder Growth Oil — benefit-focused layouts with strong offers and clean typography.",
-        "image": "assets/work-glowic-hair-oil.webp",
-        "imageLarge": "assets/work-glowic-hair-oil-large.webp",
-        "imageAlt": "GLOWIC Wonder Growth Oil social media creatives",
+        "title": "Luxury Real Estate Buyer Guide\n& Welcome Booklet",
+        "category": "canva",
+        "categoryLabel": "Canva Design",
+        "description": "An elegant, editable Canva booklet guiding buyers through the process — welcome pages, checklists and timelines in a refined layout.",
+        "image": "assets/work-canva-real-estate.webp",
+        "imageLarge": "assets/work-canva-real-estate-large.webp",
+        "imageAlt": "Luxury real estate buyer guide booklet design",
         "imageWidth": 1100,
         "imageHeight": 619,
-        "whatsappMessage": "Hi, I saw your GLOWIC creative work and want something similar.",
+        "whatsappMessage": "Hi, I need a Canva template design.",
         "gallery": [
-          "assets/gallery/p15-01.webp",
-          "assets/gallery/p15-02.webp",
-          "assets/gallery/p15-03.webp",
-          "assets/gallery/p15-04.webp",
-          "assets/gallery/p15-05.webp",
-          "assets/gallery/p15-06.webp",
-          "assets/gallery/p15-07.webp"
+          "assets/gallery/p03-01.webp",
+          "assets/gallery/p03-02.webp",
+          "assets/gallery/p03-03.webp",
+          "assets/gallery/p03-04.webp",
+          "assets/gallery/p03-05.webp"
         ]
       }
     ],
