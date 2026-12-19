@@ -670,6 +670,11 @@
   @keyframes ghostLight{0%,100%{background-position:120% 0}50%{background-position:-20% 0}}
 
   .ghost .fill{color:var(--accent);-webkit-text-fill-color:var(--accent);background:none;animation:none}
+
+  /* neon outline light */
+  .ghost .fill,.ghost .ol{-webkit-text-stroke:2px var(--accent);animation:neonPulse 3.5s ease-in-out infinite}
+  @keyframes neonPulse{0%,100%{filter:drop-shadow(0 0 2px color-mix(in srgb,var(--accent) 35%,transparent))}50%{filter:drop-shadow(0 0 14px var(--accent))}}
+
   /* social icons */
   .social-icons{display:flex;gap:14px;justify-content:center;margin-top:30px}
   .social-icons a{width:54px;height:54px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);display:flex;align-items:center;justify-content:center;transition:background .25s,color .25s,transform .2s,border-color .25s}
