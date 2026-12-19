@@ -502,6 +502,15 @@
   .work-card .work-cat{margin-top:22px}
   .work-card .work-top h3{font-size:clamp(21px,1.6vw,26px);letter-spacing:-.01em}
 
+
+  /* ambient background glow lights */
+  body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:
+    radial-gradient(560px 380px at 12% 18%,var(--accent-soft),transparent 65%),
+    radial-gradient(640px 420px at 88% 32%,var(--accent-soft),transparent 65%),
+    radial-gradient(520px 360px at 22% 68%,var(--accent-soft),transparent 65%),
+    radial-gradient(700px 460px at 82% 86%,var(--accent-soft),transparent 65%);
+    opacity:.9}
+
   /* social icons */
   .social-icons{display:flex;gap:14px;justify-content:center;margin-top:30px}
   .social-icons a{width:54px;height:54px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);display:flex;align-items:center;justify-content:center;transition:background .25s,color .25s,transform .2s,border-color .25s}
