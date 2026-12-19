@@ -664,6 +664,11 @@
   /* DESIGNER opacity gradient */
   .ghost{opacity:.5;-webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.9) 0%,rgba(0,0,0,.4) 45%,rgba(0,0,0,.2) 75%,transparent 100%);mask-image:linear-gradient(180deg,rgba(0,0,0,.9) 0%,rgba(0,0,0,.4) 45%,rgba(0,0,0,.2) 75%,transparent 100%)}
 
+
+  /* DESIGNER travelling light */
+  .ghost .fill{color:transparent;-webkit-text-fill-color:transparent;background:linear-gradient(100deg,var(--accent) 40%,#fff 50%,var(--accent) 60%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;animation:ghostLight 7s ease-in-out infinite}
+  @keyframes ghostLight{0%,100%{background-position:120% 0}50%{background-position:-20% 0}}
+
   /* social icons */
   .social-icons{display:flex;gap:14px;justify-content:center;margin-top:30px}
   .social-icons a{width:54px;height:54px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);display:flex;align-items:center;justify-content:center;transition:background .25s,color .25s,transform .2s,border-color .25s}
