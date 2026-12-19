@@ -648,6 +648,22 @@
   /* outline letters no fill */
   .ghost .ol{color:transparent;-webkit-text-fill-color:transparent;background:none;-webkit-background-clip:border-box;background-clip:border-box;-webkit-text-stroke:2px color-mix(in srgb,var(--accent) 65%,transparent)}
 
+
+  /* filled letters only gradient */
+  .ghost{background:none;color:transparent}
+  .ghost .fill{color:transparent;-webkit-text-fill-color:transparent;background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 90%,transparent) 0%,color-mix(in srgb,var(--accent) 40%,transparent) 45%,color-mix(in srgb,var(--accent) 20%,transparent) 75%,transparent 100%);-webkit-background-clip:text;background-clip:text}
+  .ghost .ol{color:transparent;-webkit-text-fill-color:transparent;background:none;-webkit-text-stroke:2px color-mix(in srgb,var(--accent) 65%,transparent)}
+
+
+  /* DESIGNER original faint */
+  .ghost{opacity:.13;background:none;color:var(--accent);-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent 98%);mask-image:linear-gradient(180deg,#000 55%,transparent 98%)}
+  .ghost .fill{color:var(--accent);-webkit-text-fill-color:var(--accent);background:none}
+  .ghost .ol{color:transparent;-webkit-text-fill-color:transparent;background:none;-webkit-text-stroke:2px var(--accent)}
+
+
+  /* DESIGNER opacity gradient */
+  .ghost{opacity:.5;-webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.9) 0%,rgba(0,0,0,.4) 45%,rgba(0,0,0,.2) 75%,transparent 100%);mask-image:linear-gradient(180deg,rgba(0,0,0,.9) 0%,rgba(0,0,0,.4) 45%,rgba(0,0,0,.2) 75%,transparent 100%)}
+
   /* social icons */
   .social-icons{display:flex;gap:14px;justify-content:center;margin-top:30px}
   .social-icons a{width:54px;height:54px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);display:flex;align-items:center;justify-content:center;transition:background .25s,color .25s,transform .2s,border-color .25s}
@@ -1012,7 +1028,7 @@
     </nav>
 
     <header class="hero" id="top">
-      <div class="ghost" id="heroGhost" aria-hidden="true">D<span class="ol">E</span>S<span class="ol">I</span>G<span class="ol">N</span>E<span class="ol">R</span></div>
+      <div class="ghost" id="heroGhost" aria-hidden="true"><span class="fill">D</span><span class="ol">E</span><span class="fill">S</span><span class="ol">I</span><span class="fill">G</span><span class="ol">N</span><span class="fill">E</span><span class="ol">R</span></div>
       <div class="arch-wrap" id="archWrap">
         <span class="pill p1">Social Media Design</span>
         <span class="pill p2">Book Covers</span>
@@ -1523,7 +1539,7 @@
     if ($("brandName")) $("brandName").textContent = p.brandName || "";
     if ($("navCta")) $("navCta").href = wa(contact.whatsappNumber);
     if ($("heroGhost")) $("heroGhost").innerHTML = String(hero.ghostWord || "").split("").map(function (ch, i) {
-      return i % 2 ? '<span class="ol">' + esc(ch) + "</span>" : esc(ch);
+      return i % 2 ? '<span class="ol">' + esc(ch) + "</span>" : '<span class="fill">' + esc(ch) + "</span>";
     }).join("");
     var arch = $("archWrap");
     if (arch) {
