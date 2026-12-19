@@ -607,6 +607,12 @@
   .stat-card{transition:transform .35s,box-shadow .4s,border-color .3s}
   .stat-card:hover{transform:translateY(-4px);border-color:var(--accent);box-shadow:0 0 26px color-mix(in srgb,var(--accent) 45%,transparent),0 26px 60px rgba(0,0,0,.5)}
 
+
+  /* single-card light sweep */
+  .work-card::before{opacity:0;transition:none}
+  .work-card:hover::before{opacity:1;animation:sheen .9s ease forwards}
+  @keyframes sheen{from{transform:translateX(-120%)}to{transform:translateX(120%)}}
+
   /* social icons */
   .social-icons{display:flex;gap:14px;justify-content:center;margin-top:30px}
   .social-icons a{width:54px;height:54px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);display:flex;align-items:center;justify-content:center;transition:background .25s,color .25s,transform .2s,border-color .25s}
