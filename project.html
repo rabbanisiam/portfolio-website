@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
-<link rel="icon" type="image/svg+xml" href="favicon.svg" />
+<link rel="icon" type="image/svg+xml" href="assets/gr-logo.png" />
 <meta name="theme-color" content="#0b0d0b" />
 <link rel="canonical" href="https://rabbanisiam.vercel.app/project.html" />
 <meta name="robots" content="index,follow,max-image-preview:large" />
@@ -61,6 +61,23 @@
   .pager .next{text-align:right}
   .empty{padding:80px 0 120px;color:var(--muted);font-size:18px}
   footer{border-top:1px solid var(--line);padding:26px 0 34px;color:var(--muted);font-size:14.5px;display:flex;flex-wrap:wrap;gap:12px 30px;justify-content:space-between}
+
+  .gallery-head{margin:56px 0 22px}
+  .gallery-head h2{font-size:clamp(30px,3.6vw,52px);letter-spacing:-.02em;margin:0}
+  .gallery-head p{color:var(--muted);margin:10px 0 0;font-size:16px}
+  .gallery{columns:3;column-gap:18px}
+  .gallery figure{margin:0 0 18px;break-inside:avoid;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--card);line-height:0;cursor:zoom-in;transition:border-color .25s,transform .25s}
+  .gallery figure:hover{border-color:var(--accent);transform:translateY(-3px)}
+  .gallery img{width:100%;height:auto}
+  .lightbox{position:fixed;inset:0;background:rgba(5,6,5,.93);z-index:900;display:none;align-items:center;justify-content:center;padding:28px}
+  .lightbox.open{display:flex}
+  .lightbox img{max-width:min(1200px,94vw);max-height:88vh;width:auto;height:auto;border-radius:14px}
+  .lightbox button{position:absolute;top:20px;right:22px;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;cursor:pointer}
+  .lightbox .nav-btn{top:50%;transform:translateY(-50%)}
+  .lightbox .prev-btn{left:22px;right:auto}
+  .lightbox .count{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);color:var(--muted);font-size:14px;font-weight:600}
+  @media (max-width:900px){.gallery{columns:2}}
+  @media (max-width:560px){.gallery{columns:1}}
   @media (max-width:640px){.pager{grid-template-columns:1fr}.pager .next{text-align:left}}
 </style>
 </head>
@@ -82,6 +99,11 @@
       </a>
     </figure>
     <p class="hint">Click the design to open it at full size.</p>
+    <div class="gallery-head" id="galleryHead" hidden>
+      <h2>Project Gallery</h2>
+      <p id="galleryCount"></p>
+    </div>
+    <div class="gallery" id="gallery"></div>
     <div class="actions">
       <a class="btn" id="waBtn" href="https://wa.me/8801518924889" target="_blank" rel="noopener"><span class="label">Start a Project Like This</span><span class="arrow" aria-hidden="true">→</span></a>
     </div>
@@ -134,6 +156,38 @@
       var num = String(contact.whatsappNumber || "8801518924889").replace(/\D/g, "");
       $("waBtn").href = "https://wa.me/" + num +
         (pr.whatsappMessage ? "?text=" + encodeURIComponent(pr.whatsappMessage) : "");
+
+      var gallery = pr.gallery || [];
+      if (gallery.length) {
+        $("galleryHead").hidden = false;
+        $("galleryCount").textContent = gallery.length + " designs — click any design to view it large.";
+        $("gallery").innerHTML = gallery.map(function (src, gi) {
+          return '<figure data-gi="' + gi + '"><img src="' + esc(src) + '" alt="' +
+            esc(plain(pr.title)) + " design " + (gi + 1) + '" loading="lazy" decoding="async" /></figure>';
+        }).join("");
+        var lb = $("lightbox"), cur = 0;
+        function show(gi) {
+          cur = (gi + gallery.length) % gallery.length;
+          $("lbImg").src = gallery[cur];
+          $("lbImg").alt = plain(pr.title) + " design " + (cur + 1);
+          $("lbCount").textContent = (cur + 1) + " / " + gallery.length;
+          lb.classList.add("open");
+        }
+        $("gallery").addEventListener("click", function (e) {
+          var fig = e.target.closest("figure[data-gi]");
+          if (fig) show(parseInt(fig.getAttribute("data-gi"), 10));
+        });
+        $("lbClose").addEventListener("click", function () { lb.classList.remove("open"); });
+        $("lbPrev").addEventListener("click", function () { show(cur - 1); });
+        $("lbNext").addEventListener("click", function () { show(cur + 1); });
+        lb.addEventListener("click", function (e) { if (e.target === lb) lb.classList.remove("open"); });
+        document.addEventListener("keydown", function (e) {
+          if (!lb.classList.contains("open")) return;
+          if (e.key === "Escape") lb.classList.remove("open");
+          if (e.key === "ArrowLeft") show(cur - 1);
+          if (e.key === "ArrowRight") show(cur + 1);
+        });
+      }
       var prev = projects[(idx - 1 + projects.length) % projects.length];
       var next = projects[(idx + 1) % projects.length];
       var prevIdx = (idx - 1 + projects.length) % projects.length;
@@ -148,5 +202,12 @@
     });
 })();
 </script>
+<div class="lightbox" id="lightbox" role="dialog" aria-label="Gallery image viewer">
+  <button id="lbClose" aria-label="Close">✕</button>
+  <button class="nav-btn prev-btn" id="lbPrev" aria-label="Previous image">←</button>
+  <img id="lbImg" src="" alt="" />
+  <button class="nav-btn" id="lbNext" aria-label="Next image">→</button>
+  <span class="count" id="lbCount"></span>
+</div>
 </body>
 </html>
