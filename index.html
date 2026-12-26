@@ -1060,6 +1060,12 @@ nav{width:min(1320px,calc(100% - clamp(24px,5vw,72px)))!important;left:50%!impor
  .hero-bottom>div:first-child{max-width:560px;position:relative;z-index:3}
  .hero-hello{font-size:clamp(26px,2.2vw,38px)!important;max-width:540px}
 }
+
+/* TYPING ROLE */
+.typing-role{font-size:clamp(22px,2vw,32px);font-weight:700;color:#fff;margin:6px 0 14px;min-height:1.3em}
+.typing-role .typed{color:var(--accent)}
+.typing-role .cursor{display:inline-block;width:3px;height:1em;background:var(--accent);margin-left:4px;vertical-align:-2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
 </style>
 <script type="application/ld+json">
 {
@@ -1269,7 +1275,7 @@ nav{width:min(1320px,calc(100% - clamp(24px,5vw,72px)))!important;left:50%!impor
         <div>
           <span class="avail-badge"><i></i>Available for new projects</span>
           <p class="hero-hello" id="heroHello">Hey, I’m A K M Golam Rabbani</p>
-          <h1 id="heroTitle">Graphic Design<br />&amp; Video Editing</h1>
+          <p class="typing-role">I'm a <span class="typed" id="typedRole"></span><span class="cursor"></span></p><h1 id="heroTitle">Graphic Design<br />&amp; Video Editing</h1>
           <p class="hero-sub" id="heroSub">I help brands, entrepreneurs, authors and businesses create clean, modern visuals that communicate clearly and attract the right audience.</p>
           <div class="hero-ctas">
             <a class="btn" href="#work"><span class="label" id="heroCta">See Selected Work</span><span class="arrow" aria-hidden="true">→</span></a>
@@ -2074,5 +2080,9 @@ nav{width:min(1320px,calc(100% - clamp(24px,5vw,72px)))!important;left:50%!impor
 </a>
 <script>document.body.appendChild(document.querySelector("nav"));</script>
 <script>document.addEventListener("contextmenu",e=>{if(e.target.closest("img"))e.preventDefault()});document.addEventListener("dragstart",e=>{if(e.target.closest("img"))e.preventDefault()});document.querySelectorAll("img").forEach(i=>i.draggable=false);</script>
+
+<script>
+(function(){var roles=["Graphic Designer","Video Editor","Book Cover Designer","Presentation Designer","Brand Identity Designer","Canva Design Specialist"];var el=document.getElementById("typedRole");if(!el)return;var r=0,c=0,del=false;function tick(){var w=roles[r];el.textContent=w.slice(0,c);if(!del){c++;if(c>w.length){del=true;setTimeout(tick,1600);return}}else{c--;if(c===0){del=false;r=(r+1)%roles.length}}setTimeout(tick,del?38:75)}tick()})();
+</script>
 </body>
 </html>
