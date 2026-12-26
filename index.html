@@ -865,6 +865,23 @@
 .video-lightbox .v-frame{width:min(420px,92vw);aspect-ratio:9/16;max-height:78vh;border-radius:20px;overflow:hidden;background:#000}.video-lightbox .v-wrap{display:flex;flex-direction:column;align-items:center;gap:14px}.v-strip{display:flex;gap:10px;max-width:92vw;overflow-x:auto;padding:4px}.v-strip button{width:54px;height:72px;border-radius:10px;overflow:hidden;border:2px solid transparent;padding:0;cursor:pointer;background:#222;flex:0 0 auto}.v-strip button.active{border-color:#b79cff}.v-strip img{width:100%;height:100%;object-fit:cover}
 .video-lightbox iframe,.video-lightbox video{width:100%;height:100%;border:0}
 .video-lightbox .v-close{position:absolute;top:18px;right:22px;background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.3);width:44px;height:44px;border-radius:50%;font-size:20px;cursor:pointer}
+
+/* VIDEO SHOWCASE PREMIUM */
+#videos{position:relative}
+.video-grid{gap:22px}
+.video-card{aspect-ratio:9/13;border-radius:26px;border:1px solid rgba(255,255,255,.14);box-shadow:0 10px 40px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.18);background:#101018}
+.video-card img{transition:transform .8s cubic-bezier(.2,.8,.2,1),filter .5s;filter:saturate(1.05)}
+.video-card:hover img{transform:scale(1.08)}
+.video-card .v-grad{background:linear-gradient(180deg,rgba(5,5,12,.28),transparent 32%,transparent 48%,rgba(5,5,12,.92) 88%)}
+.video-card .v-play{top:42%;width:58px;height:58px;background:rgba(255,255,255,.16);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.55);color:#fff;font-size:18px;box-shadow:0 8px 30px rgba(0,0,0,.4);transition:transform .35s,background .35s}
+.video-card:hover .v-play{transform:translate(-50%,-50%) scale(1.12);background:#7C3AED}
+.video-card .v-meta{left:0;right:0;bottom:0;padding:18px;background:linear-gradient(180deg,transparent,rgba(8,8,16,.72));backdrop-filter:blur(2px)}
+.video-card .v-cat{background:rgba(124,58,237,.85);backdrop-filter:blur(8px);letter-spacing:.04em;text-transform:uppercase;font-size:10.5px}
+.video-card h3{font-size:19px;font-weight:800;letter-spacing:-.01em;text-shadow:0 2px 12px rgba(0,0,0,.6)}
+.video-card .v-dur{font-size:12.5px;opacity:.85}
+.video-card .v-count{position:absolute;top:14px;right:14px;background:rgba(8,8,16,.62);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.28);color:#fff;font-size:11.5px;font-weight:700;padding:5px 11px;border-radius:999px}
+.video-card::after{content:"";position:absolute;inset:0;border-radius:26px;padding:1px;background:linear-gradient(160deg,rgba(183,156,255,.65),transparent 38%,transparent 65%,rgba(124,58,237,.5));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+@media(max-width:560px){.video-card h3{font-size:15px}.video-card .v-play{width:46px;height:46px}}
 </style>
 <script type="application/ld+json">
 {
@@ -1591,7 +1608,7 @@
     grid.innerHTML=(list||[]).map(function(v,i){
       return '<button class="video-card reveal" data-video="'+i+'" aria-label="Play '+esc(v.title||"video")+'">'
         +(v.poster?'<img src="'+esc(v.poster)+'" alt="'+esc(v.title||"")+'" loading="lazy">':'')
-        +'<span class="v-grad"></span><span class="v-play">▶</span>'
+        +'<span class="v-grad"></span>'+((v.items&&v.items.length>1)?'<span class="v-count">'+v.items.length+' videos</span>':'')+'<span class="v-play">▶</span>'
         +'<span class="v-meta"><span class="v-cat">'+esc(v.category||"Video")+'</span><h3>'+esc(v.title||"")+'</h3><span class="v-dur">'+esc(v.duration||"")+'</span></span></button>';
     }).join("");
     grid.querySelectorAll(".video-card").forEach(function(card){
