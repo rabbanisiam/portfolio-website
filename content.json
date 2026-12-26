@@ -618,5 +618,35 @@
       }
     ],
     "footerNote": "© 2026 A K M Golam Rabbani"
-  }
+  },
+  "videos": [
+    {
+      "title": "Fashion Promo",
+      "category": "Product Video",
+      "duration": "9:16",
+      "poster": "",
+      "url": ""
+    },
+    {
+      "title": "Jewelry Ad",
+      "category": "Product Video",
+      "duration": "9:16",
+      "poster": "",
+      "url": ""
+    },
+    {
+      "title": "Fitness Reel",
+      "category": "Instagram Reel",
+      "duration": "9:16",
+      "poster": "",
+      "url": ""
+    },
+    {
+      "title": "DJ Event Reel",
+      "category": "Event Reel",
+      "duration": "9:16",
+      "poster": "",
+      "url": ""
+    }
+  ]
 }

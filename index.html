@@ -846,6 +846,25 @@
     .index-list li{flex-direction:column;gap:3px}
     .services-zone,.contact-zone{margin-top:72px;padding-top:72px}
   }
+
+/* VIDEO SHOWCASE */
+.video-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;margin-top:44px}
+@media(max-width:1100px){.video-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.video-grid{grid-template-columns:repeat(2,1fr);gap:14px}}
+.video-card{position:relative;border-radius:24px;overflow:hidden;aspect-ratio:9/14;background:linear-gradient(160deg,rgba(183,156,255,.22),rgba(255,255,255,.04));border:1px solid rgba(183,156,255,.35);backdrop-filter:blur(14px);cursor:pointer;transition:transform .35s,box-shadow .35s;text-align:left;color:inherit;font:inherit;padding:0;width:100%}
+.video-card:hover{transform:translateY(-6px);box-shadow:0 18px 50px rgba(124,58,237,.35)}
+.video-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.video-card .v-grad{position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(5,5,10,.88))}
+.video-card .v-play{position:absolute;top:38%;left:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:rgba(255,255,255,.94);display:flex;align-items:center;justify-content:center;font-size:22px;color:#7C3AED}
+.video-card .v-meta{position:absolute;left:18px;right:18px;bottom:18px}
+.video-card .v-cat{display:inline-block;background:#7C3AED;color:#fff;font-size:12px;font-weight:700;padding:5px 12px;border-radius:999px;margin-bottom:10px}
+.video-card h3{margin:0 0 4px;font-size:21px;line-height:1.2}
+.video-card .v-dur{opacity:.75;font-size:14px}
+.video-lightbox{position:fixed;inset:0;background:rgba(4,4,8,.92);z-index:10000;display:none;align-items:center;justify-content:center;padding:20px}
+.video-lightbox.open{display:flex}
+.video-lightbox .v-frame{width:min(420px,92vw);aspect-ratio:9/16;max-height:88vh;border-radius:20px;overflow:hidden;background:#000}
+.video-lightbox iframe,.video-lightbox video{width:100%;height:100%;border:0}
+.video-lightbox .v-close{position:absolute;top:18px;right:22px;background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.3);width:44px;height:44px;border-radius:50%;font-size:20px;cursor:pointer}
 </style>
 <script type="application/ld+json">
 {
@@ -1234,6 +1253,21 @@
     </div>
   </section>
 
+
+  <!-- VIDEO SHOWCASE -->
+  <section id="videos">
+    <div class="wrap">
+      <p class="sec-label center reveal">Video Showcase</p>
+      <h2 class="sec-title center reveal">Video Editing</h2>
+      <p class="center reveal" style="opacity:.8">Reels, promos &amp; ads — click to play</p>
+      <div class="video-grid" id="videoGrid"></div>
+    </div>
+  </section>
+  <div class="video-lightbox" id="videoLightbox" role="dialog" aria-label="Video player">
+    <button class="v-close" id="videoClose" aria-label="Close video">✕</button>
+    <div class="v-frame" id="videoFrame"></div>
+  </div>
+
   <!-- SERVICES -->
   <div class="services-zone" id="services">
     <div class="wrap">
@@ -1543,10 +1577,43 @@
       o.setAttribute("aria-checked", o.getAttribute("data-accent") === name ? "true" : "false");
     });
   }
+
+  function videoEmbed(url){
+    if(!url) return "";
+    var m=url.match(/drive\.google\.com\/file\/d\/([\w-]+)/);
+    if(m) return '<iframe src="https://drive.google.com/file/d/'+m[1]+'/preview" allow="autoplay; fullscreen" allowfullscreen></iframe>';
+    m=url.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/)|youtu\.be\/)([\w-]+)/);
+    if(m) return '<iframe src="https://www.youtube.com/embed/'+m[1]+'?autoplay=1" allow="autoplay; fullscreen" allowfullscreen></iframe>';
+    return '<video src="'+esc(url)+'" controls autoplay playsinline></video>';
+  }
+  function renderVideos(list){
+    var grid=$("videoGrid"); if(!grid) return;
+    grid.innerHTML=(list||[]).map(function(v,i){
+      return '<button class="video-card reveal" data-video="'+i+'" aria-label="Play '+esc(v.title||"video")+'">'
+        +(v.poster?'<img src="'+esc(v.poster)+'" alt="'+esc(v.title||"")+'" loading="lazy">':'')
+        +'<span class="v-grad"></span><span class="v-play">▶</span>'
+        +'<span class="v-meta"><span class="v-cat">'+esc(v.category||"Video")+'</span><h3>'+esc(v.title||"")+'</h3><span class="v-dur">'+esc(v.duration||"")+'</span></span></button>';
+    }).join("");
+    grid.querySelectorAll(".video-card").forEach(function(card){
+      card.addEventListener("click",function(){
+        var v=(list||[])[+card.getAttribute("data-video")];
+        if(!v||!v.url) return;
+        $("videoFrame").innerHTML=videoEmbed(v.url);
+        $("videoLightbox").classList.add("open");
+      });
+    });
+  }
+  (function(){
+    var lb=$("videoLightbox"); if(!lb) return;
+    function close(){lb.classList.remove("open");$("videoFrame").innerHTML="";}
+    $("videoClose").addEventListener("click",close);
+    lb.addEventListener("click",function(e){if(e.target===lb)close();});
+    document.addEventListener("keydown",function(e){if(e.key==="Escape")close();});
+  })();
   function render(c) {
     var p = c.profile || {}, hero = c.hero || {}, about = c.about || {},
         work = c.work || {}, services = c.services || {}, skills = c.skills || {},
-        certs = c.certificates || {}, faq = c.faq || {}, contact = c.contact || {};
+        certs = c.certificates || {}, faq = c.faq || {}, contact = c.contact || {}; renderVideos(c.videos || []);
     var savedTheme = null;
     try { savedTheme = localStorage.getItem("gr-theme"); } catch (e) {}
     applyTheme(savedTheme || (c.theme || {}).default);
