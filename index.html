@@ -862,7 +862,7 @@
 .video-card .v-dur{opacity:.75;font-size:14px}
 .video-lightbox{position:fixed;inset:0;background:rgba(4,4,8,.92);z-index:10000;display:none;align-items:center;justify-content:center;padding:20px}
 .video-lightbox.open{display:flex}
-.video-lightbox .v-frame{width:min(420px,92vw);aspect-ratio:9/16;max-height:88vh;border-radius:20px;overflow:hidden;background:#000}
+.video-lightbox .v-frame{width:min(420px,92vw);aspect-ratio:9/16;max-height:78vh;border-radius:20px;overflow:hidden;background:#000}.video-lightbox .v-wrap{display:flex;flex-direction:column;align-items:center;gap:14px}.v-strip{display:flex;gap:10px;max-width:92vw;overflow-x:auto;padding:4px}.v-strip button{width:54px;height:72px;border-radius:10px;overflow:hidden;border:2px solid transparent;padding:0;cursor:pointer;background:#222;flex:0 0 auto}.v-strip button.active{border-color:#b79cff}.v-strip img{width:100%;height:100%;object-fit:cover}
 .video-lightbox iframe,.video-lightbox video{width:100%;height:100%;border:0}
 .video-lightbox .v-close{position:absolute;top:18px;right:22px;background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.3);width:44px;height:44px;border-radius:50%;font-size:20px;cursor:pointer}
 </style>
@@ -1265,7 +1265,7 @@
   </section>
   <div class="video-lightbox" id="videoLightbox" role="dialog" aria-label="Video player">
     <button class="v-close" id="videoClose" aria-label="Close video">✕</button>
-    <div class="v-frame" id="videoFrame"></div>
+    <div class="v-wrap"><div class="v-frame" id="videoFrame"></div><div class="v-strip" id="videoStrip"></div></div>
   </div>
 
   <!-- SERVICES -->
@@ -1598,14 +1598,26 @@
       card.addEventListener("click",function(){
         var v=(list||[])[+card.getAttribute("data-video")];
         if(!v||!v.url) return;
-        $("videoFrame").innerHTML=videoEmbed(v.url);
+        var items=(v.items&&v.items.length)?v.items:[v.url];
+        function play(idx){
+          $("videoFrame").innerHTML=videoEmbed(items[idx]);
+          $("videoStrip").querySelectorAll("button").forEach(function(b,j){b.classList.toggle("active",j===idx);});
+        }
+        $("videoStrip").innerHTML=items.length>1?items.map(function(u,j){
+          var m=u.match(/file\/d\/([\w-]+)/);
+          return '<button data-idx="'+j+'" aria-label="Video '+(j+1)+'">'+(m?'<img src="https://drive.google.com/thumbnail?id='+m[1]+'&sz=w200" alt="">':'')+'</button>';
+        }).join(""):"";
+        $("videoStrip").querySelectorAll("button").forEach(function(b){
+          b.addEventListener("click",function(){play(+b.getAttribute("data-idx"));});
+        });
+        play(0);
         $("videoLightbox").classList.add("open");
       });
     });
   }
   (function(){
     var lb=$("videoLightbox"); if(!lb) return;
-    function close(){lb.classList.remove("open");$("videoFrame").innerHTML="";}
+    function close(){lb.classList.remove("open");$("videoFrame").innerHTML="";$("videoStrip").innerHTML="";}
     $("videoClose").addEventListener("click",close);
     lb.addEventListener("click",function(e){if(e.target===lb)close();});
     document.addEventListener("keydown",function(e){if(e.key==="Escape")close();});
