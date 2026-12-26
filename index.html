@@ -896,6 +896,12 @@ nav{width:min(1320px,calc(100% - clamp(24px,5vw,72px)))!important;left:50%!impor
 
 /* WORK CARD DESCRIPTION */
 .work-card .desc{display:block!important;font-size:15px;line-height:1.55;opacity:.78;margin:10px 0 0;font-weight:400}
+
+/* WORK CARD ORDER LIKE OLD PORTFOLIO */
+.work-card .work-info{order:1!important}
+.work-card .work-top{order:2!important;padding-bottom:26px}
+.work-card .work-cat{margin-top:20px!important}
+.work-card .work-top h3{margin-top:12px}
 </style>
 <script type="application/ld+json">
 {
@@ -1716,10 +1722,9 @@ nav{width:min(1320px,calc(100% - clamp(24px,5vw,72px)))!important;left:50%!impor
       var ratio = (w && h) ? ' style="aspect-ratio:' + w + "/" + h + '"' : "";
       var dims = (w && h) ? ' width="' + w + '" height="' + h + '"' : "";
       return '<article class="work-card' + (i < 2 ? " featured" : "") + ' reveal" data-cat="' + esc(pr.category) + '">' +
-        '<div class="work-top"><h3>' + lines(pr.title) + '</h3><span class="work-num">' +
-        String(i + 1).padStart(2, "0") + "</span></div>" +
-        '<div class="work-info"><p class="work-cat">' + esc(pr.categoryLabel) + "</p>" +
-        '<p class="desc">' + esc(pr.description) + "</p>" +
+        '<div class="work-info"><p class="work-cat">' + esc(pr.categoryLabel) + "</p></div>" +
+        '<div class="work-top"><h3>' + lines(pr.title) + '</h3><p class="desc">' + esc(pr.description) + "</p></div>" +
+        '<div class="work-info">' +
         btn(wa(contact.whatsappNumber, pr.whatsappMessage), "Start a Project") + "</div>" +
         '<a class="work-img"' + ratio + ' href="project.html?p=' + i + '" ' +
         'aria-label="View project: ' + esc(pr.imageAlt) + '" title="View project">' +
