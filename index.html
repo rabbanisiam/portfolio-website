@@ -958,6 +958,17 @@ nav{width:min(1320px,calc(100% - clamp(24px,5vw,72px)))!important;left:50%!impor
  .hero-hello{font-size:clamp(22px,1.6vw,30px)!important;font-weight:800!important}
  .hero-bottom{margin-top:-150px!important}
 }
+
+/* HERO EYE CATCHY PREMIUM */
+@media(min-width:900px){
+ .arch{box-shadow:0 0 0 1px rgba(255,255,255,.25),0 0 70px var(--accent-soft),0 40px 90px rgba(0,0,0,.6)!important}
+ .arch-wrap::before{content:"";position:absolute;inset:-40px -70px;background:radial-gradient(50% 50% at 50% 42%,var(--accent-soft),transparent 70%);z-index:-1;filter:blur(10px)}
+ .hero h1{background:linear-gradient(180deg,#fff 55%,var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent!important}
+ .hero-hello{text-shadow:0 0 24px var(--accent-soft)}
+ .pill{background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.04))!important;border:1px solid rgba(255,255,255,.25)!important;backdrop-filter:blur(10px);box-shadow:0 16px 40px rgba(0,0,0,.5),0 0 24px var(--accent-soft)!important}
+ .stat-card{background:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.03))!important;border:1px solid rgba(255,255,255,.18)!important;backdrop-filter:blur(12px)}
+ .stat-card:hover{border-color:var(--accent)!important;box-shadow:0 0 30px var(--accent-soft)}
+}
 </style>
 <script type="application/ld+json">
 {
