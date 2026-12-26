@@ -1007,6 +1007,11 @@ nav{width:min(1320px,calc(100% - clamp(24px,5vw,72px)))!important;left:50%!impor
 .arch{-webkit-mask-image:none!important;mask-image:none!important;overflow:visible!important;background:none!important}
 .arch::before{content:"";position:absolute;inset:0;border-radius:999px 999px 0 0;background:linear-gradient(180deg,var(--accent),var(--accent-2) 55%,#08090a 100%);-webkit-mask-image:linear-gradient(180deg,#000 62%,transparent 98%);mask-image:linear-gradient(180deg,#000 62%,transparent 98%);z-index:0}
 .arch img.cutout{z-index:1}
+
+/* ARCH NO RECTANGLE */
+.arch{box-shadow:none!important}
+.arch::after{display:none!important}
+.arch-wrap::before{display:none!important}
 </style>
 <script type="application/ld+json">
 {
