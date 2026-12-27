@@ -59,11 +59,15 @@
     "imageAlt": "Portrait of A K M Golam Rabbani",
     "stats": [
       {
+        "label": "Years of\nExperience",
+        "value": "2.5+"
+      },
+      {
         "label": "Projects\nCompleted",
         "value": "150+"
       },
       {
-        "label": "Clients\nServed",
+        "label": "Happy\nClients",
         "value": "70+"
       }
     ],
