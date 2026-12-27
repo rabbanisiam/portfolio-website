@@ -2359,7 +2359,7 @@ section{padding-top:44px!important;padding-bottom:44px!important}
 <script>document.addEventListener("contextmenu",e=>{if(e.target.closest("img"))e.preventDefault()});document.addEventListener("dragstart",e=>{if(e.target.closest("img"))e.preventDefault()});document.querySelectorAll("img").forEach(i=>i.draggable=false);</script>
 
 <script>
-(function(){var roles=["Graphic Designer","Video Editor","Book Cover Designer","Presentation Designer","Brand Identity Designer","Canva Design Specialist"];var el=document.getElementById("typedRole");if(!el)return;var r=0,c=0,del=false;function tick(){var w=roles[r];el.textContent=w.slice(0,c);if(!del){c++;if(c>w.length){del=true;setTimeout(tick,1600);return}}else{c--;if(c===0){del=false;r=(r+1)%roles.length}}setTimeout(tick,del?38:75)}tick()})();
+(function(){var roles=["Graphic Designer","Video Editor"];var el=document.getElementById("typedRole");if(!el)return;var r=0,c=0,del=false;function tick(){var w=roles[r];el.textContent=w.slice(0,c);if(!del){c++;if(c>w.length){del=true;setTimeout(tick,1600);return}}else{c--;if(c===0){del=false;r=(r+1)%roles.length}}setTimeout(tick,del?38:75)}tick()})();
 </script>
 </body>
 </html>
